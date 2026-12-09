@@ -1,0 +1,12 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.3, ranksep=0.35, pad=0.25];
+  node [shape=box, style="rounded,filled", fillcolor="#f7fafc", color="#4a5568", fontname="Helvetica", fontsize=10];
+  edge [color="#4a5568", arrowsize=0.6, fontname="Helvetica", fontsize=9];
+  start [label="Daub-8 start\ntwo-state seed\n(CRP seating of pair 1)", fillcolor="#ebf4ff"];
+  lm [label="LM fit of pair j\nfrom the current filter"];
+  obs [label="append a_j and its\nLaplace precisions"];
+  gib [label="8000 blocked Gibbs\nsweeps on pairs 1..j", fillcolor="#fff5f5"];
+  post [label="posterior mean ->\nsymmetric filter"];
+  start -> lm -> obs -> gib -> post;
+  post -> lm [label="  j + 1", constraint=false];
+}

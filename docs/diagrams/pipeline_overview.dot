@@ -1,0 +1,37 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.32, bgcolor="white", pad=0.25];
+  node  [shape=box, style="rounded,filled", fillcolor="#f7fafc", color="#4a5568", fontname="Helvetica", fontsize=11];
+  edge  [color="#4a5568", arrowsize=0.7, fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_begin {
+    label="BEGINNING STAGE"; style="rounded"; color="#4a5568"; fontsize=12;
+    b1 [label="Daub-8 magnitude in the frequency domain\n16-point grid, DC at position 9 (x2);\nwarped to pi/s for s != 2"];
+    b2 [label="two-state seed, Eq. (2)\nN_BLUE(9, 8) vs N_RED(9, 21)\nblue: |q - 9| <= 3, red: otherwise", fillcolor="#ebf4ff"];
+    b1 -> b2;
+  }
+
+  subgraph cluster_train {
+    label="TRAINING STAGE (sequential over the image bank, J = 28 LR-HR pairs)"; style="rounded"; color="#4a5568";
+    t1 [label="LR-HR pair j\n(ideal LPF at pi/s + decimation, or bicubic)"];
+    t2 [label="highest-PSNR coefficients of pair j\nLevenberg-Marquardt on  Y ~ A_h^T (s X) A_h\nLaplace precision of every coefficient"];
+    t3 [label="CPP sequence: free frequency bins\n(DC = sqrt(s) and alias zeros fixed)"];
+    t4 [label="blocked Gibbs sampling of the HDP-CPP\n8000 sweeps: segmentation | (mu, sigma) | lambda | G | (alpha, gamma)", fillcolor="#fff5f5"];
+    t5 [label="posterior mean coefficients\n-> symmetrising -> start of pair j + 1"];
+    t6 [label="inter-scale HDP: mixture of Gaussian operators\nshared by the relations 2->1 (inside LR) and 1->0 (LR->HR)", fillcolor="#f0fff4"];
+    t1 -> t2 -> t3 -> t4 -> t5;
+    t5 -> t1 [style=dashed, label="  next pair", constraint=false];
+    t5 -> t6 [label="  after the last pair"];
+  }
+
+  subgraph cluster_end {
+    label="END STAGE (up-scaling an LR image X)"; style="rounded"; color="#4a5568";
+    e1 [label="LL path: A_h^T (s X) A_h\n(LR image = level-0 LL sub-band)"];
+    e2 [label="two-level decomposition of X\nlevel-0 sub-bands from the operators (1->0)"];
+    e3 [label="self-validation: same operators on 2->1\nrho_b = clip(<P, T> / <P, P>, 0, 1)"];
+    e4 [label="inverse 2D-DWT\nY = WZP + sum_b S_b(rho_b W_b)"];
+    e5 [label="optional: compound-Poisson denoising (before),\nGaussian post-filter (after)", fillcolor="#fffff0"];
+    e2 -> e3 -> e4; e1 -> e4; e4 -> e5;
+  }
+  b2 -> t1;
+  t6 -> e2;
+}

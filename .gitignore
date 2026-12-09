@@ -1,0 +1,22 @@
+# fetched image banks (not redistributed): python/scripts/fetch_data.py
+data/external/
+# local experiment caches and outputs
+results/cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# MATLAB / Octave
+*.asv
+*.mex*
+octave-workspace
+
+# OS
+.DS_Store
+Thumbs.db

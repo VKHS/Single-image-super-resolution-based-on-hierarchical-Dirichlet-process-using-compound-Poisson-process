@@ -1,0 +1,6 @@
+numpy>=1.21
+scipy>=1.8
+pillow>=9.0
+# figures and tests
+matplotlib>=3.5
+pytest>=7

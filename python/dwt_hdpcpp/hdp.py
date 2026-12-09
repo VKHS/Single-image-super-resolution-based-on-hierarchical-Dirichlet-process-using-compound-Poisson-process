@@ -1,0 +1,144 @@
+"""Shared machinery of the weak-limit hierarchical Dirichlet process.
+
+* Normal-inverse-gamma (NIG) evidences and posterior draws (Gaussian clusters);
+* Chinese-restaurant-table (CRT) counts of the Chinese restaurant franchise;
+* auxiliary-variable updates of the concentrations alpha and gamma
+  (Teh, Jordan, Beal and Blei, JASA 2006; Escobar and West 1995).
+
+The weak-limit truncation keeps K atoms:
+
+    beta ~ Dir(gamma/K, .., gamma/K),        pi_g ~ Dir(alpha beta)  for every group g,
+
+which converges to the HDP, G0 ~ DP(gamma, H), G_g | G0 ~ DP(alpha, G0), as K grows.
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+LOG2PI = math.log(2.0 * math.pi)
+
+
+def nig_posterior(n, sw, swy, swyy, m0, k0, a0, b0):
+    """Posterior (kn, mn, an, bn) of y_i ~ N(mu, sigma2 / w_i) under NIG(m0, k0, a0, b0).
+
+    Vectorised over clusters: every argument may be an array.
+    """
+    kn = k0 + sw
+    mn = (k0 * m0 + swy) / kn
+    an = a0 + 0.5 * n
+    bn = b0 + 0.5 * np.maximum(k0 * m0 * m0 + swyy - kn * mn * mn, 0.0)
+    return kn, mn, an, bn
+
+
+def nig_log_evidence(n, sw, swy, swyy, slogw, m0, k0, a0, b0):
+    """log p(y_1..y_n) with mean and variance integrated out (weighted observations)."""
+    n = np.asarray(n, dtype=np.float64)
+    kn, mn, an, bn = nig_posterior(n, sw, swy, swyy, m0, k0, a0, b0)
+    from scipy.special import gammaln
+    out = (0.5 * slogw - 0.5 * n * LOG2PI + 0.5 * np.log(k0 / kn) + a0 * np.log(b0)
+           - an * np.log(bn) + gammaln(an) - gammaln(a0))
+    return np.where(n > 0, out, 0.0)
+
+
+def sample_nig(rng: np.random.Generator, n, sw, swy, swyy, m0, k0, a0, b0):
+    """Draw (mu_k, sigma2_k) for every cluster from its NIG posterior."""
+    kn, mn, an, bn = nig_posterior(np.asarray(n, float), np.asarray(sw, float), np.asarray(swy, float),
+                                   np.asarray(swyy, float), m0, k0, a0, b0)
+    sig2 = bn / rng.gamma(an)
+    mu = mn + np.sqrt(sig2 / kn) * rng.standard_normal(np.shape(mn))
+    return mu, sig2
+
+
+CRT_EXACT = 2000
+
+
+def crt(rng: np.random.Generator, counts: np.ndarray, conc: np.ndarray) -> np.ndarray:
+    """Chinese-restaurant-table counts m_jk ~ CRT(n_jk, alpha beta_k), vectorised.
+
+    m = sum_{i=1}^{n} Bernoulli(c / (c + i - 1)).  The first ``CRT_EXACT``
+    customers of a restaurant are drawn exactly; the remaining Bernoulli
+    probabilities are below c / CRT_EXACT, and their sum is drawn as
+    Poisson(c (psi(c + n) - psi(c + CRT_EXACT))) (needed when the auxiliary
+    self-transition counts of the semi-Markov sampler are large).
+    """
+    from scipy.special import digamma
+    counts = np.asarray(counts, dtype=np.int64)
+    shape = counts.shape
+    full = counts.ravel()
+    c = np.broadcast_to(np.asarray(conc, dtype=np.float64), shape).ravel()
+    reps = np.minimum(full, CRT_EXACT)
+    total = int(reps.sum())
+    m = np.zeros(full.size)
+    if total > 0:
+        cvec = np.repeat(c, reps)
+        starts = np.repeat(np.cumsum(reps) - reps, reps)
+        ivec = np.arange(total) - starts
+        p = cvec / (cvec + ivec)
+        owner = np.repeat(np.arange(reps.size), reps)
+        m = np.bincount(owner, weights=(rng.random(total) < p).astype(np.float64), minlength=reps.size)
+    big = full > CRT_EXACT
+    if np.any(big):
+        cb = np.maximum(c[big], 1e-12)
+        lam = cb * (digamma(cb + full[big]) - digamma(cb + CRT_EXACT))
+        m[big] += rng.poisson(np.maximum(lam, 0.0))
+    return m.reshape(shape)
+
+
+def sample_alpha(rng: np.random.Generator, alpha: float, n_rest: np.ndarray, m_total: float,
+                 a: float = 1.0, b: float = 1.0) -> float:
+    """alpha | table counts, one auxiliary pair (w_r, s_r) per non-empty restaurant."""
+    sum_logw, sum_s = 0.0, 0.0
+    for nr in np.asarray(n_rest, dtype=np.float64):
+        if nr > 0:
+            w = rng.beta(alpha + 1.0, nr)
+            sum_logw += math.log(max(w, 1e-300))
+            sum_s += 1.0 if rng.random() < nr / (nr + alpha) else 0.0
+    return float(rng.gamma(max(a + m_total - sum_s, 1e-3)) / (b - sum_logw))
+
+
+def sample_gamma(rng: np.random.Generator, gamma: float, m_total: float, k_bar: float,
+                 a: float = 1.0, b: float = 1.0) -> float:
+    """gamma | number of dishes k_bar and tables m_total (Escobar-West mixture)."""
+    if m_total <= 0:
+        return float(rng.gamma(a) / b)
+    eta = rng.beta(gamma + 1.0, m_total)
+    rate = b - math.log(max(eta, 1e-300))
+    odds = (a + k_bar - 1.0) / (m_total * rate)
+    pi_eta = odds / (1.0 + odds)
+    shape = a + k_bar - (0.0 if rng.random() < pi_eta else 1.0)
+    return float(rng.gamma(max(shape, 1e-3)) / rate)
+
+
+def dirichlet(rng: np.random.Generator, conc: np.ndarray) -> np.ndarray:
+    """Dirichlet draw that tolerates tiny concentrations."""
+    g = rng.gamma(np.maximum(np.asarray(conc, dtype=np.float64), 1e-12))
+    s = g.sum()
+    if s <= 0 or not np.isfinite(s):
+        g = np.zeros_like(g)
+        g[int(np.argmax(conc))] = 1.0
+        return g
+    return g / s
+
+
+def logsumexp(a: np.ndarray, axis=None) -> np.ndarray:
+    m = np.max(a, axis=axis, keepdims=True)
+    m = np.where(np.isfinite(m), m, 0.0)
+    out = np.log(np.sum(np.exp(a - m), axis=axis, keepdims=True)) + m
+    return np.squeeze(out, axis=axis) if axis is not None else out.item()
+
+
+def sample_log_categorical(rng: np.random.Generator, logp: np.ndarray) -> int:
+    p = np.exp(logp - np.max(logp))
+    p /= p.sum()
+    return int(np.searchsorted(np.cumsum(p), rng.random() * 1.0, side="right").clip(0, p.size - 1))
+
+
+def sample_rows_log_categorical(rng: np.random.Generator, logp: np.ndarray) -> np.ndarray:
+    """One categorical draw per row of a (N, K) matrix of log-probabilities."""
+    p = np.exp(logp - logp.max(axis=1, keepdims=True))
+    c = np.cumsum(p, axis=1)
+    u = rng.random(p.shape[0])[:, None] * c[:, -1:]
+    return np.minimum((c < u).sum(axis=1), p.shape[1] - 1)

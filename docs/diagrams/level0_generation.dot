@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.25, ranksep=0.4, pad=0.25];
+  node [shape=box, style="rounded,filled", fillcolor="#f7fafc", color="#4a5568", fontname="Helvetica", fontsize=10];
+  edge [color="#4a5568", arrowsize=0.6];
+  lr [label="LR image X\n(n x m)"];
+  dec [label="two-level decomposition\nrow-wise / column-wise LPF, HPF, down 2\nLL2, (LH, HL, HH) levels 1-2"];
+  op [label="inter-scale operators\n(Gaussian mixture, self-validated)", fillcolor="#f0fff4"];
+  ll0 [label="LL-0 = s X", fillcolor="#ebf4ff"];
+  lh0 [label="LH-0"]; hl0 [label="HL-0"]; hh0 [label="HH-0"];
+  syn [label="inverse 2D-DWT\nup 2, column-wise / row-wise\nLPF h, HPF g = qmf(h)"];
+  hr [label="HR image\n(2n x 2m)", fillcolor="#fffff0"];
+  lr -> ll0; lr -> dec -> op; op -> lh0; op -> hl0; op -> hh0;
+  ll0 -> syn; lh0 -> syn; hl0 -> syn; hh0 -> syn; syn -> hr;
+}

@@ -1,0 +1,21 @@
+setting,method,psnr,ssim,lr_psnr
+poisson a=0.25,bicubic,29.7274,0.807173,33.6194
+poisson a=0.25,"HDP-CPP, no denoising",29.767,0.793495,33.6194
+poisson a=0.25,HDP-CPP + post-filter 0.7,30.0881,0.825852,33.6194
+poisson a=0.25,HDP-CPP + CPP denoising,30.4944,0.838166,33.6194
+poisson a=0.25,HDP-CPP + CPP denoising + post-filter 0.5,30.4463,0.842797,33.6194
+poisson a=1,bicubic,26.9961,0.671232,27.6005
+poisson a=1,"HDP-CPP, no denoising",26.3427,0.633481,27.6005
+poisson a=1,HDP-CPP + post-filter 0.7,27.7105,0.709386,27.6005
+poisson a=1,HDP-CPP + CPP denoising,28.325,0.753289,27.6005
+poisson a=1,HDP-CPP + CPP denoising + post-filter 0.5,28.3901,0.763917,27.6005
+poisson a=4,bicubic,22.6844,0.461922,21.5797
+poisson a=4,"HDP-CPP, no denoising",21.556,0.41355,21.5797
+poisson a=4,HDP-CPP + post-filter 0.7,23.7008,0.510375,21.5797
+poisson a=4,HDP-CPP + CPP denoising,25.3628,0.610993,21.5797
+poisson a=4,HDP-CPP + CPP denoising + post-filter 0.5,25.5617,0.628789,21.5797
+"cpp a=1, sD=0.5, sr=2",bicubic,26.3258,0.6365,26.5143
+"cpp a=1, sD=0.5, sr=2","HDP-CPP, no denoising",25.5631,0.594942,26.5143
+"cpp a=1, sD=0.5, sr=2",HDP-CPP + post-filter 0.7,27.1037,0.678109,26.5143
+"cpp a=1, sD=0.5, sr=2",HDP-CPP + CPP denoising,27.8959,0.731975,26.5143
+"cpp a=1, sD=0.5, sr=2",HDP-CPP + CPP denoising + post-filter 0.5,27.9856,0.74391,26.5143

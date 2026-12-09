@@ -1,0 +1,13 @@
+setting,sigma,psnr
+clean,0,32.5089
+clean,0.25,32.5092
+clean,0.5,32.3145
+clean,0.75,31.2733
+clean,1,30.0257
+clean,1.5,27.8219
+poisson a=1,0,26.3427
+poisson a=1,0.25,26.3456
+poisson a=1,0.5,27.1325
+poisson a=1,0.75,27.7895
+poisson a=1,1,27.8883
+poisson a=1,1.5,27.0704

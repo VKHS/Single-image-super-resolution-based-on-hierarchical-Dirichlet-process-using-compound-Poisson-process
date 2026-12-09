@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.3, ranksep=0.35, pad=0.25];
+  node [shape=box, style="rounded,filled", fillcolor="#f7fafc", color="#4a5568", fontname="Helvetica", fontsize=10];
+  edge [color="#4a5568", arrowsize=0.6];
+  s1 [label="1  segmentation (blocked)\nbackward messages B*, B of the\nexplicit-duration model; forward\nsampling of states and lengths", fillcolor="#fff5f5"];
+  s2 [label="2  mixture parameters\n(mu_k, sigma2_k) | segments\nNIG posterior, precision-weighted"];
+  s3 [label="3  CPP rates\nlambda_k ~ Gamma(a + sum(d - 1), b + n_k)\n(censored last segment completed)"];
+  s4 [label="4  group measures G\nauxiliary self-transitions,\nCRT tables, beta, pi_0, pi_j"];
+  s5 [label="5  hyper-parameters\nalpha, gamma (auxiliary variables)"];
+  acc [label="after burn-in: accumulate\nmu_z(t), boundaries, co-assignment", shape=note];
+  s1 -> s2 -> s3 -> s4 -> s5;
+  s5 -> s1 [label=" next sweep", constraint=false];
+  s5 -> acc [style=dashed];
+}

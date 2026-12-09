@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, nodesep=0.3, ranksep=0.35, pad=0.25];
+  node [shape=box, style="rounded,filled", fillcolor="#f7fafc", color="#4a5568", fontname="Helvetica", fontsize=10];
+  edge [color="#4a5568", arrowsize=0.6, fontname="Helvetica", fontsize=9];
+  subgraph cluster_train { label="training (gallery pairs)"; style="rounded"; color="#4a5568";
+    r10 [label="relation 1->0 (group 0)\nF = HR Y, C = LR X\ntargets: level-0 sub-bands of Y - WZP(X)", fillcolor="#ebf4ff"];
+    r21 [label="relation 2->1 (group 1)\nF = LR X, C = LL_1(X)/s\ntargets: level-1 sub-bands of X - WZP(C)", fillcolor="#fff5f5"];
+    atoms [label="shared atoms k = 1..K\ngating N(f; m_k, v_k) on the coarse 5x5 pattern\nGaussian operators w_b ~ N(x' b_kb, s2_kb)", fillcolor="#f0fff4"];
+    hdp [label="beta ~ Dir(gamma/K), pi_g ~ Dir(alpha beta)\nblocked Gibbs: z | (gating, operators, pi_g)"];
+    r10 -> atoms; r21 -> atoms; hdp -> atoms [dir=none, style=dashed];
+  }
+  subgraph cluster_test { label="up-scaling an LR image X"; style="rounded"; color="#4a5568";
+    p10 [label="predict level-0 sub-bands of X\n(group-0 weights, model averaging)"];
+    p21 [label="predict level-1 sub-bands of X from LL_1(X)/s\n(known answer: two-level decomposition)"];
+    rho [label="rho_b = clip(<P_b, T_b> / <P_b, P_b>, 0, 1)"];
+    out [label="level-0 sub-bands rho_b W_b -> inverse 2D-DWT"];
+    p21 -> rho -> out; p10 -> out;
+  }
+  atoms -> p10; atoms -> p21;
+}

@@ -1,0 +1,29 @@
+degradation,method,n,psnr,ssim,seconds
+ideal,"A1 Daub-8, extremal phase (no symmetrising)",114,17.9231,0.368525,0.00127693
+ideal,A2 Daub-8 start (symmetrised),114,30.1185,0.859604,0.00100614
+ideal,A3 least-squares filter (no HDP),114,30.5651,0.871416,0.000995157
+ideal,A4 HDP-HMM filter (geometric steps),114,30.5638,0.871378,0.000980489
+ideal,"A5 HDP-CPP filter, two states (K = 2)",114,29.6556,0.845381,0.000983591
+ideal,"A6 HDP-CPP filter, equal weights, no CRP",114,30.5643,0.871413,0.000982558
+ideal,A7 HDP-CPP filter (LL path),114,30.5638,0.871378,0.000976541
+ideal,"A8 + details, one Gaussian operator",114,30.5638,0.871374,0.0611981
+ideal,"A9 + details, relation 1->0 only",114,30.7282,0.873328,0.252413
+ideal,"A10 + details, no self-validation",114,30.6896,0.872409,0.197502
+ideal,A11 full HDP-CPP,114,30.7383,0.873498,0.25132
+ideal,A12 oracle level-0 sub-bands,114,42.9649,0.989996,0.124305
+ideal,R  ideal (DCT) interpolation,114,30.8438,0.875943,0.00174369
+ideal,R  bicubic,114,29.927,0.853384,0.0025413
+bicubic,"A1 Daub-8, extremal phase (no symmetrising)",114,18.0871,0.380171,0.00123057
+bicubic,A2 Daub-8 start (symmetrised),114,30.2609,0.866558,0.00101661
+bicubic,A3 least-squares filter (no HDP),114,30.6607,0.879644,0.00100308
+bicubic,A4 HDP-HMM filter (geometric steps),114,30.6564,0.879256,0.00100599
+bicubic,"A5 HDP-CPP filter, two states (K = 2)",114,29.9199,0.854013,0.00100748
+bicubic,"A6 HDP-CPP filter, equal weights, no CRP",114,30.6584,0.879389,0.000997847
+bicubic,A7 HDP-CPP filter (LL path),114,30.6563,0.879249,0.000987503
+bicubic,"A8 + details, one Gaussian operator",114,30.6581,0.879214,0.0622207
+bicubic,"A9 + details, relation 1->0 only",114,30.8732,0.882295,0.256543
+bicubic,"A10 + details, no self-validation",114,30.8851,0.882401,0.201839
+bicubic,A11 full HDP-CPP,114,30.8712,0.882137,0.255844
+bicubic,A12 oracle level-0 sub-bands,114,46.8684,0.996141,0.124503
+bicubic,R  ideal (DCT) interpolation,114,30.089,0.856718,0.00178552
+bicubic,R  bicubic,114,29.6366,0.846003,0.00248583

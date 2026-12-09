@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Single-image super-resolution based on hierarchical Dirichlet process using compound Poisson process"
+abstract: >-
+  Python and MATLAB implementation of the HDP-CPP single-image super-resolution
+  method (x2 and x3): the frequency-domain coefficients of the 2D-DWT filter bank
+  are tied to clusters whose spacing along the frequency axis is a compound Poisson
+  process (a hierarchical Dirichlet process hidden semi-Markov model with Poisson
+  steps), learned from an image bank of 28 LR-HR pairs by blocked Gibbs sampling
+  with 8000 sweeps per pair; an HDP mixture of Gaussian operators shared by the two
+  scale relations of a two-level decomposition predicts the level-0 sub-bands, with
+  self-validation across scales; compound-Poisson noise is removed in the learned
+  wavelet domain. Includes the ideal-LPF and bicubic degradations, measurements on
+  Set5, Set14, BSD100 and Urban100, an ablation study, studies of the image-bank
+  size, the Gibbs budget, noise and the post-filter, block diagrams, figures,
+  Python tests and a MATLAB/Octave parity suite.
+authors:
+  - family-names: "Khalili Sadaghiani"
+    given-names: "Abdolvahab"
+    orcid: "https://orcid.org/0000-0003-4870-2768"
+    affiliation: "Department of Electrical Engineering, Linköping University, Linköping, Sweden"
+repository-code: "https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process"
+url: "https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-09"
+keywords:
+  - single-image super-resolution
+  - discrete wavelet transform
+  - filter bank learning
+  - hierarchical Dirichlet process
+  - compound Poisson process
+  - hidden semi-Markov model
+  - blocked Gibbs sampling
+  - Bayesian nonparametrics
+  - Poisson noise
+references:
+  - type: article
+    title: "Novel computation-efficient single-image super-resolution based on hierarchical Dirichlet process using compound Poisson process"
+    authors:
+      - family-names: "Khalili Sadaghiani"
+        given-names: "AbdolVahab"
+        orcid: "https://orcid.org/0000-0003-4870-2768"
+      - family-names: "Sargolzaei"
+        given-names: "Hamid"
+      - family-names: "Forouzandeh"
+        given-names: "Behjat"
+    journal: "International Journal of Image and Graphics"
+    volume: 26
+    issue: 4
+    start: 2650027
+    year: 2026
+    doi: "10.1142/S0219467826500270"

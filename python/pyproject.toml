@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dwt-hdpcpp"
+version = "1.0.0"
+description = "Single-image super-resolution based on hierarchical Dirichlet process using compound Poisson process (reference implementation)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Abdolvahab Khalili Sadaghiani" }]
+dependencies = ["numpy>=1.21", "scipy>=1.8", "pillow>=9.0"]
+
+[project.optional-dependencies]
+experiments = ["matplotlib>=3.5", "pytest>=7"]
+
+[project.scripts]
+dwt-hdpcpp = "dwt_hdpcpp.cli:main"
+
+[tool.setuptools]
+packages = ["dwt_hdpcpp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
