@@ -8,8 +8,9 @@ python -m pytest python/tests -q          # Python: unit, sampler-correctness an
 >> cd matlab; setup_paths; run_all_tests  % MATLAB / Octave: parity with Python and smoke test
 ```
 
-The Python suite needs only the files of the repository (the redistributable images of
-`data/test_images` and the bundled models); it does not need the fetched benchmark images.
+The Python suite — 77 tests, about 12 s on one core — needs only the files of the repository (the
+redistributable images of `data/test_images` and the bundled models); it does not need the fetched
+benchmark images.
 
 ## 9.1 Python
 
@@ -31,8 +32,10 @@ The Python suite needs only the files of the repository (the redistributable ima
 | | `test_quantize_rounds_half_away_from_zero` | MATLAB `uint8` rounding and clipping |
 | | `test_compound_poisson_moments` | mean and variance of the compound-Poisson noise model (200,000 draws) |
 | | `test_colour_conversions`, `test_metrics` | BT.601 round trip, PSNR and SSIM identities |
-| `test_hdpcpp.py` | `test_backward_messages_equal_brute_force_enumeration` | the explicit-duration messages equal the sum over all 3⁵ paths (Poisson and geometric steps) |
+| `test_hdpcpp.py` | `test_backward_messages_equal_brute_force_enumeration` | the explicit-duration messages equal the sum over all 3⁵ paths (Poisson, geometric and negative-binomial steps) |
 | | `test_geometric_steps_give_the_hmm` | with geometric steps the model's likelihood equals the HMM forward algorithm |
+| | `test_negbin_steps_connect_geometric_and_poisson` | negative-binomial steps: r = 1 gives the geometric tables exactly, r = 10⁷ the Poisson ones; pmf sums to 1, survival = tail sum, mean 1 + λ |
+| | `test_negbin_shape_is_learned_from_the_steps` | the shape posterior (p integrated out): geometric steps → median r ≤ 2, Poisson steps → median r ≥ 24 |
 | | `test_segments_round_trip` | segments ↔ state paths, censoring flag |
 | | `test_sampler_recovers_a_piecewise_constant_profile` | the blocked Gibbs sampler recovers a three-segment profile and its two boundaries |
 | | `test_crt_mean_and_large_counts` | CRT counts: exact mean, Poisson tail for 10⁹ customers |
@@ -45,6 +48,12 @@ The Python suite needs only the files of the repository (the redistributable ima
 | | `test_interscale_training_and_storage` | two relations as two groups, prediction shapes, save/load identity |
 | | `test_gat_stabilises_and_inverts` | Anscombe transform: unit variance and unbiased inverse |
 | | `test_two_state_shrinkage_and_denoising` | two-state shrinkage halves the error; denoising raises the PSNR by more than 2 dB |
+| `test_poisson_family.py` | `test_s01_homogeneous_poisson_process` … `test_s11_imaging_noise_models` | **one smoke test per scenario** of [chapter 10](10_poisson_family.md): the scenario at a quarter of its size, every closed-form check must hold (146 checks at full size) |
+| | `test_panjer_fft_and_closed_forms_agree` | Panjer recursion = negative binomial and Pólya–Aeppli closed forms = FFT law, to 1e-13 |
+| | `test_denoise_vst_with_the_gat_is_the_method_denoiser` | `denoise_vst` with the GAT is bit-identical to `denoise` |
+| | `test_negative_binomial_vst_and_unbiased_inverse` | Anscombe's negative-binomial transform: unit variance, unbiased inverse |
+| | `test_duration_study_smoke` | the four step laws on a synthetic segmentation: valid boundary probabilities and scores |
+| | `test_noise_study_smoke[...]` | each of the six noise models through the up-scaling: the matched transform beats no denoising (and, for the filtered shot noise, the white-noise sub-band power) |
 | `test_pipeline_smoke.py` | `test_train_and_upscale_end_to_end` | **smoke test**: train (×2 ideal, ×2 bicubic, ×3 ideal), up-scale, ρ in [0, 1], LL path beats bicubic, save/load gives identical outputs |
 | | `test_odd_sizes_and_colour` | odd image sizes and colour up-scaling |
 | | `test_noisy_input_is_denoised` | the noise removal inside the up-scaling raises the PSNR by more than 1 dB |
@@ -55,6 +64,6 @@ The Python suite needs only the files of the repository (the redistributable ima
 
 | File | What it checks |
 |---|---|
-| `tests/test_parity.m` | every deterministic stage against the Python golden vectors (`matlab/tests/golden`): filters, all 2D-DWT bands, wavelet zero padding, least-squares targets, degradations, `imresize`, PSNR, SSIM, patches, HDP-CPP duration tables and messages, Levenberg–Marquardt, and the complete up-scaling with each bundled model (sub-bands, ρ, LL path, output) |
+| `tests/test_parity.m` | every deterministic stage against the Python golden vectors (`matlab/tests/golden`): filters, all 2D-DWT bands, wavelet zero padding, least-squares targets, degradations, `imresize`, PSNR, SSIM, patches, HDP-CPP duration tables and messages (Poisson, geometric and negative-binomial steps), Levenberg–Marquardt, and the complete up-scaling with each bundled model (sub-bands, ρ, LL path, output) — 96 checks |
 | `tests/smoke_test.m` | messages against the sum over all 81 segmentations; a small model trained in MATLAB improves on the Daub-8 start; denoising raises the PSNR |
 | `tests/run_all_tests.m` | runs both |

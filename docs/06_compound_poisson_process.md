@@ -4,6 +4,11 @@ The compound Poisson process (CPP) appears twice in the method: as the prior tha
 clusters of the wavelet coefficients along the frequency axis (the intra-scale phase), and as the
 model of image formation behind the Poisson noise that the method removes. This chapter builds it
 up from its definition, with the numbers that the code and the tests use.
+[Chapter 10](10_poisson_family.md) extends it to the whole Poisson family — from the homogeneous
+Poisson process through the inhomogeneous, spatial, mixed, Cox, shot-noise, Lévy and Hawkes processes
+to the renewal steps of the segmentation — with a scenario, a figure and a smoke test for every
+variant, the negative-binomial step law that connects the HDP-HMM and the HDP-CPP, and six noise
+models of the family through the up-scaling.
 
 ## 6.1 Definition
 
@@ -141,3 +146,7 @@ to the grey-level scale. [Sect. 5.9](05_experiments_and_ablation.md#59-compound-
 |---|---|---|---|---|
 | prior of tied coefficients (intra-scale) | frequency bin of the filter | cluster boundaries, steps $`1 + \mathrm{Poisson}(\lambda_k)`$ | jumps between Gaussian cluster values | $`\lambda_k`$, $`\mu_k`$, $`\sigma_k`$, segmentation |
 | image formation (noise) | pixel exposure | detected events, $`\mathrm{Poisson}(x/\alpha)`$ | Gaussian gains $`\mathcal N(\alpha, \sigma_D^2)`$ | — (the dispersion is an input) |
+
+Other step laws (negative binomial, with a learned shape), other mark laws (gamma, geometric,
+logarithmic, ±1) and other noise models (mixed Poisson, afterpulsing, filtered shot noise) are in
+[chapter 10](10_poisson_family.md).

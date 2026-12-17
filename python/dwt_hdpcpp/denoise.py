@@ -46,7 +46,9 @@ def gat(y: np.ndarray, a: float, sigma_r: float = 0.0) -> np.ndarray:
 
 
 def inverse_gat(D: np.ndarray, a: float, sigma_r: float = 0.0) -> np.ndarray:
-    D = np.maximum(np.asarray(D, dtype=np.float64), 1e-3)
+    # E[f(y) | x] >= f(0) = 2 sqrt(3/8) for x >= 0, so a smaller D maps to x = 0; below this point the
+    # closed-form approximation would turn negative and then grow without bound as D -> 0
+    D = np.maximum(np.asarray(D, dtype=np.float64), SQRT32)
     s = sigma_r / a
     z = (0.25 * D ** 2 + 0.25 * SQRT32 / D - 1.375 / D ** 2 + 0.625 * SQRT32 / D ** 3 - 0.125 - s * s)
     return a * np.maximum(z, 0.0)
@@ -86,23 +88,68 @@ def two_state_shrink(c: np.ndarray, sn2: float) -> np.ndarray:
 
 def denoise(X: np.ndarray, bank, scale: int, a: float, sigma_r: float = 0.0, levels: int = 2) -> np.ndarray:
     """Remove compound-Poisson noise from an LR image with the learned bank."""
+    return denoise_vst(X, bank, scale, lambda y: gat(y, a, sigma_r), lambda D: inverse_gat(D, a, sigma_r), levels)
+
+
+_POWER_CACHE: dict = {}
+
+
+def subband_noise_power(bank, scale: int, levels: int, kernel: np.ndarray, size: int = 1024, seed: int = 0) -> dict:
+    """Variance of every detail sub-band for the unit-variance correlated noise (h * w) / ||h||.
+
+    w is white; the noise has the covariance (h * h~)(r) / sum(h^2) of photon noise
+    blurred by h after detection (Campbell's theorem, ``poisson.shot_noise``).  The
+    variances are measured on one periodic noise field of size x size (fixed seed,
+    cached), so the decimated sub-bands hold 64,000 or more coefficients.
+    """
+    k = np.asarray(kernel, dtype=np.float64)
+    key = (tuple(np.asarray(f).tobytes() for f in bank), scale, levels, k.tobytes(), k.shape, size, seed)
+    if key not in _POWER_CACHE:
+        q = scale ** levels
+        n = q * int(np.ceil(size / q))
+        K = np.zeros((n, n))
+        r0, c0 = k.shape[0] // 2, k.shape[1] // 2
+        K[np.ix_(np.arange(-r0, k.shape[0] - r0) % n, np.arange(-c0, k.shape[1] - c0) % n)] = k / np.sqrt(np.sum(k * k))
+        w = np.random.default_rng(seed).standard_normal((n, n))
+        noise = np.real(np.fft.ifft2(np.fft.fft2(w) * np.fft.fft2(K)))
+        coeffs = wavedec2(noise, bank, scale, levels)
+        _POWER_CACHE[key] = {(lev, ij): float(np.var(B)) for lev in range(1, levels + 1)
+                             for ij, B in coeffs[lev].items()}
+    return _POWER_CACHE[key]
+
+
+def denoise_vst(X: np.ndarray, bank, scale: int, forward, inverse, levels: int = 2,
+                noise_kernel: np.ndarray | None = None) -> np.ndarray:
+    """Denoising with any variance-stabilising transform ``forward`` and its unbiased ``inverse``.
+
+    ``denoise`` is the case of the generalised Anscombe transform; the noise
+    models of the Poisson family with a quadratic variance (mixed Poisson) use
+    their own transform (``poisson.imaging``).  ``noise_kernel`` h declares noise
+    that is correlated across pixels, (h * w) / ||h|| after the transform: the
+    noise power of every sub-band is then that of this covariance
+    (``subband_noise_power``) instead of the white-noise power.
+    """
     X = np.asarray(X, dtype=np.float64)
     R0, C0 = X.shape
     q = scale ** levels
     pr, pc = (-R0) % q, (-C0) % q
     Xp = np.pad(X, ((0, pr), (0, pc)), mode="symmetric")
-    D = gat(Xp, a, sigma_r)
+    D = forward(Xp)
     coeffs = wavedec2(D, bank, scale, levels)
     removed = {"LL": np.zeros_like(coeffs["LL"])}
     gains = [float(np.sum(f * f)) for f in bank]
+    power = None if noise_kernel is None else subband_noise_power(bank, scale, levels, noise_kernel)
     for lev in range(1, levels + 1):
         removed[lev] = {}
         for (i, j), B in coeffs[lev].items():
-            # white unit noise after GAT, propagated through the analysis filters
-            sn2 = gains[i] * gains[j] * (gains[0] ** (2 * (lev - 1)))
+            if power is None:
+                # white unit noise after GAT, propagated through the analysis filters
+                sn2 = gains[i] * gains[j] * (gains[0] ** (2 * (lev - 1)))
+            else:
+                sn2 = power[(lev, (i, j))]
             removed[lev][(i, j)] = B - two_state_shrink(B, sn2)
     Dd = D - waverec2(removed, bank, scale)
-    return inverse_gat(Dd, a, sigma_r)[:R0, :C0]
+    return inverse(Dd)[:R0, :C0]
 
 
 def post_filter(Y: np.ndarray, sigma: float) -> np.ndarray:

@@ -405,8 +405,8 @@ a" = events worth a grey levels each (variance a·x); "cpp" adds Gaussian marks
 <!-- BEGIN:noise -->
 | Noise (LR image) | LR PSNR | bicubic | HDP-CPP, no denoising | HDP-CPP + post-filter 0.7 | HDP-CPP + CPP denoising | HDP-CPP + CPP denoising + post-filter 0.5 |
 |---|---|---|---|---|---|---|
-| poisson a=0.25 | 33.62 | 29.73 / 0.807 | 29.77 / 0.793 | 30.09 / 0.826 | 30.49 / 0.838 | 30.45 / 0.843 |
-| poisson a=1 | 27.60 | 27.00 / 0.671 | 26.34 / 0.633 | 27.71 / 0.709 | 28.32 / 0.753 | 28.39 / 0.764 |
+| poisson a=0.25 | 33.62 | 29.73 / 0.807 | 29.77 / 0.793 | 30.09 / 0.826 | 30.57 / 0.838 | 30.53 / 0.843 |
+| poisson a=1 | 27.60 | 27.00 / 0.671 | 26.34 / 0.633 | 27.71 / 0.709 | 28.39 / 0.753 | 28.46 / 0.764 |
 | poisson a=4 | 21.58 | 22.68 / 0.462 | 21.56 / 0.414 | 23.70 / 0.510 | 25.36 / 0.611 | 25.56 / 0.629 |
 | cpp a=1, sD=0.5, sr=2 | 26.51 | 26.33 / 0.636 | 25.56 / 0.595 | 27.10 / 0.678 | 27.90 / 0.732 | 27.99 / 0.744 |
 <!-- END:noise -->
@@ -414,9 +414,11 @@ a" = events worth a grey levels each (variance a·x); "cpp" adds Gaussian marks
 Up-scaling a noisy image without denoising enlarges the noise with the image: HDP-CPP then falls
 below bicubic interpolation from a = 1 on. The compound-Poisson denoising inside the up-scaling
 (generalised Anscombe transform, two-state shrinkage of the learned two-level decomposition)
-reverses this: +0.77 to +2.68 dB over bicubic interpolation of the noisy image, +0.73 to
+reverses this: +0.84 to +2.68 dB over bicubic interpolation of the noisy image, +0.80 to
 +3.81 dB over HDP-CPP without denoising, and higher SSIM in every setting; the gain grows with the
-noise. A Gaussian post-filter alone recovers part of the loss (+0.36 to +1.02 dB over bicubic), and
+noise. (Measured with the inverse transform held at zero below $`f(0)`$; before this correction,
+[Sect. 10.13](10_poisson_family.md#1013-noise-models-of-the-poisson-family-in-the-up-scaling), the
+denoised results at a = 0.25 and a = 1 were 0.06–0.08 dB lower.) A Gaussian post-filter alone recovers part of the loss (+0.36 to +1.02 dB over bicubic), and
 after denoising a post-filter of σ = 0.5 adds 0.07–0.20 dB from a = 1 on.
 
 Gaussian post-filter of standard deviation σ (HR pixels) on the output, without denoising, mean

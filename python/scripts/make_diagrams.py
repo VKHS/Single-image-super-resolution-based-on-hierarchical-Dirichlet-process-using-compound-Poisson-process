@@ -1,6 +1,7 @@
 """Block diagrams of the method (Graphviz): docs/diagrams/*.dot -> .png and .svg.
 
-    python python/scripts/make_diagrams.py
+    python python/scripts/make_diagrams.py                   # every diagram
+    python python/scripts/make_diagrams.py poisson_family    # one diagram
 
 The graphical model of the HDP-CPP (docs/diagrams/hdpcpp_graphical_model.png) is drawn by
 make_figures.py.
@@ -134,9 +135,58 @@ digraph G {{
 """
 
 
+DIAGRAMS["poisson_family"] = f"""
+digraph G {{
+  graph [rankdir=TB, {FONT}, fontsize=11, nodesep=0.25, ranksep=0.38, pad=0.25, newrank=true];
+  node  [shape=box, style="rounded,filled", fillcolor="#f7fafc", color="{GREY}", {FONT}, fontsize=10];
+  edge  [color="{GREY}", arrowsize=0.6, {FONT}, fontsize=8.5, fontcolor="{GREY}"];
+
+  hpp [label="S1  homogeneous Poisson process\nN(t) ~ Poisson(lambda t), Exp(lambda) gaps,\nindependent increments", fillcolor="#ebf4ff", penwidth=1.6];
+  ipp [label="S2  inhomogeneous Poisson process\nintensity lambda(t): thinning,\ntime change, time rescaling"];
+  spp [label="S3  spatial Poisson process\npixel counts, photon-limited images"];
+  ops [label="S4  superposition, thinning, marking\n(the Poisson property is kept)"];
+  cpp [label="S5  compound Poisson process\nY = sum_(i <= N) D_i,  kappa_m = lambda E[D^m]\nPanjer recursion, FFT law", fillcolor="#fff5f5", penwidth=1.6];
+  marks [fillcolor="#fffaf0", fontsize=9.5, label="marks D and the law of Y\\l  D = alpha: scaled Poisson\\l  D ~ N: Poisson mixture of Gaussians (article)\\l  D ~ Gamma: Tweedie, EMCCD gain\\l  D ~ Geom: Polya-Aeppli\\l  D ~ Log: negative binomial\\l  D = +-1: Skellam\\l"];
+  mix [label="S6  mixed Poisson and Cox processes\nrandom intensity: negative binomial,\nlog-Gaussian Cox, compound Cox"];
+  shot [label="S7  shot noise\nsum_i D_i h(t - tau_i), Campbell's theorem,\nphoton noise filtered by a PSF"];
+  levy [label="S8  Levy view\nfinite Levy measure = CPP;\ngamma process = limit of CPPs"];
+  dp [label="normalised gamma process\n= Dirichlet process (Ferguson)\nweak limit Dir(gamma/K)", fillcolor="#f0fff4"];
+  hawkes [label="S9  Hawkes process\nself-exciting; Borel clusters,\nFano factor 1/(1 - n)^2"];
+  ren [label="S10  discrete renewal steps\n1 + Poisson | 1 + NB(r) | geometric\nhazard, renewal density"];
+  noise [label="S11  image-formation noise\nPoisson, Poisson-Gaussian, EMCCD,\nmixed, afterpulsing, filtered shot noise"];
+  method [label="HDP-CPP super-resolution\ncluster weights | segment lengths |\ncluster values | noise removal", shape=box, style="rounded,filled,bold", fillcolor="#fefcbf", penwidth=2.0];
+
+  {{ rank=same; ipp; spp; ops; hawkes; ren; }}
+  {{ rank=same; cpp; mix; marks; }}
+  {{ rank=same; shot; levy; noise; }}
+  hpp -> ipp [label="lambda -> lambda(t)"];
+  hpp -> spp [label="line -> plane"];
+  hpp -> ops;
+  ops -> cpp [label="mark and add"];
+  marks -> cpp [arrowhead=none, style=dashed];
+  ipp -> mix [label="random lambda"];
+  cpp -> mix [label="compound Cox"];
+  cpp -> shot [label="filter h"];
+  cpp -> levy [label="Levy measure"];
+  levy -> dp [label="normalise"];
+  hpp -> hawkes [label="self-excitation"];
+  hpp -> ren [label="gaps on the\nbin lattice"];
+  spp -> noise; cpp -> noise; mix -> noise; shot -> noise; hawkes -> noise;
+  dp -> method [label="cluster weights (HDP)", color="{BLUE}", fontcolor="{BLUE}"];
+  ren -> method [label="segment lengths (HSMM)", color="{BLUE}", fontcolor="{BLUE}"];
+  cpp -> method [label="Gaussian marks = jumps\nbetween cluster values", color="{BLUE}", fontcolor="{BLUE}"];
+  noise -> method [label="variance-stabilised\ndenoising", color="{RED}", fontcolor="{RED}"];
+}}
+"""
+
+
 def main() -> int:
+    import sys
     OUT.mkdir(parents=True, exist_ok=True)
+    names = sys.argv[1:] or list(DIAGRAMS)
     for name, src in DIAGRAMS.items():
+        if name not in names:
+            continue
         dot = OUT / f"{name}.dot"
         dot.write_text(src.strip() + "\n")
         for fmt in ("png", "svg"):

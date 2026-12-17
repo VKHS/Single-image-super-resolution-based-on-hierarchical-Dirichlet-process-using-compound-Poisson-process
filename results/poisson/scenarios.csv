@@ -1,0 +1,147 @@
+scenario,quantity,theory,measured,error,kind,tolerance,ok
+S1,"E N(T), exponential gaps",10,9.9985,0.00015,rel,0.025,1
+S1,"Var N(T), exponential gaps",10,10.039,0.00389977,rel,0.114564,1
+S1,"E N(T), uniform order statistics",10,10.0235,0.00235,rel,0.025,1
+S1,"Var N(T), uniform order statistics",10,10.1654,0.0165448,rel,0.114564,1
+S1,"TV(empirical law of N(T), Poisson(λT))",0,0.022597,0.022597,abs,0.0729744,1
+S1,mean gap 1/λ,0.5,0.498523,0.00295415,rel,0.0558215,1
+S1,"KS(gaps, Exp(λ))",0,0.01044,0.01044,abs,0.0248964,1
+S1,"KS(arrival times / T, U(0, 1)) - conditional uniformity",0,0.00389019,0.00389019,abs,0.0111508,1
+S1,"corr(N(0, T/2), N(T/2, T)) - independent increments",0,-0.0066734,0.0066734,abs,0.0790569,1
+S2,Λ(T) = ∫ λ (trapezoid on 4001 points),40,40,1.42109e-15,rel,1e-06,1
+S2,"E N(T), thinning",40,40.098,0.00245,rel,0.0144338,1
+S2,"Var N(T), thinning",40,38.8311,0.0292234,rel,0.129904,1
+S2,"E N(T), time change",40,40.1037,0.00259167,rel,0.0144338,1
+S2,acceptance rate Λ(T) / (λmax T),0.571429,0.572687,0.00220184,rel,0.00954585,1
+S2,"KS(Λ(τ)/Λ(T), U(0, 1)) - arrivals follow λ(t)",0,0.00161156,0.00161156,abs,0.00642958,1
+S2,"KS(Λ(τi) − Λ(τi−1), Exp(1)) - time-rescaling theorem",0,0.0063428,0.0063428,abs,0.0111329,1
+S3,E nearest-neighbour distance 1/(2√ρ),0.707107,0.708993,0.00266783,rel,0.0445285,1
+S3,quadrat dispersion index Var/mean,1,0.986534,0.0134655,rel,0.353553,1
+S3,photon image: total count = b Σx (b = 10),240319,239811,0.00211524,rel,0.0101994,1
+S3,photon image: Σ(c − bx)² / Σ bx (b = 10),1,1.00454,0.00454007,rel,0.0368606,1
+S3,points from the intensity image: Σ(c − bx)² / Σ bx,1,0.992636,0.0073637,rel,0.0368606,1
+S4,superposition: E N = (λ1 + λ2) T,35,35.092,0.00262857,rel,0.0133631,1
+S4,superposition: Var N = (λ1 + λ2) T,35,33.875,0.0321418,rel,0.112599,1
+S4,superposition: share of process 1 = λ1/(λ1 + λ2),0.285714,0.285756,0.000146045,rel,0.0233547,1
+S4,"superposition: KS(gaps, Exp(λ1 + λ2))",0,0.0114805,0.0114805,abs,0.026784,1
+S4,thinning: E kept = p λ T,9,9.06625,0.00736111,rel,0.0263523,1
+S4,thinning: E removed = (1 − p) λ T,21,20.988,0.000571429,rel,0.0172516,1
+S4,"thinning: corr(kept, removed) = 0 (independent processes)",0,-0.00200811,0.00200811,abs,0.0790569,1
+S4,marking: E count of colour 1 = 0.5 λ T,20,20.0775,0.003875,rel,0.0176777,1
+S4,marking: E count of colour 2 = 0.3 λ T,12,11.9325,0.005625,rel,0.0228218,1
+S4,marking: E count of colour 3 = 0.2 λ T,8,7.96925,0.00384375,rel,0.0279508,1
+S4,marking: max |corr| between colours,0,0.00939455,0.00939455,abs,0.0790569,1
+S4,thinning with p(t) = t/T: E kept = λ T / 2,15,14.9552,0.00298333,rel,0.0204124,1
+S5,degenerate: mean λ E[D],8,7.9939,0.0007625,rel,0.00790569,1
+S5,degenerate: variance λ E[D²],16,15.971,0.00181483,rel,0.0237171,1
+S5,degenerate: skewness κ3/κ2^1.5,0.5,0.500074,7.36526e-05,abs,0.0580948,1
+S5,"degenerate: |E e^(iuY) − exp(λ(φD(u) − 1))|, u = 0.7",0,0.000506557,0.000506557,abs,0.0158114,1
+S5,gaussian: mean λ E[D],1.2,1.20568,0.00472934,rel,0.0275126,1
+S5,gaussian: variance λ E[D²],4.36,4.38246,0.00515244,rel,0.026204,1
+S5,gaussian: skewness κ3/κ2^1.5,0.407296,0.380954,0.0263422,abs,0.0811742,1
+S5,"gaussian: |E e^(iuY) − exp(λ(φD(u) − 1))|, u = 0.7",0,0.00435357,0.00435357,abs,0.0158114,1
+S5,gamma: mean λ E[D],4,3.99719,0.000703748,rel,0.0111803,1
+S5,gamma: variance λ E[D²],8,7.95273,0.00590877,rel,0.0295804,1
+S5,gamma: skewness κ3/κ2^1.5,1.06066,1.04738,0.0132757,abs,0.11619,1
+S5,"gamma: |E e^(iuY) − exp(λ(φD(u) − 1))|, u = 0.7",0,0.00202123,0.00202123,abs,0.0158114,1
+S5,geometric: mean λ E[D],10,10.0336,0.003358,rel,0.01,1
+S5,geometric: variance λ E[D²],40,39.9581,0.00104869,rel,0.0280624,1
+S5,geometric: skewness κ3/κ2^1.5,0.928919,0.915494,0.013425,abs,0.099923,1
+S5,"geometric: |E e^(iuY) − exp(λ(φD(u) − 1))|, u = 0.7",0,0.00168184,0.00168184,abs,0.0158114,1
+S5,logarithmic: mean λ E[D],6.54814,6.54579,0.000358882,rel,0.0097697,1
+S5,logarithmic: variance λ E[D²],16.3704,16.2532,0.00715359,rel,0.0293067,1
+S5,logarithmic: skewness κ3/κ2^1.5,0.988624,0.972538,0.0160857,abs,0.113193,1
+S5,"logarithmic: |E e^(iuY) − exp(λ(φD(u) − 1))|, u = 0.7",0,0.00314541,0.00314541,abs,0.0158114,1
+S5,rademacher: mean λ E[D],1.6,1.60934,0.0058375,rel,0.0197642,1
+S5,rademacher: variance λ E[D²],4,4.015,0.00375119,rel,0.0237171,1
+S5,rademacher: skewness κ3/κ2^1.5,0.2,0.200544,0.000543769,abs,0.0580948,1
+S5,"rademacher: |E e^(iuY) − exp(λ(φD(u) − 1))|, u = 0.7",0,0.00180761,0.00180761,abs,0.0158114,1
+S5,geometric: max |Panjer − Pólya–Aeppli closed form|,0,1.38778e-16,1.38778e-16,abs,1e-12,1
+S5,"geometric: TV(empirical, Pólya–Aeppli)",0,0.00688192,0.00688192,abs,0.0209274,1
+S5,logarithmic: max |Panjer − negative binomial|,0,1.249e-16,1.249e-16,abs,1e-12,1
+S5,logarithmic: max |FFT − Panjer|,0,4.16334e-17,4.16334e-17,abs,1e-12,1
+S5,"logarithmic: TV(empirical, negative binomial)",0,0.00537052,0.00537052,abs,0.0168913,1
+S5,"rademacher: max |FFT (marks −1, +1 on a circle) − Skellam|",0,1.11022e-16,1.11022e-16,abs,1e-12,1
+S5,"rademacher: TV(empirical, Skellam)",0,0.00439076,0.00439076,abs,0.012373,1
+S5,"degenerate: TV(empirical Y/α, Poisson(λ))",0,0.00199628,0.00199628,abs,0.0119816,1
+S5,gamma: P(Y = 0) = e^−λ (atom of the Tweedie law),0.0183156,0.01809,0.0123195,rel,0.115756,1
+S5,"gamma: KS(empirical, Tweedie series)",0,0.00192816,0.00192816,abs,0.00715188,1
+S5,gamma: Tweedie power p = (k + 2)/(k + 1),1.5,1.5,0,abs,1e-12,1
+S5,"gaussian: KS(empirical, Poisson mixture of Gaussians)",0,0.00299715,0.00299715,abs,0.00805188,1
+S6,gamma-mixed Poisson: E N = m,20,19.9841,0.0007965,rel,0.00790569,1
+S6,gamma-mixed Poisson: Var N = m + m²/L,100,100.084,0.000843362,rel,0.0283284,1
+S6,"gamma-mixed Poisson: TV(empirical, NB(L, L/(L + m)))",0,0.0101808,0.0101808,abs,0.0267739,1
+S6,LGCP: E λ = exp(μ + σ²/2),2.39443,2.34888,0.019026,rel,0.0603089,1
+S6,LGCP: Var N(pixel) = Eλ + Var λ,4.87885,4.7175,0.0330716,rel,0.142882,1
+S6,LGCP: pair correlation g(4) = exp(σ² C(4)),1.32362,1.27178,0.0391649,rel,0.123706,1
+S6,LGCP: Fano factor of 8×8 windows,48.5556,46.3458,0.0455116,rel,0.216022,1
+S6,compound Cox: E Y = EΛ E D,10,10.0029,0.000291543,rel,0.00968246,1
+S6,compound Cox: Var Y = EΛ E D² + VarΛ (E D)²,37.5,37.3076,0.0051304,rel,0.107331,1
+S7,E X = λ E[D] Σ h dt,2.49998,2.52765,0.0110655,rel,0.051961,1
+S7,Var X = λ E[D²] Σ h² dt,1.87494,1.93191,0.0303886,rel,0.178885,1
+S7,"bin-averaged kernel: Σ h dt = ∫ h = τ, so E X = λ E[D] τ",2.5,2.49998,6.14421e-06,rel,0.0001,1
+S7,bin-averaged kernel: Var X = λ E[D²] τ/2 to O(dt²/τ²),1.875,1.87494,3.3332e-05,rel,0.001,1
+S7,autocorrelation at lag τ = 0.5 (theory e^−1 for the continuous kernel),0.367879,0.383652,0.0157721,abs,0.126491,1
+S7,skewness κ3/κ2^1.5 at λ = 5 (Gaussian limit as λ grows),0.97368,0.925245,0.0497446,rel,0.25,1
+S7,PSF shot noise: E y = h * x,50,49.9705,0.000589973,rel,0.00176777,1
+S7,PSF shot noise: Var y = Σh² x,8.3758,8.33884,0.00441306,rel,0.0302375,1
+S7,PSF shot noise: correlation of neighbours = (h ⋆ h)(1)/Σh²,0.581608,0.582022,0.000413439,abs,0.03,1
+S8,jumps > ε form a CPP of rate a E1(b ε),12.6631,12.7125,0.00390278,rel,0.0222162,1
+S8,Γ(1) from the CPP of jumps > ε: mean a/b,2,1.99598,0.00200833,rel,0.0559017,1
+S8,Γ(1) from the CPP of jumps > ε: variance a/b²,2,1.92259,0.0387028,rel,0.176777,1
+S8,"KS(Γ(1), Gamma(a t, b))",0,0.0121815,0.0121815,abs,0.0352594,1
+S8,DP(1) by normalised gamma: E Σw² = 1/(1 + α),0.5,0.50394,0.00787965,rel,0.0378351,1
+S8,DP(1) by stick breaking: E Σw² = 1/(1 + α),0.5,0.503166,0.00633174,rel,0.0381909,1
+S8,DP(1) by normalised gamma: E max w = Golomb–Dickman,0.62433,0.628172,0.00615427,rel,0.0282998,1
+S8,DP(1) by stick breaking: E max w = Golomb–Dickman,0.62433,0.626102,0.00283875,rel,0.0286377,1
+S8,"weak limit Dir(γ/K): E Σβ² = (γ/K + 1)/(γ + 1), K = 12",0.541667,0.541717,9.25627e-05,rel,0.034433,1
+S8,CRP: E clusters after 100 customers = Σ α/(α + i),5.18738,5.13467,0.0101614,rel,0.0326418,1
+S9,Ogata thinning: rate μ/(1 − n),2,2.00682,0.00340833,rel,0.0288675,1
+S9,branching: rate μ/(1 − n),2,2.00522,0.00260833,rel,0.0288675,1
+S9,"Fano factor of N(W), W = 1",2.10364,2.11918,0.0073888,rel,0.0687045,1
+S9,"Fano factor of N(W), W = 16",3.8125,3.9074,0.0248911,rel,0.498063,1
+S9,Fano factor limit 1/(1 − n)²,4,4,7.5e-07,rel,0.0001,1
+S9,Borel cluster size: E C = 1/(1 − n),2,1.99045,0.004775,rel,0.0158114,1
+S9,Borel cluster size: Var C = n/(1 − n)³,4,3.94066,0.0148353,rel,0.083666,1
+S9,"Borel: TV(empirical, Borel pmf)",0,0.00309799,0.00309799,abs,0.00991599,1
+S9,afterpulsing pixel: E y = x,20,19.9935,0.000327,rel,0.00505076,1
+S9,afterpulsing pixel: Var y = x/(1 − n)²,40.8163,41.0854,0.00659321,rel,0.0245053,1
+S10,poisson: u(t) → 1/E[d] (t = 60),0.25,0.25,7.77156e-16,abs,0.002,1
+S10,poisson: segment-count law sums to 1,1,1,1.77636e-15,abs,1e-09,1
+S10,poisson: E segments on 60 bins (exact law vs simulation),15.4688,15.479,0.000662626,rel,0.0100148,1
+S10,poisson: max |boundary frequency − u(t)|,0,0.0168961,0.0168961,abs,0.0456435,1
+S10,negbin: u(t) → 1/E[d] (t = 60),0.25,0.25,4.996e-16,abs,0.002,1
+S10,negbin: segment-count law sums to 1,1,1,1.33227e-15,abs,1e-09,1
+S10,negbin: E segments on 60 bins (exact law vs simulation),15.5391,15.475,0.00412267,rel,0.0130794,1
+S10,negbin: max |boundary frequency − u(t)|,0,0.0203333,0.0203333,abs,0.0456435,1
+S10,geometric: u(t) → 1/E[d] (t = 60),0.25,0.25,1.66533e-16,abs,0.002,1
+S10,geometric: segment-count law sums to 1,1,1,1.9984e-15,abs,1e-09,1
+S10,geometric: E segments on 60 bins (exact law vs simulation),15.75,15.748,0.000126984,rel,0.0192777,1
+S10,geometric: max |boundary frequency − u(t)|,0,0.015,0.015,abs,0.0456435,1
+S10,"geometric: max_d |h(d) − 1/(1 + λ)|, d ≤ 30 (memoryless)",0,0,0,abs,1e-12,1
+S10,poisson: hazard h(1) = P(d = 1) = e^−λ,0.0497871,0.0497871,0,rel,1e-12,1
+S10,poisson: Var d (variance of the step),3,3,1.18424e-15,rel,1e-09,1
+S10,negbin: Var d (variance of the step),5.25,5.25,6.76707e-16,rel,1e-09,1
+S10,geometric: Var d (variance of the step),12,12,2.96059e-16,rel,1e-09,1
+S11,poisson: E y = x (x = 50),50,50.0139,0.0002778,rel,0.00189737,1
+S11,poisson: Var y = V(x) (x = 50),50,49.6406,0.00718706,rel,0.04,1
+S11,poisson: Var f(y) of the matched transform (x = 50),1,0.992717,0.00728269,rel,0.06,1
+S11,poisson: inverse(E f(y)) = x (x = 50),50,50.0307,0.000614894,rel,0.02,1
+S11,poisson_gaussian: E y = x (x = 50),50,49.9981,3.8143e-05,rel,0.00217991,1
+S11,poisson_gaussian: Var y = V(x) (x = 50),66,66.1196,0.00181265,rel,0.04,1
+S11,poisson_gaussian: Var f(y) of the matched transform (x = 50),1,1.00366,0.00365747,rel,0.06,1
+S11,poisson_gaussian: inverse(E f(y)) = x (x = 50),50,50.011,0.000219695,rel,0.02,1
+S11,emccd: E y = x (x = 50),50,50.0121,0.000242875,rel,0.00268328,1
+S11,emccd: Var y = V(x) (x = 50),100,100.222,0.00221682,rel,0.04,1
+S11,emccd: Var f(y) of the matched transform (x = 50),1,0.991649,0.00835095,rel,0.06,1
+S11,emccd: inverse(E f(y)) = x (x = 50),50,50.0516,0.00103117,rel,0.02,1
+S11,negbin: E y = x (x = 50),50,50.025,0.0005003,rel,0.00268328,1
+S11,negbin: Var y = V(x) (x = 50),100,99.8448,0.00155181,rel,0.04,1
+S11,negbin: Var f(y) of the matched transform (x = 50),1,0.997484,0.00251562,rel,0.06,1
+S11,negbin: inverse(E f(y)) = x (x = 50),50,50.0282,0.000564303,rel,0.02,1
+S11,afterpulse: E y = x (x = 50),50,50.0198,0.0003968,rel,0.00271052,1
+S11,afterpulse: Var y = V(x) (x = 50),102.041,102.221,0.00176263,rel,0.04,1
+S11,afterpulse: Var f(y) of the matched transform (x = 50),1,0.989012,0.0109883,rel,0.06,1
+S11,afterpulse: inverse(E f(y)) = x (x = 50),50,50.0615,0.00123028,rel,0.02,1
+S11,correlated_shot: E y = x (x = 50),50,49.9612,0.000776154,rel,0.00379655,1
+S11,correlated_shot: Var y = V(x) (x = 50),33.5032,33.4477,0.00165702,rel,0.0324698,1

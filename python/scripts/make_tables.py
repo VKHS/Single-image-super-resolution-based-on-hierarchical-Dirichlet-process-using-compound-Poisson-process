@@ -239,6 +239,118 @@ def tables() -> dict[str, str]:
         T["self_validation"] = md(["Set14 + B100, ×2, ideal", "without self-validation", "with self-validation"], rows)
         T["self_validation_corr"] = (f"Correlation of ρ(2→1) with the best ρ(1→0) over {r21.size} image-band pairs: "
                                      f"{np.corrcoef(r21, r10)[0, 1]:.2f}.")
+    T.update(poisson_tables())
+    return T
+
+
+# ------------------------------------------------------------------------ the Poisson family
+POI = RES / "poisson"
+SCEN = {"S1": ("homogeneous Poisson process", "`test_s01_homogeneous_poisson_process`", "p01 (a–c)"),
+        "S2": ("inhomogeneous Poisson process", "`test_s02_inhomogeneous_poisson_process`", "p01 (d–f)"),
+        "S3": ("spatial Poisson process, photon-limited images", "`test_s03_spatial_poisson_process_and_photon_imaging`",
+               "p02 (a–f)"),
+        "S4": ("superposition, thinning, marking", "`test_s04_superposition_thinning_marking`", "p02 (g–h)"),
+        "S5": ("compound Poisson process, six mark families", "`test_s05_compound_poisson_mark_families`", "p03"),
+        "S6": ("mixed Poisson laws, Cox processes", "`test_s06_mixed_poisson_and_cox_processes`", "p04 (a–d)"),
+        "S7": ("shot noise (filtered Poisson process)", "`test_s07_shot_noise`", "p04 (e–h)"),
+        "S8": ("Lévy view: gamma process, Dirichlet process", "`test_s08_levy_gamma_process_and_dirichlet_process`",
+               "p05"),
+        "S9": ("Hawkes self-exciting process", "`test_s09_hawkes_process`", "p06"),
+        "S10": ("discrete renewal steps of the segmentation", "`test_s10_renewal_steps`", "p07"),
+        "S11": ("image-formation noise models", "`test_s11_imaging_noise_models`", "p08")}
+NOISE_METHODS = ["bicubic", "HDP-CPP, no denoising", "HDP-CPP + Poisson denoising (GAT, a = 1)",
+                 "HDP-CPP + matched denoising"]
+DUR = [("poisson", "Poisson steps (HDP-CPP)"), ("negbin4", "NB steps, r = 4"), ("negbin_learned", "NB steps, r learned"),
+       ("geometric", "geometric steps (HDP-HMM)")]
+
+
+def _num(v: float) -> str:
+    if v == 0:
+        return "0"
+    a = abs(v)
+    if a >= 1e4 or a < 1e-3:
+        return f"{v:.3g}"
+    return f"{v:.4g}"
+
+
+def poisson_tables() -> dict[str, str]:
+    T = {}
+    summ = read(POI / "scenario_summary.csv")
+    if summ:
+        rows = []
+        for r in summ:
+            title, test, fig = SCEN[r["scenario"]]
+            rows.append([f"**{r['scenario']}**", title, f"{int(r['held'])} / {int(r['checks'])}", test, fig])
+        tot = sum(int(r["checks"]) for r in summ)
+        held = sum(int(r["held"]) for r in summ)
+        rows.append(["", "**all scenarios**", f"**{held} / {tot}**", "`python -m pytest python/tests/test_poisson_family.py`",
+                     ""])
+        T["poisson_scenarios"] = md(["", "Scenario", "closed-form checks that hold (full size)", "smoke test (¼ size)",
+                                     "figure"], rows)
+    chk = read(POI / "scenarios.csv")
+    if chk:
+        rows = [[r["scenario"], str(r["quantity"]).replace("|", "\\|"), _num(r["theory"]), _num(r["measured"]),
+                 _num(r["error"]) + (" (rel.)" if r["kind"] == "rel" else ""), _num(r["tolerance"]),
+                 "yes" if int(r["ok"]) else "**no**"] for r in chk]
+        T["poisson_checks"] = md(["", "quantity", "theory", "measured", "error", "tolerance", "holds"], rows)
+    ns = read(POI / "noise_family_summary.csv")
+    if ns:
+        idx = {(r["noise"], r["method"]): r for r in ns}
+        keys = list(dict.fromkeys(r["noise"] for r in ns))
+        rows = []
+        for k in keys:
+            any_ = next(r for r in ns if r["noise"] == k)
+            best = max(idx[(k, m)]["psnr"] for m in NOISE_METHODS)
+            row = [any_["label"], f"{any_['lr_psnr']:.2f}"]
+            for m in NOISE_METHODS:
+                q = idx[(k, m)]
+                p = f"{q['psnr']:.2f}"
+                row.append((f"**{p}**" if abs(q["psnr"] - best) < 5e-3 else p) + f" / {q['ssim']:.3f}")
+            row.append(any_["vst"])
+            rows.append(row)
+        T["poisson_noise"] = md(["Noise on the LR image (Set5 + Set14, ×2)", "LR PSNR", "bicubic", "HDP-CPP, no denoising",
+                                 "HDP-CPP + Poisson GAT (a = 1)", "HDP-CPP + matched transform", "matched transform"], rows)
+        w = [r for r in ns if r["method"] == "HDP-CPP + matched variance, white-noise sub-band power"]
+        if w:
+            k = w[0]["noise"]
+            T["poisson_noise_white"] = (
+                f"Filtered shot noise with the matched variance but the white-noise sub-band power: "
+                f"{w[0]['psnr']:.2f} dB / {w[0]['ssim']:.3f}, against {idx[(k, NOISE_METHODS[3])]['psnr']:.2f} dB with "
+                f"the sub-band power of its covariance and {idx[(k, NOISE_METHODS[1])]['psnr']:.2f} dB without denoising.")
+    syn = read(POI / "durations_synthetic.csv")
+    if syn:
+        truths = list(dict.fromkeys(r["truth"] for r in syn))
+        tl = {"poisson": "1 + Poisson(λ)", "negbin": "1 + NB(r = 4)", "geometric": "geometric"}
+        rows = []
+        for t in truths:
+            best = min(np.mean([r["brier"] for r in syn if r["truth"] == t and r["fit"] == k]) for k, _ in DUR)
+            for k, lab in DUR:
+                q = [r for r in syn if r["truth"] == t and r["fit"] == k]
+                b = np.mean([r["brier"] for r in q])
+                bs = f"{b:.4f}"
+                rows.append([tl[t] if k == DUR[0][0] else "", lab, f"**{bs}**" if abs(b - best) < 5e-5 else bs,
+                             f"{np.mean([r['f1'] for r in q]):.3f}", f"{np.mean([r['count_error'] for r in q]):+.2f}",
+                             f"{np.mean([r['true_segments'] for r in q]):.1f}",
+                             f"{np.mean([r['mean_r'] for r in q]):.1f}" if k == "negbin_learned" else ""])
+        T["poisson_durations_synthetic"] = md(
+            ["true steps", "fitted step law", "Brier score", "boundary F1", "segment-count error", "true segments",
+             "mean learned r"], rows)
+    fil = read(POI / "durations_filter.csv")
+    if fil:
+        rows = []
+        for s_, deg in ((2, "ideal"), (2, "bicubic"), (3, "ideal")):
+            for k, lab in DUR:
+                q = [r for r in fil if int(r["scale"]) == s_ and r["degradation"] == deg and r["fit"] == k]
+                if not q:
+                    continue
+                p = np.array([r["psnr"] for r in q])
+                b = np.mean([[float(v) for v in str(r["boundary_prob"]).split()] for r in q], axis=0)
+                rows.append([f"×{s_} {deg}" if k == DUR[0][0] else "", lab, f"{p.mean():.4f}",
+                             f"{p.min():.4f}–{p.max():.4f}", f"{np.mean([r['segments'] for r in q]):.2f}",
+                             " ".join(f"{v:.2f}" for v in b)])
+        T["poisson_durations_filter"] = md(
+            ["filter", "step law", "PSNR (dB), mean of 3 seeds", "range over seeds", "segments",
+             "P(boundary) at free bins 1, 2, ..."], rows)
     return T
 
 

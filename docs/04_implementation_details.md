@@ -123,7 +123,15 @@ measured in the ablation study.
 
 * All operators are sparse matrices (`scipy.sparse`); the 2D-DWT is two sparse products per band.
 * The HDP-CPP messages are computed in log space; the right-censored last segment uses the
-  regularised incomplete gamma function for the Poisson survival function.
+  regularised incomplete gamma function for the Poisson survival function, and the regularised
+  incomplete beta function, $`P(D \ge d) = I_{1-p}(d - 1, r)`$, for the negative-binomial step
+  (`duration="negbin"`, [Sect. 10.10](10_poisson_family.md#1010-discrete-renewal-steps-the-segmentation-of-the-hdp-cpp-s10)).
+* The closed-form inverse of the generalised Anscombe transform is held at zero for
+  $`D \le 2\sqrt{3/8}`$, where the approximation would turn negative and then grow without bound
+  ([Sect. 10.13](10_poisson_family.md#1013-noise-models-of-the-poisson-family-in-the-up-scaling)).
+  `denoise.denoise_vst` runs the same denoiser with any variance-stabilising transform and, for noise
+  correlated across pixels, with the sub-band noise power of its covariance
+  (`denoise.subband_noise_power`).
 * CRT counts are exact for the first 2000 customers of a restaurant and Poisson beyond — the
   auxiliary self-transition counts can be large when a row's self-transition mass approaches 1.
 * Rounding follows MATLAB: half away from zero, clipping to 0–255 (`degradation.quantize`).
@@ -139,6 +147,7 @@ measured in the ablation study.
 | `models/filter_learning_<degradation>_x<s>.npz` | per-pair coefficients and variances, posterior after every pair, boundary probabilities, co-assignment, sampler traces (every 10th sweep), CPP rates, inter-scale occupancy |
 | `models/training_report.json` | training times, learned coefficients, the 28 gallery files |
 | `results/*.csv` | measurements (see [results/README.md](../results/README.md)) |
+| `results/poisson/*.csv` | the Poisson family: every scenario check, the step-law and noise-model studies ([chapter 10](10_poisson_family.md)) |
 
 ## 4.6 Parity between Python and MATLAB
 
@@ -146,5 +155,5 @@ measured in the ablation study.
 `matlab/tests/test_parity.m` compares every deterministic stage, up to the complete up-scaling with
 each bundled model, with tolerances from $`10^{-12}`$ (filters) to $`10^{-6}`$ (HR output). The two
 languages agree to within $`1.1\times10^{-13}`$ grey levels on the HR output of every bundled model
-(92 checks, [chapter 8](08_matlab_guide.md#84-tests)). The samplers draw from each language's own random
+(96 checks, [chapter 8](08_matlab_guide.md#84-tests)). The samplers draw from each language's own random
 numbers, so trained models differ by posterior sampling noise only.

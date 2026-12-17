@@ -47,6 +47,12 @@ dn = hc_upscale(model, X, struct('noise_a', 1.0, 'post_sigma', 0.5));  % with de
 | noise | `hc_gat`, `hc_inverse_gat`, `hc_two_state_shrink`, `hc_denoise`, `hc_post_filter` |
 | random numbers | `hc_rand_gamma`, `hc_rand_dirichlet`, `hc_rand_poisson`, `hc_rand_categorical` |
 
+Step laws of the segmentation ([Sect. 10.10](10_poisson_family.md#1010-discrete-renewal-steps-the-segmentation-of-the-hdp-cpp-s10)):
+`hc_hdpcpp_config('duration', 'poisson')` (the article), `'geometric'` (HDP-HMM) or `'negbin'` with
+`'nb_shape', r` — and `'nb_learn_shape', true` to sample the shape of every cluster from
+`'nb_shape_grid'`. The scenarios of the Poisson family and the noise-model study of chapter 10 are in
+Python (`dwt_hdpcpp.poisson`).
+
 ## 8.3 Training in MATLAB
 
 ```matlab
@@ -81,14 +87,15 @@ smoke test: passed
 all MATLAB tests passed (7.3 s)
 ```
 
-`test_parity` compares 92 quantities with the golden vectors that
+`test_parity` compares 96 quantities with the golden vectors that
 `python/scripts/export_matlab.py` writes to `matlab/tests/golden/`: design matrices, Daub-8 starts,
 seeds, modulated banks, every 2D-DWT band at ×2 and ×3, wavelet zero padding, least-squares
 sub-band targets, ideal and bicubic degradations, `imresize`, PSNR, SSIM, patches, the HDP-CPP
-duration tables and backward messages (Poisson and geometric steps), a Levenberg–Marquardt fit, and
+duration tables and backward messages (Poisson, geometric and negative-binomial steps), a
+Levenberg–Marquardt fit, and
 the complete up-scaling with every bundled model (level-0 sub-bands, self-validation gains, LL path,
 HR output). `smoke_test` checks the backward messages against the sum over all 81 segmentations of a
 four-bin chain, trains a small model in MATLAB, and checks that the learned filter improves on the
 Daub-8 start and that denoising raises the PSNR. Both run in GNU Octave 8.4 in about 8 s; the
-largest difference between MATLAB and Python over the 92 quantities is 3.3e-12 (grey levels
+largest difference between MATLAB and Python over the 96 quantities is 3.3e-12 (grey levels
 0–255, ideal up-sampling).

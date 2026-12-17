@@ -25,7 +25,13 @@ and D_i the Gaussian jumps between cluster means - the CPP of the article,
 hidden semi-Markov model with Poisson durations (Johnson and Willsky, JMLR
 2013).  ``duration="geometric"`` replaces the Poisson steps by geometric ones;
 the model is then an HDP-HMM (the intra-scale model of the earlier article),
-which the ablation study uses for comparison.
+which the ablation study uses for comparison.  ``duration="negbin"`` uses
+negative-binomial steps d = 1 + NB(r_k, p_k) with mean 1 + lambda_k: shape
+r = 1 is the geometric (HMM) step and r -> infinity the Poisson (CPP) step, so
+the family connects the two models; with ``nb_learn_shape`` the shape r_k of
+every cluster is sampled from a grid with p_k integrated out, and the data
+choose between memoryless and CPP-like steps (docs/10_poisson_family.md,
+Sects. 10.10 and 10.12).
 
 Blocked Gibbs sweep (one "complete iteration", Fig. 2 training steps 8-9)
 --------------------------------------------------------------------------
@@ -44,8 +50,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy.special import gammainc, gammaln
-from scipy.stats import poisson
+from scipy.special import betainc, betaln, gammainc, gammaln
+from scipy.stats import nbinom, poisson
 
 from .hdp import (crt, dirichlet, logsumexp, nig_posterior, sample_alpha, sample_gamma,
                   sample_log_categorical, sample_nig)
@@ -68,7 +74,10 @@ class HDPCPPConfig:
     b_alpha: float = 1.0
     a_gamma: float = 1.0
     b_gamma: float = 1.0
-    duration: str = "poisson"     # "poisson" (HDP-CPP) or "geometric" (HDP-HMM)
+    duration: str = "poisson"     # "poisson" (HDP-CPP), "geometric" (HDP-HMM) or "negbin"
+    nb_shape: float = 4.0         # shape r of the negative-binomial steps (1: geometric, -> inf: Poisson)
+    nb_learn_shape: bool = False  # sample r_k from nb_shape_grid, p_k integrated out
+    nb_shape_grid: tuple = (1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64)
     resample_hyper: bool = True
 
 
@@ -82,6 +91,7 @@ class HDPCPPState:
     lam: np.ndarray               # CPP rates (mean segment length 1 + lambda)
     alpha: float
     gamma: float
+    r: np.ndarray | None = None   # shapes of the negative-binomial steps (duration="negbin")
 
     @property
     def Pi(self) -> np.ndarray:
@@ -94,7 +104,8 @@ class HDPCPPState:
 
     def copy(self) -> "HDPCPPState":
         return HDPCPPState(self.beta.copy(), self.pi0.copy(), self.pibar.copy(), self.mu.copy(),
-                           self.sig2.copy(), self.lam.copy(), self.alpha, self.gamma)
+                           self.sig2.copy(), self.lam.copy(), self.alpha, self.gamma,
+                           None if self.r is None else self.r.copy())
 
 
 @dataclass
@@ -158,7 +169,8 @@ class HDPCPP:
             beta=np.full(K, 1.0 / K), pi0=np.full(K, 1.0 / K),
             pibar=np.full((K, K), 1.0 / K), mu=np.full(K, cfg.m0),
             sig2=np.full(K, cfg.b0 / max(cfg.a0 - 1.0, 1e-3)),
-            lam=np.full(K, cfg.a_lam / cfg.b_lam), alpha=cfg.alpha, gamma=cfg.gamma)
+            lam=np.full(K, cfg.a_lam / cfg.b_lam), alpha=cfg.alpha, gamma=cfg.gamma,
+            r=np.full(K, float(cfg.nb_shape)))
         self.log = SweepLog()
 
     # ----------------------------------------------------------------- likelihoods
@@ -170,11 +182,25 @@ class HDPCPP:
         return (-0.5 * st.n[:, None] * (LOG2PI + np.log(sig2)) + 0.5 * st.slogw[:, None]
                 - quad / (2.0 * sig2))
 
+    def nb_p(self) -> np.ndarray:
+        """Success probabilities p_k = r_k / (r_k + lambda_k) of the negative-binomial steps."""
+        return self.state.r / (self.state.r + self.state.lam)
+
     def duration_tables(self, T: int):
         """log p_k(d) and log P(D_k >= d) for d = 0..T -> two (T+1, K) arrays."""
         lam = self.state.lam
         d = np.arange(T + 1, dtype=np.float64)[:, None]
-        if self.cfg.duration == "poisson":
+        if self.cfg.duration == "negbin":
+            r = self.state.r[None, :]
+            p = self.nb_p()[None, :]
+            n = d - 1.0
+            nn = np.maximum(n, 0.0)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                logp = np.where(n >= 0, gammaln(nn + r) - gammaln(r) - gammaln(nn + 1.0) + r * np.log(p)
+                                + nn * np.log1p(-p), -np.inf)
+                surv = np.where(n >= 1, betainc(np.maximum(n, 1.0), r, 1.0 - p), 1.0)
+                logS = np.where(d >= 1, np.log(np.maximum(surv, 1e-300)), -np.inf)
+        elif self.cfg.duration == "poisson":
             n = d - 1.0
             with np.errstate(divide="ignore", invalid="ignore"):
                 logp = np.where(n >= 0, n * np.log(lam)[None, :] - lam[None, :] - gammaln(np.maximum(n, 0) + 1.0),
@@ -235,11 +261,12 @@ class HDPCPP:
     def _complete_duration(self, d_obs: int, k: int) -> int:
         """Total length of a right-censored segment, drawn given that it is >= d_obs."""
         lam = self.state.lam[k]
-        if self.cfg.duration == "poisson":
+        if self.cfg.duration in ("poisson", "negbin"):
+            law = poisson(lam) if self.cfg.duration == "poisson" else nbinom(self.state.r[k], self.nb_p()[k])
             n0 = d_obs - 1
-            lo = poisson.cdf(n0 - 1, lam) if n0 > 0 else 0.0
+            lo = law.cdf(n0 - 1) if n0 > 0 else 0.0
             u = lo + (1.0 - lo) * self.rng.random()
-            n = int(poisson.ppf(min(u, 1.0 - 1e-12), lam))
+            n = int(law.ppf(min(u, 1.0 - 1e-12)))
             return max(n, n0) + 1
         p = 1.0 / (1.0 + lam)
         return d_obs + int(self.rng.geometric(p)) - 1
@@ -257,12 +284,19 @@ class HDPCPP:
         # CPP rates
         nseg = np.zeros(K)
         sumn = np.zeros(K)
+        steps = [[] for _ in range(K)]
         for (t, d, k, cens) in segs:
             dd = self._complete_duration(d, k) if cens else d
             nseg[k] += 1.0
             sumn[k] += dd - 1.0
+            steps[k].append(dd - 1.0)
         if cfg.duration == "poisson":
             s.lam = rng.gamma(cfg.a_lam + sumn) / (cfg.b_lam + nseg)
+        elif cfg.duration == "negbin":
+            if cfg.nb_learn_shape:
+                s.r = self._sample_nb_shapes(steps, nseg, sumn)
+            p = rng.beta(1.0 + s.r * nseg, 1.0 + sumn)
+            s.lam = s.r * (1.0 - p) / np.maximum(p, 1e-12)
         else:
             p = rng.beta(1.0 + nseg, 1.0 + sumn)
             s.lam = (1.0 - p) / np.maximum(p, 1e-12)
@@ -289,6 +323,21 @@ class HDPCPP:
             s.alpha = sample_alpha(rng, s.alpha, counts.sum(axis=1), float(m.sum()), cfg.a_alpha, cfg.b_alpha)
             s.gamma = sample_gamma(rng, s.gamma, float(m.sum()), float(np.count_nonzero(m.sum(axis=0) > 0)),
                                    cfg.a_gamma, cfg.b_gamma)
+
+    def _sample_nb_shapes(self, steps, nseg, sumn) -> np.ndarray:
+        """r_k | steps of cluster k on the grid, with p_k ~ Beta(1, 1) integrated out.
+
+            p(r | n_1..n_m) ∝ prod_i C(n_i + r - 1, n_i) B(1 + r m, 1 + sum_i n_i)
+        """
+        grid = np.asarray(self.cfg.nb_shape_grid, dtype=np.float64)
+        out = np.empty(len(steps))
+        for k, nk in enumerate(steps):
+            nk = np.asarray(nk, dtype=np.float64)
+            lw = (gammaln(nk[None, :] + grid[:, None]) - gammaln(grid[:, None])
+                  - gammaln(nk[None, :] + 1.0)).sum(axis=1) if nk.size else np.zeros(grid.size)
+            lw = lw + betaln(1.0 + grid * nseg[k], 1.0 + sumn[k])
+            out[k] = grid[sample_log_categorical(self.rng, lw)]
+        return out
 
     def sweep(self, st: NodeStats):
         """One blocked Gibbs sweep; returns the sampled segments."""

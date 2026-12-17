@@ -81,16 +81,20 @@ def golden() -> None:
     g.update({"Z": Z, "psnr": psnr(Y, Z, 2), "ssim": ssim(Y, Z, 2), "patches": patches(Y[:9, :11], 5)})
     savemat(GOLD / "golden_degradation.mat", g)
     # HDP-CPP messages for a fixed state
-    for dur in ("poisson", "geometric"):
+    for dur in ("poisson", "geometric", "negbin"):
         m = HDPCPP(HDPCPPConfig(K=4, duration=dur), np.random.default_rng(3))
         s_ = m.state
         s_.pi0 = rng.dirichlet(np.ones(4))
         s_.pibar = rng.dirichlet(np.ones(4), size=4)
         s_.lam = rng.uniform(0.2, 3.0, 4)
         ell = rng.normal(0, 1, (7, 4))
+        g = {"pi0": s_.pi0, "pibar": s_.pibar, "lam": s_.lam, "ell": ell}
+        if dur == "negbin":                       # shapes 1 (geometric) .. 30 (near Poisson)
+            s_.r = np.array([1.0, 2.5, 7.0, 30.0])
+            g["r"] = s_.r
         _, logp, logS, Bstar, B = m.backward(ell)
-        savemat(GOLD / f"golden_hdpcpp_{dur}.mat", {"pi0": s_.pi0, "pibar": s_.pibar, "lam": s_.lam, "ell": ell,
-                                                    "logp": logp, "logS": logS, "Bstar": Bstar, "B": B})
+        g.update({"logp": logp, "logS": logS, "Bstar": Bstar, "B": B})
+        savemat(GOLD / f"golden_hdpcpp_{dur}.mat", g)
     # LM fit of one pair
     spec = FilterSpec.for_scale(2)
     X, Y2 = lr_hr(example_image("coffee")[50:114, 100:180], 2, "bicubic")

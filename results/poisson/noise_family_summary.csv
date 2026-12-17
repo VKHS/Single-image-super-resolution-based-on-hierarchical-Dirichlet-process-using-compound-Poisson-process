@@ -1,0 +1,26 @@
+noise,label,method,psnr,ssim,lr_psnr,vst,n
+poisson,Poisson,bicubic,26.9961,0.671232,27.6005,GAT a = 1,19
+poisson,Poisson,"HDP-CPP, no denoising",26.3427,0.633481,27.6005,GAT a = 1,19
+poisson,Poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.3856,0.753432,27.6005,GAT a = 1,19
+poisson,Poisson,HDP-CPP + matched denoising,28.3856,0.753432,27.6005,GAT a = 1,19
+poisson_gaussian,"Poisson–Gaussian, σr = 4",bicubic,26.643,0.65018,27.0212,"GAT a = 1, σr = 4",19
+poisson_gaussian,"Poisson–Gaussian, σr = 4","HDP-CPP, no denoising",25.9301,0.609246,27.0212,"GAT a = 1, σr = 4",19
+poisson_gaussian,"Poisson–Gaussian, σr = 4","HDP-CPP + Poisson denoising (GAT, a = 1)",28.0002,0.729269,27.0212,"GAT a = 1, σr = 4",19
+poisson_gaussian,"Poisson–Gaussian, σr = 4",HDP-CPP + matched denoising,28.1272,0.741614,27.0212,"GAT a = 1, σr = 4",19
+emccd,"EMCCD: compound Poisson–exponential, g = 1",bicubic,25.0162,0.572746,24.6,GAT a = 2,19
+emccd,"EMCCD: compound Poisson–exponential, g = 1","HDP-CPP, no denoising",24.0868,0.527008,24.6,GAT a = 2,19
+emccd,"EMCCD: compound Poisson–exponential, g = 1","HDP-CPP + Poisson denoising (GAT, a = 1)",25.9344,0.618273,24.6,GAT a = 2,19
+emccd,"EMCCD: compound Poisson–exponential, g = 1",HDP-CPP + matched denoising,26.9662,0.690545,24.6,GAT a = 2,19
+negbin,"mixed Poisson (gamma), L = 50",bicubic,22.9717,0.499138,21.8698,NB VST L = 50,19
+negbin,"mixed Poisson (gamma), L = 50","HDP-CPP, no denoising",21.8779,0.454575,21.8698,NB VST L = 50,19
+negbin,"mixed Poisson (gamma), L = 50","HDP-CPP + Poisson denoising (GAT, a = 1)",23.2495,0.511388,21.8698,NB VST L = 50,19
+negbin,"mixed Poisson (gamma), L = 50",HDP-CPP + matched denoising,25.4514,0.62478,21.8698,NB VST L = 50,19
+afterpulse,"afterpulsing: Hawkes / Borel clusters, n = 0.3",bicubic,24.9513,0.56917,24.5082,GAT a = 2.04,19
+afterpulse,"afterpulsing: Hawkes / Borel clusters, n = 0.3","HDP-CPP, no denoising",24.0091,0.523126,24.5082,GAT a = 2.04,19
+afterpulse,"afterpulsing: Hawkes / Borel clusters, n = 0.3","HDP-CPP + Poisson denoising (GAT, a = 1)",25.8411,0.612679,24.5082,GAT a = 2.04,19
+afterpulse,"afterpulsing: Hawkes / Borel clusters, n = 0.3",HDP-CPP + matched denoising,26.9292,0.68735,24.5082,GAT a = 2.04,19
+correlated_shot,"filtered shot noise, a = 4, Gaussian h of σ = 0.7 px",bicubic,27.1851,0.733925,29.2756,GAT a = 0.67,19
+correlated_shot,"filtered shot noise, a = 4, Gaussian h of σ = 0.7 px","HDP-CPP, no denoising",27.2821,0.733072,29.2756,GAT a = 0.67,19
+correlated_shot,"filtered shot noise, a = 4, Gaussian h of σ = 0.7 px","HDP-CPP + Poisson denoising (GAT, a = 1)",27.3289,0.743294,29.2756,GAT a = 0.67,19
+correlated_shot,"filtered shot noise, a = 4, Gaussian h of σ = 0.7 px",HDP-CPP + matched denoising,28.0388,0.777646,29.2756,GAT a = 0.67,19
+correlated_shot,"filtered shot noise, a = 4, Gaussian h of σ = 0.7 px","HDP-CPP + matched variance, white-noise sub-band power",27.504,0.750958,29.2756,GAT a = 0.67,19

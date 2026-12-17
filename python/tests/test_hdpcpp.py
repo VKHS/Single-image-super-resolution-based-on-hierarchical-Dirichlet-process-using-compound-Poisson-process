@@ -15,6 +15,8 @@ def _random_state(model, rng):
     s.lam = rng.uniform(0.2, 3.0, K)
     s.mu = rng.uniform(0, 1, K)
     s.sig2 = rng.uniform(0.01, 0.2, K)
+    if model.cfg.duration == "negbin":
+        s.r = rng.choice([1.0, 2.5, 7.0, 30.0], K)
 
 
 def _path_logprob(model, z, ell, logp, logS):
@@ -29,7 +31,7 @@ def _path_logprob(model, z, ell, logp, logS):
     return lp + sum(ell[t, z[t]] for t in range(len(z)))
 
 
-@pytest.mark.parametrize("duration", ["poisson", "geometric"])
+@pytest.mark.parametrize("duration", ["poisson", "geometric", "negbin"])
 def test_backward_messages_equal_brute_force_enumeration(duration):
     rng = np.random.default_rng(3)
     model = HDPCPP(HDPCPPConfig(K=3, duration=duration), rng)
@@ -58,6 +60,41 @@ def test_geometric_steps_give_the_hmm():
     for t in range(1, T):
         a = (a @ A) * np.exp(ell[t])
     assert np.isclose(total, np.log(a.sum()))
+
+
+def test_negbin_steps_connect_geometric_and_poisson():
+    """r = 1 gives the geometric (HMM) step exactly, r -> infinity the Poisson (CPP) step."""
+    rng = np.random.default_rng(5)
+    T = 150
+    tabs = {}
+    for dur, r in (("geometric", 1.0), ("poisson", 1.0), ("negbin", 1.0), ("negbin", 1e7), ("negbin", 3.0)):
+        m = HDPCPP(HDPCPPConfig(K=3, duration=dur, nb_shape=r), rng)
+        m.state.lam = np.array([0.4, 2.0, 6.5])
+        tabs[(dur, r)] = m.duration_tables(T)
+    for a, b in zip(tabs[("negbin", 1.0)], tabs[("geometric", 1.0)]):
+        assert np.allclose(a[1:], b[1:], atol=1e-12)
+    for a, b in zip(tabs[("negbin", 1e7)], tabs[("poisson", 1.0)]):
+        assert np.allclose(np.exp(a[1:20]), np.exp(b[1:20]), atol=1e-5)
+    logp, logS = tabs[("negbin", 3.0)]
+    pmf = np.exp(logp)
+    assert np.allclose(pmf.sum(axis=0), 1.0, atol=1e-8)                       # proper law on d >= 1
+    tail = np.cumsum(pmf[::-1], axis=0)[::-1]                                  # sum_{d' >= d} p(d')
+    assert np.allclose(np.exp(logS[1:]), tail[1:], atol=1e-9)
+    mean = (np.arange(T + 1)[:, None] * pmf).sum(axis=0)
+    assert np.allclose(mean, 1.0 + np.array([0.4, 2.0, 6.5]), atol=1e-6)
+
+
+def test_negbin_shape_is_learned_from_the_steps():
+    """p(r | steps) on the grid, p integrated out: geometric steps -> small r, Poisson steps -> large r."""
+    rng = np.random.default_rng(6)
+    m = HDPCPP(HDPCPPConfig(K=2, duration="negbin", nb_learn_shape=True), rng)
+    geo = rng.geometric(1.0 / 5.0, 400) - 1.0            # mean 4, memoryless
+    poi = rng.poisson(4.0, 400).astype(float)            # mean 4, CPP step
+    steps = [list(geo), list(poi)]
+    nseg = np.array([400.0, 400.0])
+    sumn = np.array([geo.sum(), poi.sum()])
+    draws = np.array([m._sample_nb_shapes(steps, nseg, sumn) for _ in range(200)])
+    assert np.median(draws[:, 0]) <= 2 and np.median(draws[:, 1]) >= 24
 
 
 def test_segments_round_trip():

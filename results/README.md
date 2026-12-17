@@ -21,6 +21,17 @@ $`s`$-pixel border excluded; `seconds` = wall-clock time of one up-scaling on on
 | `post_filter.csv` | `noise` | Gaussian post-filter σ on clean and noisy inputs |
 | `self_validation.csv` | `selfval` | per image and band: ρ of relation 2 → 1, best ρ of relation 1 → 0, gain with and without self-validation |
 
+The Poisson family ([chapter 10](../docs/10_poisson_family.md)) is written by
+[`python/scripts/run_poisson.py`](../python/scripts/run_poisson.py) to [`poisson/`](poisson):
+
+| File | Part | Contents |
+|---|---|---|
+| `poisson/scenarios.csv` | `scenarios` | every closed-form check of the scenarios S1–S11 at full size: quantity, theory, measured value, error, tolerance, holds |
+| `poisson/scenario_summary.csv` | `scenarios` | checks and checks that hold per scenario, run time |
+| `poisson/durations_synthetic.csv` | `synthetic` | three true step laws × 10 synthetic data sets × four fitted step laws: Brier score, boundary F1, segment-count error, mean learned shape, seconds |
+| `poisson/durations_filter.csv` | `filter` | filter learning (×2 ideal, ×2 bicubic, ×3 ideal) × four step laws × 3 seeds: PSNR of the LL path on Set5 + Set14, segments, states, shapes and rates of the occupied clusters, boundary probabilities, coefficients |
+| `poisson/noise_family.csv`, `poisson/noise_family_summary.csv` | `noise` | six noise models on the LR images of Set5 + Set14 × four (five) up-scalings: per image and mean |
+
 Methods: `bicubic`, `lanczos3` (MATLAB `imresize`), `ideal` (DCT zero padding, the exact inverse of
 the ideal degradation on its pass band), `start` (wavelet zero padding with the Daub-8 start),
 `hdpcpp_ll` (LL path with the learned filter), `hdpcpp` (full method).

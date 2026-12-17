@@ -490,7 +490,10 @@ $`s_\mathrm{red}^2 + s_n^2`$ and $`s_\mathrm{blue}^2 + s_n^2`$, $`s_n^2`$ the no
 by the filters — by EM, and shrunk to the posterior mean
 $`\mathbb E[w \mid c] = \sum_S P(S \mid c)\, s_S^2/(s_S^2 + s_n^2)\, c`$; only the removed part is synthesised and
 subtracted, so the step does not rely on perfect reconstruction; (3) the closed-form approximation of
-the exact unbiased inverse of the transform (Mäkitalo and Foi, 2013).
+the exact unbiased inverse of the transform (Mäkitalo and Foi, 2013), held at zero for
+$`D \le f(0) = 2\sqrt{3/8}`$: no mean $`x \ge 0`$ has a smaller expected transform, and below that point
+the closed form turns negative and then grows without bound as $`D \to 0`$, which turned denoised dark
+pixels into bright ones ([Sect. 10.13](10_poisson_family.md#1013-noise-models-of-the-poisson-family-in-the-up-scaling)).
 
 **Post-filter.** "A Gaussian filter as low pass filter could apply to remove noise-filled high
 frequency components … if $`\sigma`$ will take a larger value than it should … we have erased the

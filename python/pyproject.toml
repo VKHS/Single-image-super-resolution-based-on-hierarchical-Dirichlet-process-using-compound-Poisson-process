@@ -19,7 +19,7 @@ experiments = ["matplotlib>=3.5", "pytest>=7"]
 dwt-hdpcpp = "dwt_hdpcpp.cli:main"
 
 [tool.setuptools]
-packages = ["dwt_hdpcpp"]
+packages = ["dwt_hdpcpp", "dwt_hdpcpp.poisson"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

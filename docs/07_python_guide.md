@@ -83,6 +83,10 @@ The pieces can be used alone:
 | `dwt.dwt2`, `idwt2`, `wzp`, `wavedec2`, `undecimated` | the s-band 2D-DWT as sparse operators |
 | `degradation.ideal_degrade`, `bicubic_degrade`, `compound_poisson_noise` | image formation |
 | `denoise.denoise(X, bank, s, a, sigma_r)` | compound-Poisson noise removal in the learned wavelet domain |
+| `denoise.denoise_vst(X, bank, s, forward, inverse, noise_kernel=None)` | the same with any variance-stabilising transform; correlated noise through its sub-band power |
+| `hdpcpp.HDPCPPConfig(duration="negbin", nb_shape=r, nb_learn_shape=False)` | negative-binomial steps between the geometric (r = 1) and the Poisson step |
+| `poisson.processes`, `compound`, `mixed`, `shot_noise`, `levy`, `hawkes`, `renewal`, `imaging` | the Poisson family ([chapter 10](10_poisson_family.md)) |
+| `poisson.scenarios.s1_homogeneous(scale)` … `s11_imaging_noise(scale)` | the eleven scenarios: closed-form checks and figure data |
 | `baselines.upscale(X, s, method)` | bicubic, Lanczos-3, ideal (DCT), Daub-8 start, extremal-phase Daub-8 |
 
 ## 7.4 Reproducing the repository
@@ -95,7 +99,25 @@ python python/scripts/make_figures.py               # docs/figures
 python python/scripts/make_diagrams.py              # docs/diagrams (Graphviz)
 python python/scripts/make_tables.py                # the tables of README and docs from results/
 python python/scripts/export_matlab.py              # models/*.mat and MATLAB golden vectors
+python python/scripts/run_poisson.py all            # results/poisson/*.csv: scenarios and studies (about 20 min)
+python python/scripts/figures_poisson.py            # docs/figures/poisson
 python -m pytest python/tests -q                    # the test suite
+```
+
+The Poisson family ([chapter 10](10_poisson_family.md)):
+
+```python
+import numpy as np
+from dwt_hdpcpp.poisson import compound as cp, imaging, scenarios
+from dwt_hdpcpp.denoise import denoise_vst
+
+y = cp.cpp_values(4.0, cp.gamma(1.0, 1.0), 100000, np.random.default_rng(0))   # compound Poisson-gamma
+print(cp.cumulants(4.0, cp.gamma(1.0, 1.0)), cp.tweedie_parameters(4.0, 1.0, 1.0))
+nm = imaging.noise_models()[3]                    # mixed Poisson (negative binomial), L = 50
+vst = nm.matched_vst()                            # Anscombe's transform with the exact unbiased inverse
+Xd = denoise_vst(nm.sample(X, np.random.default_rng(1)), model.bank, 2, vst.forward, vst.inverse)
+res = scenarios.s5_compound(0.25)                 # a scenario at a quarter of its size
+print(all(c.ok for c in res.checks))
 ```
 
 Every random draw comes from a NumPy `Generator` seeded in the configuration (`ModelConfig.seed`

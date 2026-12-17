@@ -53,10 +53,11 @@ hc_assert_close('PSNR', hc_psnr(G.Y, G.Z, 2), G.psnr, 1e-9);
 hc_assert_close('SSIM', hc_ssim(G.Y, G.Z, 2), G.ssim, 1e-9);
 hc_assert_close('patches', hc_patches(G.Y(1:9, 1:11), 5), G.patches, 1e-9);
 % ---- HDP-CPP messages
-for dur = {'poisson', 'geometric'}
+for dur = {'poisson', 'geometric', 'negbin'}
     G = load(fullfile(gd, ['golden_hdpcpp_' dur{1} '.mat']));
     st = hc_hdpcpp_state(hc_hdpcpp_config('K', 4, 'duration', dur{1}));
     st.pi0 = G.pi0; st.pibar = G.pibar; st.lam = G.lam;
+    if isfield(G, 'r'), st.r = G.r; end
     [~, logp, logS, Bstar, B] = hc_hdpcpp_backward(st, G.ell);
     fin = isfinite(G.logp);
     hc_assert_close(['duration log-pmf (' dur{1} ')'], logp(fin), G.logp(fin), 1e-10);

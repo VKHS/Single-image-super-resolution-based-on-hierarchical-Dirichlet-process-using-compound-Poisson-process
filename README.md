@@ -59,13 +59,23 @@ describes photon-limited image noise, which the method removes in the learned wa
 * **Studies of the method's parts:** the learned filter needs one or two training images and 100
   sweeps per pair (the article's 8000 sweeps give the same filter, to 0.0005 dB); the detail path
   improves up to 28 images; the prior of the filter does not improve on least squares at any bank
-  size; the compound-Poisson denoising inside the up-scaling gains 0.77–2.68 dB over bicubic
+  size; the compound-Poisson denoising inside the up-scaling gains 0.84–2.68 dB over bicubic
   interpolation of noisy images; the Gaussian post-filter helps only on noisy inputs
   ([chapter 5](docs/05_experiments_and_ablation.md)).
+* **The Poisson family, from the Poisson process to the method** ([section](#the-poisson-family-from-the-poisson-process-to-the-hdp-cpp),
+  [chapter 10](docs/10_poisson_family.md)): eleven scenarios — homogeneous, inhomogeneous and spatial
+  Poisson processes, superposition, thinning and marking, the CPP with six mark families, mixed Poisson
+  and Cox processes, shot noise, the Lévy view that ends at the Dirichlet process, the Hawkes process,
+  the renewal steps of the segmentation, six image-noise models — with 146 closed-form checks that all
+  hold and a smoke test per scenario; a **negative-binomial step law** for the HDP-CPP (Python and
+  MATLAB) between the HDP-HMM (r = 1) and the HDP-CPP (r → ∞), with a learnable shape; and two studies:
+  the step law matters on long noisy segmentations (the learned negative-binomial step is the most
+  robust) but not for the learned filter, and the transform matched to each noise model gains up to
+  2.20 dB over the Poisson assumption.
 * **Fully documented:** the methodology with every equation of the article, a figure-by-figure
   walkthrough, the compound Poisson process from the ground up, the mapping from the article to the
-  code, 53 Python tests including end-to-end smoke tests, and a MATLAB/Octave suite with a smoke
-  test and 92 parity checks against Python (largest difference 3.3e-12 grey levels).
+  code, 77 Python tests including end-to-end smoke tests, and a MATLAB/Octave suite with a smoke
+  test and 96 parity checks against Python (largest difference 3.3e-12 grey levels).
 
 ## Results measured in this repository
 
@@ -166,6 +176,204 @@ A11) change the PSNR by at most 0.01 dB. The true level-0 sub-bands (A12) set th
 detail predictor at +12.4 / +16.2 dB over the LL path. Every variant is described in
 [Sect. 5.6](docs/05_experiments_and_ablation.md#56-ablation-study).
 
+## The Poisson family: from the Poisson process to the HDP-CPP
+
+The compound Poisson process of the article is one member of a family. This section — and
+[chapter 10](docs/10_poisson_family.md) in full — starts at the homogeneous Poisson process and builds
+every variant that leads to the CPP or on from it as eleven **scenarios** of
+[`dwt_hdpcpp.poisson`](python/dwt_hdpcpp/poisson): each is a simulation with closed-form checks, a
+figure and a smoke test. Two studies then carry the family back into the method: the step law of the
+segmentation, and six noise models of the family through the up-scaling. Both halves of the HDP-CPP
+are Poisson constructions — the cluster weights are a normalised limit of compound Poisson processes
+(the Dirichlet process), the cluster boundaries a renewal process with Poisson steps — and the noise
+the method removes is a compound Poisson count.
+
+![The Poisson family and where its members enter the method](docs/diagrams/poisson_family.png)
+
+<!-- BEGIN:poisson_scenarios -->
+|  | Scenario | closed-form checks that hold (full size) | smoke test (¼ size) | figure |
+|---|---|---|---|---|
+| **S1** | homogeneous Poisson process | 9 / 9 | `test_s01_homogeneous_poisson_process` | p01 (a–c) |
+| **S2** | inhomogeneous Poisson process | 7 / 7 | `test_s02_inhomogeneous_poisson_process` | p01 (d–f) |
+| **S3** | spatial Poisson process, photon-limited images | 5 / 5 | `test_s03_spatial_poisson_process_and_photon_imaging` | p02 (a–f) |
+| **S4** | superposition, thinning, marking | 12 / 12 | `test_s04_superposition_thinning_marking` | p02 (g–h) |
+| **S5** | compound Poisson process, six mark families | 36 / 36 | `test_s05_compound_poisson_mark_families` | p03 |
+| **S6** | mixed Poisson laws, Cox processes | 9 / 9 | `test_s06_mixed_poisson_and_cox_processes` | p04 (a–d) |
+| **S7** | shot noise (filtered Poisson process) | 9 / 9 | `test_s07_shot_noise` | p04 (e–h) |
+| **S8** | Lévy view: gamma process, Dirichlet process | 10 / 10 | `test_s08_levy_gamma_process_and_dirichlet_process` | p05 |
+| **S9** | Hawkes self-exciting process | 10 / 10 | `test_s09_hawkes_process` | p06 |
+| **S10** | discrete renewal steps of the segmentation | 17 / 17 | `test_s10_renewal_steps` | p07 |
+| **S11** | image-formation noise models | 22 / 22 | `test_s11_imaging_noise_models` | p08 |
+|  | **all scenarios** | **146 / 146** | `python -m pytest python/tests/test_poisson_family.py` |  |
+<!-- END:poisson_scenarios -->
+
+Every check compares a simulated quantity with its closed form, at five to six standard errors (or
+the 0.01 % point of the Kolmogorov–Smirnov statistic) for the sample size used; exact identities
+hold to 1e-12. The smoke tests run each scenario at a quarter of its size and require every check to
+hold; the list of all 146 checks is in [Sect. 10.14](docs/10_poisson_family.md#1014-every-check).
+
+### From the Poisson process to the compound Poisson process
+
+![Poisson processes](docs/figures/poisson/p01_poisson_processes.png)
+
+**S1 – S2.** A homogeneous Poisson process of rate λ has independent Poisson increments,
+exponential gaps, and — given the number of points — uniformly scattered points; the two
+constructions of `processes.py` (exponential gaps, uniform order statistics) both give E N(T) = Var
+N(T) = λT = 10 (10.00 / 10.04 and 10.02 / 10.17 over 4000 paths, panels a–c). With a varying intensity
+λ(t) the counts are Poisson with mean Λ(t) = ∫λ. Thinning (Lewis and Shedler) keeps the points of a
+faster process under the curve (panel d, acceptance 0.5727 against Λ(T)/(λmax T) = 0.5714), the time
+change maps a unit-rate process through Λ⁻¹, and the arrival times follow λ(t)/Λ(T) (panel e,
+120,294 arrivals). Conversely the **time-rescaling theorem** turns the gaps of any intensity back into
+Exp(1) gaps (panel f), the basis of goodness-of-fit tests for models of event times.
+
+![Spatial processes and operations](docs/figures/poisson/p02_spatial_and_operations.png)
+
+**S3 – S4.** In the image plane the counts of disjoint pixels are independent Poisson variables: a
+photon-limited image is one realisation (panels a–d, 0.1 to 100 photons per pixel at full
+brightness — the noise model of the method in its rawest form). A homogeneous planar pattern has mean
+nearest-neighbour distance 1/(2√ρ) (0.7090 measured for 0.7071, panels e–f). Superposition adds rates,
+independent thinning splits a process into **independent** processes, and marking gives independent
+colour classes; the independence is special to the Poisson count — splitting a fixed number of points
+makes the parts exactly anti-correlated (panel h: −0.002 against −1.000). Marking and adding the marks
+gives the compound Poisson process.
+
+![Compound Poisson families](docs/figures/poisson/p03_compound_families.png)
+
+**S5.** For $`Y = \sum_{i \le N} D_i`$ every cumulant is $`\lambda\,\mathbb E[D^m]`$ and the characteristic function is
+$`\exp(\lambda(\varphi_D(u) - 1))`$ (panel h). The mark law decides the law of $`Y`$: degenerate marks give the
+scaled Poisson law of the noise model, Gaussian marks the article's CPP (a Poisson mixture of
+Gaussians with an atom $`e^{-\lambda}`$ at 0), gamma marks the Tweedie law (the gain of an EMCCD register),
+geometric marks the Pólya–Aeppli law, logarithmic marks the negative binomial and ±1 marks the Skellam
+law. The Panjer recursion reproduces the Pólya–Aeppli and negative-binomial closed forms to 1.4e-16, the
+FFT of the characteristic function reproduces the recursion to 4e-17 and the Skellam law to 1.1e-16,
+and 100,000 draws of each family match their law (all 36 checks).
+
+### Random intensity, filtering, infinite activity, self-excitation
+
+![Mixed, Cox and shot noise](docs/figures/poisson/p04_mixed_cox_and_shot_noise.png)
+
+**S6 – S7.** A random mean over-disperses the counts: a gamma-distributed mean gives the negative
+binomial with the quadratic variance m + m²/L (100.08 measured for 100, panel a), and a log-Gaussian
+intensity field (a Cox process) clusters the points (panels b–c), so that the variance-to-mean ratio of
+the counts grows with the window — 2.0 for a pixel, 48.6 for 8 × 8 windows (46.3 measured, panel
+d) — where a Poisson process keeps 1. Filtering marked impulses gives **shot noise**: Campbell's theorem gives
+every cumulant, λ E[Dᵐ] ∫hᵐ, and the autocorrelation (panels e–f); the skewness falls as λ^(−1/2) and
+the noise becomes Gaussian at high rates (panel g). Photon noise blurred after detection is not white
+(panel h: neighbour correlation 0.582) — the case the method's denoiser has to be told about (below).
+
+![Levy view](docs/figures/poisson/p05_levy_and_dirichlet.png)
+
+**S8 — from the CPP to the Dirichlet process.** A Lévy process with a finite Lévy measure is a CPP;
+the gamma process, with the infinite measure a x⁻¹e^(−bx) dx, is the limit of the CPPs of its jumps
+larger than ε (panels a–b: at ε = 10⁻³ Γ(1) has mean 1.996 and variance 1.923 for 2 and 2).
+**Normalising its jumps gives the Dirichlet process** (Ferguson 1973): the ranked weights agree with
+stick breaking (panel c), E Σw² = 1/(1 + α) (0.5039 and 0.5032 for 0.5) and the expected largest weight is the
+Golomb–Dickman constant 0.6243 (0.6282 and 0.6261). The weak-limit prior of the HDP-CPP,
+β ~ Dir(γ/K, …, γ/K), is this normalised gamma process observed on K = 12 cells (E Σβ² = 0.5417,
+measured 0.5417, panel d): the cluster weights of the method are a normalised limit of compound Poisson
+processes.
+
+![Hawkes process](docs/figures/poisson/p06_hawkes.png)
+
+**S9.** In a Hawkes process every event raises the intensity (panel a). Every immigrant starts a
+cluster whose size has the Borel law (panel c), so on long windows the count is a **compound Poisson
+count with Borel marks**: rate μ/(1 − n) = 2 (2.007 by Ogata's thinning, 2.005 by the branching
+construction) and Fano factor 1/(1 − n)² = 4, reached along the exact curve of the exponential kernel
+(panel b). In a single-photon detector the offspring are afterpulses: the noise model "afterpulse"
+below, with variance x/(1 − n)².
+
+### Back to the method: the steps of the segmentation and the noise of the image
+
+![Renewal steps](docs/figures/poisson/p07_renewal_steps.png)
+
+**S10 — the steps of the segmentation.** Along the frequency bins of the filter the HDP-CPP places its
+cluster boundaries by a discrete renewal process. Three step laws with the same mean: the article's
+1 + Poisson(λ), the geometric step of the HDP-HMM, and the **negative binomial** 1 + NB(r, r/(r + λ)),
+which connects them (r = 1 is geometric, r → ∞ Poisson). Their hazards show the difference (panel b):
+the geometric step forgets how long a segment has lasted, the Poisson step ends it more and more
+surely, so the Poisson step segments most regularly (standard deviation of the number of segments on
+60 bins 1.70 against 3.33, panel d). The negative-binomial step is now part of the model —
+`HDPCPPConfig(duration="negbin", nb_shape=r)` in Python, `hc_hdpcpp_config('duration', 'negbin')` in
+MATLAB — in the duration tables of the backward messages (checked against the sum over all paths and
+against MATLAB to 1.8e-14), the completion of the censored last segment and the conjugate update; with
+`nb_learn_shape=True` the shape of every cluster is sampled with p integrated out, so the data choose
+between memoryless and CPP-like steps.
+
+![Duration study](docs/figures/poisson/p10_duration_study.png)
+
+**What the step law changes.** On synthetic noisy segmentations of 100 bins (ten data sets per true
+law) the step law matters: every prior over-segments, the Poisson step most when the segments have no
+typical width (18.1 segments too many on geometric steps), and the negative-binomial step with a
+learned shape is the best or within 0.001 of the best Brier score for every true law:
+
+<!-- BEGIN:poisson_durations_synthetic -->
+| true steps | fitted step law | Brier score | boundary F1 | segment-count error | true segments | mean learned r |
+|---|---|---|---|---|---|---|
+| 1 + Poisson(λ) | Poisson steps (HDP-CPP) | 0.0428 | 0.917 | +5.63 | 12.6 |  |
+|  | NB steps, r = 4 | 0.0398 | 0.870 | +3.05 | 12.6 |  |
+|  | NB steps, r learned | **0.0357** | 0.880 | +1.29 | 12.6 | 15.2 |
+|  | geometric steps (HDP-HMM) | 0.0535 | 0.859 | +7.51 | 12.6 |  |
+| 1 + NB(r = 4) | Poisson steps (HDP-CPP) | 0.0763 | 0.737 | +12.25 | 12.3 |  |
+|  | NB steps, r = 4 | 0.0469 | 0.822 | +3.02 | 12.3 |  |
+|  | NB steps, r learned | **0.0461** | 0.811 | +2.36 | 12.3 | 12.3 |
+|  | geometric steps (HDP-HMM) | 0.0657 | 0.753 | +8.67 | 12.3 |  |
+| geometric | Poisson steps (HDP-CPP) | 0.0950 | 0.759 | +18.11 | 12.1 |  |
+|  | NB steps, r = 4 | **0.0444** | 0.806 | +2.94 | 12.1 |  |
+|  | NB steps, r learned | 0.0449 | 0.782 | +1.63 | 12.1 | 11.4 |
+|  | geometric steps (HDP-HMM) | 0.0555 | 0.828 | +5.87 | 12.1 |  |
+<!-- END:poisson_durations_synthetic -->
+
+In the learning of the filters (panels d–f) the step law does not matter: the 28 training pairs fix
+every boundary of the pass band and the transition, and the four laws learn the same filter (mean
+LL-path PSNRs within 0.0002 dB at ×2; at ×3 one stop-band boundary is uncertain and the spread between seeds,
+0.006 dB, exceeds the difference between the laws). [Sect. 10.12](docs/10_poisson_family.md#1012-the-step-law-of-the-segmentation)
+has the table.
+
+![Imaging noise models](docs/figures/poisson/p08_imaging_noise.png)
+
+**S11 — the noise of the image.** Six members of the family as image noise: Poisson, Poisson with
+Gaussian read noise, the EMCCD gain (compound Poisson–exponential), a gamma-mixed Poisson count
+(negative binomial, quadratic variance), afterpulsing (CPP with Borel marks) and shot noise filtered by
+a Gaussian h (correlated across pixels). For the compound laws only the dispersion E[D²]/E[D] enters
+the variance, so the generalised Anscombe transform with that dispersion stabilises them; the mixed
+law needs Anscombe's negative-binomial transform, here with an exact unbiased inverse tabulated from
+its pmf (panel b: unit variance for the matched transforms; panel c: the Poisson transform (a = 1)
+leaves variance 2 for the EMCCD and afterpulsing models and up to 5.4 for the mixed law).
+
+![Noise study](docs/figures/poisson/p09_noise_study.png)
+
+**The six noise models through the up-scaling** (Set5 + Set14, ×2, ideal model; PSNR / SSIM against
+the clean HR image):
+
+<!-- BEGIN:poisson_noise -->
+| Noise on the LR image (Set5 + Set14, ×2) | LR PSNR | bicubic | HDP-CPP, no denoising | HDP-CPP + Poisson GAT (a = 1) | HDP-CPP + matched transform | matched transform |
+|---|---|---|---|---|---|---|
+| Poisson | 27.60 | 27.00 / 0.671 | 26.34 / 0.633 | **28.39** / 0.753 | **28.39** / 0.753 | GAT a = 1 |
+| Poisson–Gaussian, σr = 4 | 27.02 | 26.64 / 0.650 | 25.93 / 0.609 | 28.00 / 0.729 | **28.13** / 0.742 | GAT a = 1, σr = 4 |
+| EMCCD: compound Poisson–exponential, g = 1 | 24.60 | 25.02 / 0.573 | 24.09 / 0.527 | 25.93 / 0.618 | **26.97** / 0.691 | GAT a = 2 |
+| mixed Poisson (gamma), L = 50 | 21.87 | 22.97 / 0.499 | 21.88 / 0.455 | 23.25 / 0.511 | **25.45** / 0.625 | NB VST L = 50 |
+| afterpulsing: Hawkes / Borel clusters, n = 0.3 | 24.51 | 24.95 / 0.569 | 24.01 / 0.523 | 25.84 / 0.613 | **26.93** / 0.687 | GAT a = 2.04 |
+| filtered shot noise, a = 4, Gaussian h of σ = 0.7 px | 29.28 | 27.19 / 0.734 | 27.28 / 0.733 | 27.33 / 0.743 | **28.04** / 0.778 | GAT a = 0.67 |
+<!-- END:poisson_noise -->
+
+<!-- BEGIN:poisson_noise_white -->
+Filtered shot noise with the matched variance but the white-noise sub-band power: 27.50 dB / 0.751, against 28.04 dB with the sub-band power of its covariance and 27.28 dB without denoising.
+<!-- END:poisson_noise_white -->
+
+The matched transform beats the Poisson assumption wherever the two differ — by 1.03 dB for the EMCCD
+gain, 1.09 dB for afterpulsing and 2.20 dB for the mixed law — and raises the PSNR by 2.04–3.57 dB
+over the up-scaling without denoising for the five models with independent pixels. Two compound laws
+with different marks and the same dispersion (EMCCD 2, afterpulsing 2.04) gain the same (2.88 and
+2.92 dB). Correlated noise needs its covariance: with the sub-band noise power that Campbell's theorem
+gives, the filtered shot noise gains 0.76 dB; with the white-noise power, 0.22 dB.
+
+**A correction from this study.** The closed-form inverse of the Anscombe transform grows without
+bound below $`D = 2\sqrt{3/8}`$, and denoised dark pixels can fall there; the earlier implementation
+returned large values for them. The inverse is now held at zero below that point (no mean has a
+smaller expected transform), in Python and MATLAB; the noise results of
+[chapter 5](docs/05_experiments_and_ablation.md#59-compound-poisson-noise-and-the-post-filter) were
+measured again and rose by 0.06–0.08 dB at a = 0.25 and a = 1.
+
 ## Quick start
 
 **Python** (3.9+, NumPy, SciPy, Pillow):
@@ -219,6 +427,7 @@ degradation. Guides: [Python](docs/07_python_guide.md), [MATLAB](docs/08_matlab_
 | Inter-scale HDP: mixture of Gaussian operators shared by relations 2 → 1 and 1 → 0 | Sect. 2, Fig. 8 | `interscale` | `hc_train_interscale`, `hc_interscale_predict` |
 | Level-0 sub-bands, self-validation across scales, inverse 2D-DWT | Fig. 8, Fig. 2 (end stage) | `model.Model.upscale` | `hc_upscale` |
 | Compound-Poisson noise removal; Gaussian post-filter | Sect. 2–3, Eq. (2) | `denoise` | `hc_denoise`, `hc_post_filter` |
+| The Poisson family: scenarios S1–S11, negative-binomial steps, noise models and matched transforms | [chapter 10](docs/10_poisson_family.md) | `poisson`, `hdpcpp` (`duration="negbin"`), `denoise.denoise_vst` | `hc_hdpcpp_*` (`'negbin'`) |
 
 The [methodology](docs/02_methodology.md) derives every step;
 [the walkthrough](docs/03_algorithm_walkthrough.md) follows one image through the method with the
@@ -250,6 +459,7 @@ per detail band.*
 | [7. Python guide](docs/07_python_guide.md) | installation, command line, library, training, reproduction |
 | [8. MATLAB guide](docs/08_matlab_guide.md) | quick start, functions, training, tests |
 | [9. Tests and smoke tests](docs/09_tests.md) | what every test checks |
+| [10. The Poisson family](docs/10_poisson_family.md) | from the Poisson process to the HDP-CPP: eleven scenarios with closed-form checks, figures and smoke tests; negative-binomial steps; the step-law and noise-model studies |
 
 Block diagrams of the complete workflow, the sequential learning, the blocked Gibbs sweep, the
 graphical model, the inter-scale HDP and the level-0 generation are in
@@ -259,7 +469,10 @@ graphical model, the inter-scale HDP and the level-0 generation are in
 
 ```
 python/dwt_hdpcpp/     library: filters, dwt, hdp, hdpcpp, filter_learning, interscale, denoise, model, cli
-python/scripts/        fetch_data, train_models, run_experiments, make_figures, make_diagrams, make_tables, export_matlab
+python/dwt_hdpcpp/poisson/  the Poisson family: processes, compound, mixed, shot_noise, levy, hawkes, renewal,
+                       imaging, scenarios (S1-S11), studies
+python/scripts/        fetch_data, train_models, run_experiments, make_figures, make_diagrams, make_tables, export_matlab,
+                       run_poisson, figures_poisson
 python/tests/          unit tests and end-to-end smoke tests (pytest)
 matlab/core/           MATLAB / Octave implementation (hc_*.m)
 matlab/demos/          quick start, walkthrough, training
@@ -267,8 +480,8 @@ matlab/tests/          parity with Python, smoke test
 models/                four trained models (.npz for Python, .mat for MATLAB), filter-learning traces
 data/test_images/      16 redistributable grey test images and 7 colour images
 paper_results/         Tables 1-2 of the article, transcribed
-results/               every measurement of chapter 5 (CSV)
-docs/                  chapters 1-9, figures, block diagrams
+results/               every measurement of chapter 5 (CSV); results/poisson: chapter 10
+docs/                  chapters 1-10, figures, block diagrams
 ```
 
 ## Reproducing everything
@@ -281,10 +494,13 @@ python python/scripts/make_figures.py             # docs/figures
 python python/scripts/make_diagrams.py            # docs/diagrams (Graphviz)
 python python/scripts/make_tables.py              # every table of README and docs, from results/
 python python/scripts/export_matlab.py            # models/*.mat and the MATLAB golden vectors
+python python/scripts/run_poisson.py all          # results/poisson/*.csv: the Poisson family (about 20 min)
+python python/scripts/figures_poisson.py          # docs/figures/poisson
 ```
 
-The tables of this README and of [chapter 5](docs/05_experiments_and_ablation.md) are written by
-`make_tables.py` from `results/*.csv`; no number is typed by hand.
+The tables of this README and of chapters [5](docs/05_experiments_and_ablation.md) and
+[10](docs/10_poisson_family.md) are written by `make_tables.py` from `results/`; no number in them is
+typed by hand.
 
 ## Citation
 
