@@ -19,13 +19,16 @@ sys.path.insert(0, str(ROOT / "python"))
 
 from dwt_hdpcpp import Model, dwt  # noqa: E402
 from dwt_hdpcpp.datasets import example_image, lr_hr  # noqa: E402
-from dwt_hdpcpp.degradation import bicubic_degrade, ideal_degrade, ideal_upsample  # noqa: E402
+from dwt_hdpcpp.degradation import bicubic_degrade, degrade, ideal_degrade, ideal_upsample  # noqa: E402
+from dwt_hdpcpp.denoise import post_filter  # noqa: E402
 from dwt_hdpcpp.filter_learning import lm_fit  # noqa: E402
 from dwt_hdpcpp.filters import FilterSpec, daub8_start, modulated_bank, two_state_seed  # noqa: E402
-from dwt_hdpcpp.hdpcpp import HDPCPP, HDPCPPConfig  # noqa: E402
+from dwt_hdpcpp.hdpcpp import HDPCPP, HDPCPPConfig, NodeStats  # noqa: E402
 from dwt_hdpcpp.interscale import fit_detail_targets, patches  # noqa: E402
 from dwt_hdpcpp.metrics import psnr, ssim  # noqa: E402
 from dwt_hdpcpp.resize import imresize  # noqa: E402
+from dwt_hdpcpp.synthetic.fields import Field, power_spectrum  # noqa: E402
+from dwt_hdpcpp.theory import exact, noise, risk, stabilise  # noqa: E402
 
 GOLD = ROOT / "matlab" / "tests" / "golden"
 
@@ -112,12 +115,71 @@ def golden() -> None:
         savemat(GOLD / f"golden_pipeline_{path.stem}.mat",
                 {"X": Xl, "Y": Yh, "full": full, "ll": ll, "rho": rho,
                  "det": np.stack([det[k] for k in dwt.detail_keys(s)])})
+    # gains corrected with a third scale, on an image that is blurred at full resolution
+    model = Model.load(ROOT / "models" / "hdpcpp_ideal_x2.npz")
+    Xl = degrade(post_filter(example_image("astronaut")[100:196, 140:252], 1.0), 2, "ideal")
+    savemat(GOLD / "golden_three_scales.mat", {"X": Xl, "two": model.validated_gains(Xl), "three": model.validated_gains(Xl, "three-scales"),
+                                               "calibrated": model.validated_gains(Xl, "calibrated"), "full": model.upscale(Xl, gains="three-scales")})
+    pairs = [lr_hr(example_image(n)[100:164, 100:180], 2, "ideal") for n in ("coffee", "chelsea")]
+    savemat(GOLD / "golden_calibration.mat", {"X1": pairs[0][0], "Y1": pairs[0][1], "X2": pairs[1][0], "Y2": pairs[1][1],
+                                              "factor": Model.load(ROOT / "models" / "hdpcpp_ideal_x2.npz").calibrate(pairs)})
+
+
+def golden_theory() -> None:
+    """Chapter 11: folding, exact risk, sufficient statistics, matched transform, blind noise, exact posterior."""
+    rng = np.random.default_rng(1911)
+    g = {}
+    for s in (2, 3):
+        spec = FilterSpec.for_scale(s)
+        N1, N2 = 24 * s, 18 * s
+        f = risk.folding(N1, s)
+        w = f.omega
+        c = daub8_start(spec)
+        g.update({f"v{s}": f.v + 1, f"sign{s}": f.sign, f"weight{s}": f.weight,
+                  f"bicubic{s}": risk.interpolation_amplitude("bicubic", w, s),
+                  f"lanczos{s}": risk.interpolation_amplitude("lanczos3", w, s),
+                  f"degr{s}": risk.degradation_response("bicubic", w, s),
+                  f"filter{s}": risk.interpolation_amplitude((spec, c), w, s)})
+        S = 500.0 * power_spectrum((N1, N2), 3.0, 0.1)
+        cc = risk.ClassCovariance.diagonal(S, s)
+        g[f"S{s}"] = S
+        g[f"risk{s}"] = np.array([risk.risk(cc, (spec, c), "ideal"), risk.risk(cc, "bicubic", "bicubic", 9.0)])
+        X, Y = lr_hr(example_image("coins")[40:40 + N1, 60:60 + N2], s, "ideal")
+        st = risk.pair_statistics(X, Y, spec)
+        a, E, cov = risk.least_squares_filter(st, spec)
+        g.update({f"X{s}": X, f"Y{s}": Y, f"B{s}": st.B, f"Q{s}": st.Q.reshape(spec.M ** 2, spec.M ** 2, order="F"),
+                  f"yy{s}": st.yy, f"a{s}": a, f"E{s}": E, f"cov{s}": cov})
+    savemat(GOLD / "golden_risk.mat", g)
+    # compound noise laws: offset, transform, exact expectation, inverse
+    g = {}
+    x, y = np.array([0.3, 1.0, 4.0, 25.0, 180.0]), np.array([0.0, 0.7, 3.0, 30.0, 210.0])
+    for name, law in (("poisson", stabilise.CompoundNoise("poisson", {"alpha": 2.0}, 1.5)),
+                      ("exponential", stabilise.CompoundNoise("exponential", {"g": 1.5})),
+                      ("gaussian", stabilise.CompoundNoise("gaussian", {"alpha": 1.0, "sd": 0.5}, 2.0)),
+                      ("borel", stabilise.CompoundNoise("borel", {"n": 0.3}))):
+        t = stabilise.MatchedVST(law)
+        D = np.array([0.5, 1.5, 3.0, 9.0, 20.0])
+        g.update({f"{name}_offset": t.offset, f"{name}_f": t.forward(y), f"{name}_E": t.mean(x),
+                  f"{name}_inv": t.inverse(D)})
+    g.update({"x": x, "y": y, "D": D})
+    img = Field("lines", {"tau": 0.1}).sample((64, 72), rng)
+    noisy = stabilise.CompoundNoise("exponential", {"g": 1.0}, 3.0).sample(img, rng)
+    e = noise.estimate_noise(noisy)
+    g.update({"noisy": noisy, "a_hat": e.a, "sigma2_hat": e.sigma2, "share": e.share})
+    savemat(GOLD / "golden_noise.mat", g)
+    # the exact posterior of a short path: reference for the MATLAB sampler
+    cfg = HDPCPPConfig(K=3, m0=0.0, k0=0.2, a0=2.5, b0=0.2)
+    y = np.array([0.0, 0.1, -0.1, 0.9, 0.7, 0.8, 0.05])[None, :] + 0.35 * rng.standard_normal((2, 7))
+    r = exact.posterior(cfg, NodeStats.from_data(y), 30, 16)
+    savemat(GOLD / "golden_exact_posterior.mat", {"y": y, "boundary": r["boundary"], "mean": r["mean"], "alpha": r["alpha"],
+                                                  "gamma": r["gamma"], "segments": r["segments"]})
 
 
 def main() -> int:
     for p in export_models():
         print("exported", p.relative_to(ROOT))
     golden()
+    golden_theory()
     print("golden vectors ->", GOLD.relative_to(ROOT))
     return 0
 

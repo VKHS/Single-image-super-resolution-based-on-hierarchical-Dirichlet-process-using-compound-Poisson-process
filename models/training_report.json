@@ -53,7 +53,8 @@
    "tt20.bmp",
    "tt24.bmp",
    "tt27.bmp"
-  ]
+  ],
+  "gain_factor": 0.941
  },
  "hdpcpp_bicubic_x2.npz": {
   "scale": 2,
@@ -109,7 +110,8 @@
    "tt20.bmp",
    "tt24.bmp",
    "tt27.bmp"
-  ]
+  ],
+  "gain_factor": 1.4466
  },
  "hdpcpp_ideal_x3.npz": {
   "scale": 3,
@@ -169,7 +171,8 @@
    "tt20.bmp",
    "tt24.bmp",
    "tt27.bmp"
-  ]
+  ],
+  "gain_factor": 1.153
  },
  "hdpcpp_bicubic_x3.npz": {
   "scale": 3,
@@ -229,6 +232,7 @@
    "tt20.bmp",
    "tt24.bmp",
    "tt27.bmp"
-  ]
+  ],
+  "gain_factor": 1.0844
  }
 }

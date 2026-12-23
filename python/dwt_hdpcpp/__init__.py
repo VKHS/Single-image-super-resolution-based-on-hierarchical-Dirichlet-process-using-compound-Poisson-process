@@ -25,7 +25,7 @@ from .interscale import InterscaleConfig, train_interscale
 from .metrics import psnr, ssim
 from .model import Model, ModelConfig
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "Model", "ModelConfig", "FilterSpec", "FilterLearningConfig", "HDPCPP", "HDPCPPConfig",

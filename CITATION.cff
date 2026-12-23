@@ -13,8 +13,11 @@ abstract: >-
   self-validation across scales; compound-Poisson noise is removed in the learned
   wavelet domain. Includes the ideal-LPF and bicubic degradations, measurements on
   Set5, Set14, BSD100 and Urban100, an ablation study, studies of the image-bank
-  size, the Gibbs budget, noise and the post-filter, block diagrams, figures,
-  Python tests and a MATLAB/Octave parity suite.
+  size, the Gibbs budget, noise and the post-filter, a mathematical treatment with
+  proofs (exact risk of the up-scaling, an exact Gibbs sweep, transforms matched to
+  compound Poisson noise), tagged synthetic images with a known law and the
+  experiments that check the theorems on them, block diagrams, figures, Python
+  tests and a MATLAB/Octave parity suite.
 authors:
   - family-names: "Khalili Sadaghiani"
     given-names: "Abdolvahab"
@@ -23,8 +26,8 @@ authors:
 repository-code: "https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process"
 url: "https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process"
 license: MIT
-version: "1.0.0"
-date-released: "2026-12-09"
+version: "1.1.0"
+date-released: "2026-12-23"
 keywords:
   - single-image super-resolution
   - discrete wavelet transform
@@ -34,6 +37,8 @@ keywords:
   - hidden semi-Markov model
   - blocked Gibbs sampling
   - Bayesian nonparametrics
+  - synthetic data
+  - random fields
   - Poisson noise
 references:
   - type: article

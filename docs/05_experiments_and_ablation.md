@@ -264,7 +264,9 @@ Correlation of ρ(2→1) with the best ρ(1→0) over 342 image-band pairs: 0.75
 turns the detail path from a mixed result — 40 of the 114 images lose PSNR, down to −0.16 dB —
 into one where 3 images lose, by at most 0.013 dB, and raises the mean gain from +0.126 to
 +0.175 dB; the images where the detail path helps most keep their full gain (up to +1.38 dB,
-panel b).
+panel b). [Theorem 19](11_mathematics.md#1119-self-validation-across-scales) says when the gain found one
+octave lower is the right one, and what a blur does to it;
+[E11](12_synthetic_data.md#1214-e11--self-validation-across-scales) checks it on synthetic images.
 
 ## 5.6 Ablation study
 
@@ -362,8 +364,10 @@ per pair:
 
 ![Prior of the filter](figures/fig18_prior_vs_bank_size.png)
 
-The prior of the filter does not improve on pooled least squares at any bank size measured. With
-one or two pairs every bin carries one or two highest-PSNR coefficients, which one cluster with a
+The prior of the filter does not improve on pooled least squares at any bank size measured. Theorem 15
+gives the reason ([Sect. 11.15](11_mathematics.md#1115-sufficient-statistics-and-the-learning-curve)): all that a prior can
+remove is the variance of the least-squares filter, and with two photographs that variance is worth
+0.005 to 0.013 dB. With one or two pairs every bin carries one or two highest-PSNR coefficients, which one cluster with a
 wide spread explains nearly as well as separate clusters do, and the prior's preference for longer
 segments ties bins that the least-squares solution keeps apart — under
 bicubic degradation with one pair it pulls the peak at 3π/8 from 1.33 down to 1.09–1.25 and costs

@@ -40,7 +40,7 @@ digraph G {{
     t1 [label="LR-HR pair j\\n(ideal LPF at pi/s + decimation, or bicubic)"];
     t2 [label="highest-PSNR coefficients of pair j\\nLevenberg-Marquardt on  Y ~ A_h^T (s X) A_h\\nLaplace precision of every coefficient"];
     t3 [label="CPP sequence: free frequency bins\\n(DC = sqrt(s) and alias zeros fixed)"];
-    t4 [label="blocked Gibbs sampling of the HDP-CPP\\n8000 sweeps: segmentation | (mu, sigma) | lambda | G | (alpha, gamma)", fillcolor="#fff5f5"];
+    t4 [label="blocked Gibbs sampling of the HDP-CPP\\n8000 sweeps: segmentation | (mu, sigma) | lambda | (alpha, gamma), G", fillcolor="#fff5f5"];
     t5 [label="posterior mean coefficients\\n-> symmetrising -> start of pair j + 1"];
     t6 [label="inter-scale HDP: mixture of Gaussian operators\\nshared by the relations 2->1 (inside LR) and 1->0 (LR->HR)", fillcolor="#f0fff4"];
     t1 -> t2 -> t3 -> t4 -> t5;
@@ -70,8 +70,8 @@ digraph G {{
   s1 [label="1  segmentation (blocked)\\nbackward messages B*, B of the\\nexplicit-duration model; forward\\nsampling of states and lengths", fillcolor="#fff5f5"];
   s2 [label="2  mixture parameters\\n(mu_k, sigma2_k) | segments\\nNIG posterior, precision-weighted"];
   s3 [label="3  CPP rates\\nlambda_k ~ Gamma(a + sum(d - 1), b + n_k)\\n(censored last segment completed)"];
-  s4 [label="4  group measures G\\nauxiliary self-transitions,\\nCRT tables, beta, pi_0, pi_j"];
-  s5 [label="5  hyper-parameters\\nalpha, gamma (auxiliary variables)"];
+  s4 [label="4  auxiliary tables | path, alpha, beta\\nw_j ~ Beta(alpha (1 - beta_j), n_j)\\nm_jj ~ Poisson(-alpha beta_j log w_j)\\nm_jk ~ CRT(n_jk, alpha beta_k)"];
+  s5 [label="5  concentrations and group measures G\\ngamma, beta, alpha | tables;\\nthen pi_0, pi_j | alpha, beta, path"];
   acc [label="after burn-in: accumulate\\nmu_z(t), boundaries, co-assignment", shape=note];
   s1 -> s2 -> s3 -> s4 -> s5;
   s5 -> s1 [label=" next sweep", constraint=false];

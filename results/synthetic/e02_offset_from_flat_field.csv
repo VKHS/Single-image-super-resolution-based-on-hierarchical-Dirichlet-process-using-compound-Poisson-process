@@ -1,0 +1,11 @@
+law,label,x,pixels,repetitions,c_matched,c_gat,c_mean,c_sd,data_tag
+poisson,"Poisson, α = 1",5,262144,200,0.375,0.375,0.375478,0.00492167,synthetic
+poisson,"Poisson, α = 1",20,262144,200,0.375,0.375,0.374683,0.0111796,synthetic
+emccd,"EMCCD, g = 1",5,262144,200,0.25,0.75,0.249646,0.00902458,synthetic
+emccd,"EMCCD, g = 1",20,262144,200,0.25,0.75,0.248886,0.0151235,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",5,262144,200,0.39375,0.46875,0.393448,0.00626448,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",20,262144,200,0.39375,0.46875,0.393295,0.0111349,synthetic
+borel0.3,"afterpulsing, n = 0.3",5,262144,200,0.153061,0.765306,0.1519,0.0114794,synthetic
+borel0.3,"afterpulsing, n = 0.3",20,262144,200,0.153061,0.765306,0.154806,0.016667,synthetic
+geometric,"geometric marks, θ = 0.4",5,262144,200,0.5625,1.5,0.565128,0.0158992,synthetic
+geometric,"geometric marks, θ = 0.4",20,262144,200,0.5625,1.5,0.562606,0.0223718,synthetic

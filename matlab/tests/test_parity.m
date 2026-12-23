@@ -72,6 +72,45 @@ spec = hc_filter_spec(2);
 [c, E] = hc_lm_fit(G.X, G.Y, spec, hc_daub8_start(spec), 6);
 hc_assert_close('LM highest-PSNR filter', c(:)', G.c, 1e-7);
 hc_assert_close('LM squared error (relative)', E / G.E, 1, 1e-9);
+% ---- chapter 11: folding, exact risk, sufficient statistics
+G = load(fullfile(gd, 'golden_risk.mat'));
+for s = [2 3]
+    k = @(n) sprintf('%s%d', n, s);
+    spec = hc_filter_spec(s); c0 = hc_daub8_start(spec);
+    S = G.(k('S')); [N1, N2] = size(S);
+    f = hc_fold(N1, s); f2 = hc_fold(N2, s);
+    hc_assert_close(sprintf('folding x%d: LR index', s), f.v, double(G.(k('v'))), 0);
+    hc_assert_close(sprintf('folding x%d: sign and weight', s), f.sign .* f.weight, G.(k('sign')) .* G.(k('weight')), 1e-14);
+    am = @(m, w) hc_amplitude(m, w, s); fl = @(w) hc_amplitude('filter', w, s, spec, c0);
+    hc_assert_close(sprintf('amplitude of bicubic x%d', s), am('bicubic', f.omega), G.(k('bicubic')), 1e-12);
+    hc_assert_close(sprintf('amplitude of Lanczos-3 x%d', s), am('lanczos3', f.omega), G.(k('lanczos')), 1e-12);
+    hc_assert_close(sprintf('response of the bicubic reduction x%d', s), am('bicubic-degradation', f.omega), G.(k('degr')), 1e-12);
+    hc_assert_close(sprintf('amplitude of the filter x%d', s), fl(f.omega), G.(k('filter')), 1e-12);
+    r = [hc_exact_risk(S, fl(f.omega), fl(f2.omega), am('ideal', f.omega), am('ideal', f2.omega), s), ...
+         hc_exact_risk(S, am('bicubic', f.omega), am('bicubic', f2.omega), am('bicubic-degradation', f.omega), ...
+                       am('bicubic-degradation', f2.omega), s, 9)];
+    hc_assert_close(sprintf('exact risk x%d', s), r, G.(k('risk')), 1e-9);
+    st = hc_pair_statistics(G.(k('X')), G.(k('Y')), spec);
+    hc_assert_close(sprintf('statistics B x%d (relative)', s), st.B / st.yy, G.(k('B')) / G.(k('yy')), 1e-12);
+    hc_assert_close(sprintf('statistics Q x%d (relative)', s), st.Q / st.yy, G.(k('Q')) / G.(k('yy')), 1e-12);
+    [~, E, cov, a] = hc_ls_filter(st, spec);
+    hc_assert_close(sprintf('least-squares filter x%d', s), a', G.(k('a')), 1e-8);
+    hc_assert_close(sprintf('its squared error x%d (relative)', s), E / G.(k('E')), 1, 1e-10);
+    hc_assert_close(sprintf('its Laplace covariance x%d (relative)', s), cov / max(cov(:)), G.(k('cov')) / max(cov(:)), 1e-7);
+end
+% ---- chapter 11: matched transform, blind noise estimate
+G = load(fullfile(gd, 'golden_noise.mat'));
+laws = {hc_compound_noise('poisson', 2, 1.5), hc_compound_noise('exponential', 1.5), ...
+        hc_compound_noise('gaussian', [1 0.5], 2), hc_compound_noise('borel', 0.3)};
+for q = 1:4
+    law = laws{q}; v = hc_matched_vst(law); n = law.key;
+    hc_assert_close(['matched offset (' n ')'], law.offset, G.([n '_offset']), 1e-12);
+    hc_assert_close(['matched transform (' n ')'], v.forward(G.y), G.([n '_f']), 1e-12);
+    hc_assert_close(['E[f(Y) | x] (' n ')'], v.mean(G.x), G.([n '_E']), 1e-8);
+    hc_assert_close(['exact unbiased inverse (' n ')'], v.inverse(G.D), G.([n '_inv']), 1e-6);
+end
+e = hc_estimate_noise(G.noisy);
+hc_assert_close('blind noise estimate (a, sigma^2)', [e.a, e.sigma2], [G.a_hat, G.sigma2_hat], 1e-5);
 % ---- complete pipeline with the bundled models
 files = dir(fullfile(gd, 'golden_pipeline_*.mat'));
 root = fileparts(here);
@@ -88,5 +127,15 @@ for f = files'
     hc_assert_close([name ' LL path'], hc_upscale(model, G.X, struct('details', false)), G.ll, 1e-8);
     hc_assert_close([name ' full HR output'], Y, G.full, 1e-6);
 end
+% ---- gains corrected with a third scale (an image that is blurred at full resolution)
+G = load(fullfile(gd, 'golden_three_scales.mat'));
+model = hc_load_model(fullfile(fileparts(root), 'models', 'hdpcpp_ideal_x2.mat'));
+hc_assert_close('gains from two scales', hc_validated_gains(model, G.X)', G.two, 1e-7);
+hc_assert_close('gains from three scales', hc_validated_gains(model, G.X, 'three-scales')', G.three, 1e-7);
+hc_assert_close('calibrated gains', hc_validated_gains(model, G.X, 'calibrated')', G.calibrated, 1e-7);
+hc_assert_close('HR output, three scales', hc_upscale(model, G.X, struct('gains', 'three-scales')), G.full, 1e-6);
+G = load(fullfile(gd, 'golden_calibration.mat'));
+m2 = hc_calibrate(model, {G.X1, G.Y1; G.X2, G.Y2});
+hc_assert_close('gain factor', m2.gain_factor, G.factor, 1e-7);
 fprintf('parity: all passed\n');
 end

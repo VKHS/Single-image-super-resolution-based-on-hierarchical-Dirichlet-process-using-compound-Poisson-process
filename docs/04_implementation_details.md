@@ -55,11 +55,18 @@ measured in the ablation study.
 5. **Blocked Gibbs.** The block is the whole segmentation of the frequency axis, sampled exactly by
    backward messages and forward sampling — "the Gibbs sampler independently samples each
    cluster" becomes: each segment's state and length are drawn from their exact conditional. The
-   self-transition mass of the HDP rows is handled with the auxiliary geometric counts of Johnson
-   and Willsky (2013), so the weights stay conjugate.
+   rows of a semi-Markov chain have no self-transitions, which breaks the conjugacy of the HDP; a
+   Beta and a Poisson variable per row restore it exactly
+   ([Theorem 11](11_mathematics.md#1111-an-exact-sweep)). Release 1.0 used the geometric counts of
+   Johnson and Willsky (2013) in an order that left the posterior not quite invariant
+   ([E3](12_synthetic_data.md#126-e3--the-sampler-against-exact-answers)).
 6. **Precision weights.** Each pair's coefficients enter with their Laplace precision. Pairs whose
    images have little energy near a frequency carry little weight there (ablation A6 removes the
-   weights).
+   weights). The residual variance in this precision is the pair's own, which makes the mean PSNR the
+   criterion; `pair_variance="common"` makes it the pooled error
+   ([Theorem 15 d](11_mathematics.md#1115-sufficient-statistics-and-the-learning-curve)). An image without an
+   edge has no residual and no curvature and is left out (release 1.0 gave it an infinite weight; the
+   28 photographs of the bundled models have no such image).
 7. **8000 sweeps per pair** ("sampled 8000 times using a blocked Gibbs sampler"), burn-in half; the
    posterior mean of the kept sweeps is the filter; the sampler state carries over to the next pair.
    [Sect. 5.8](05_experiments_and_ablation.md#58-gibbs-sampling-budget) measures the effect of the budget.
@@ -84,7 +91,7 @@ measured in the ablation study.
     can extrapolate it. $`K = 32`$ atoms, all initialised by k-means++ and pruned by the sampler,
     measured better than 16 initial atoms and than 64 atoms on the redistributable test images.
 12. **Self-validation across scales.** The prediction is scaled per band by
-    $`\rho_b = \operatorname{clip}(\langle P_b, T_b\rangle/\langle P_b, P_b\rangle, 0, 1)`$ measured on relation
+    $`\rho_b = \mathrm{clip}(\langle P_b, T_b\rangle/\langle P_b, P_b\rangle, 0, 1)`$ measured on relation
     2 → 1 of the same image. Without it, 40 of the 114 images of Set14 + B100 lose PSNR against the
     LL path (up to 0.16 dB); with it, 3 do, by at most 0.013 dB ([Sect. 5.5](05_experiments_and_ablation.md#55-self-validation-across-scales); ablation A10, [Sect. 5.6](05_experiments_and_ablation.md#56-ablation-study)).
 13. **Degradation in the DCT domain.** The ideal low-pass at π/s with pixel-centre decimation is
@@ -116,6 +123,7 @@ measured in the ablation study.
 | | pixels per relation, sweeps, burn-in, kept samples | 200,000, 120, 60, 4 |
 | | CG iterations for the targets | 20 (training), 10 (self-validation) |
 | self-validation | clip range of ρ | [0, 1] |
+| | gain factor of the bundled models, used by `gains="calibrated"` only | 0.941 (×2 ideal), 1.447 (×2 bicubic), 1.153 (×3 ideal), 1.084 (×3 bicubic) |
 | post-filter | σ | 0 (off) |
 | image bank | $`J`$, seed | 28 T91 images, seed 7 |
 
@@ -132,8 +140,16 @@ measured in the ablation study.
   `denoise.denoise_vst` runs the same denoiser with any variance-stabilising transform and, for noise
   correlated across pixels, with the sub-band noise power of its covariance
   (`denoise.subband_noise_power`).
-* CRT counts are exact for the first 2000 customers of a restaurant and Poisson beyond — the
-  auxiliary self-transition counts can be large when a row's self-transition mass approaches 1.
+* CRT counts are exact for the first 2000 customers of a restaurant and Poisson beyond.
+* Beta and Dirichlet variates are drawn through log-gamma variates, so concentrations of any size, down to
+  $`10^{-300}`$, neither underflow nor need a floor. The sweep never draws the number of skipped self-transitions, which has
+  no upper scale: their tables are a Poisson variable given a beta variable ([Theorem 11](11_mathematics.md#1111-an-exact-sweep)).
+* The C kernel `dwt_hdpcpp/native/hdpcpp_kernel.c` is the same sweep, compiled on first use with the system's C compiler
+  into `~/.cache/dwt_hdpcpp` (or `$DWT_HDPCPP_CACHE`); nothing else in the package needs a compiler. Its messages agree with
+  Python to 1e-11 and its draws pass the same tests ([E3](12_synthetic_data.md#126-e3--the-sampler-against-exact-answers)).
+* The expectation of the square-root transform under read noise is integrated in closed form up to one smooth integral
+  (`theory.stabilise.root_mean`, error 1e-14): Gauss–Hermite quadrature across the kink of $`\sqrt{(\cdot)_+}`$ was wrong by up to 0.05 in the
+  variance.
 * Rounding follows MATLAB: half away from zero, clipping to 0–255 (`degradation.quantize`).
 * Images whose size is not a multiple of $`s`$ are padded symmetrically for the decomposition and the
   output is cropped to $`s`$ times the input size.
@@ -148,6 +164,9 @@ measured in the ablation study.
 | `models/training_report.json` | training times, learned coefficients, the 28 gallery files |
 | `results/*.csv` | measurements (see [results/README.md](../results/README.md)) |
 | `results/poisson/*.csv` | the Poisson family: every scenario check, the step-law and noise-model studies ([chapter 10](10_poisson_family.md)) |
+| `results/synthetic/*.csv` | the experiments on synthetic data, every row tagged ([chapter 12](12_synthetic_data.md)) |
+| `models/hdpcpp_syn_<degradation>_x<s>.npz` | the same models trained on the synthetic gallery only |
+| `data/synthetic/`, `data/TAGS.csv` | the synthetic images with their manifest; the data tag of every file |
 
 ## 4.6 Parity between Python and MATLAB
 

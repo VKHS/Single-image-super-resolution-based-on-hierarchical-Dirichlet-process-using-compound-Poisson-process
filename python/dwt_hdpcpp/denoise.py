@@ -91,6 +91,17 @@ def denoise(X: np.ndarray, bank, scale: int, a: float, sigma_r: float = 0.0, lev
     return denoise_vst(X, bank, scale, lambda y: gat(y, a, sigma_r), lambda D: inverse_gat(D, a, sigma_r), levels)
 
 
+def denoise_law(X: np.ndarray, bank, scale: int, law, levels: int = 2) -> np.ndarray:
+    """Remove the noise of a compound Poisson law (``theory.stabilise.CompoundNoise``).
+
+    The offset of the transform is matched to the third moment of the marks and the inverse is exact
+    (docs/11, Theorem 6); at low counts this is the more accurate transform.
+    """
+    from .theory.stabilise import MatchedVST
+    t = MatchedVST(law, xmax=1.25 * max(float(np.max(X)), 4.0 * law.ratios[0]))
+    return denoise_vst(X, bank, scale, t.forward, t.inverse, levels)
+
+
 _POWER_CACHE: dict = {}
 
 

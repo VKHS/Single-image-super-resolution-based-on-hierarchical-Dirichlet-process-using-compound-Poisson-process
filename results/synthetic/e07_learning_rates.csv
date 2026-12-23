@@ -1,0 +1,7 @@
+field,pixels,noise_variance,best_risk,rate_gaussian,rate_field,rate_field_se,images,share_without_edge,best_own_fit,data_tag
+gauss-lines,48,0,73.103,0.185485,0.186403,0.00234278,3000,0,1.0116,synthetic
+gauss-lines,48,100,130.93,0.569556,0.573089,0.00644434,3000,0,1.01943,synthetic
+lines,48,0,73.103,0.185485,1.12328,0.0537487,3000,0.00233333,3195.94,synthetic
+lines,48,100,130.93,0.569556,5.1447,0.123301,3000,0.002,22.0321,synthetic
+leaves,48,0,229.1,0.582614,1.58702,0.0307635,3000,0,1.1468,synthetic
+leaves,48,100,305,1.04637,2.77925,0.038346,3000,0,2.42441,synthetic

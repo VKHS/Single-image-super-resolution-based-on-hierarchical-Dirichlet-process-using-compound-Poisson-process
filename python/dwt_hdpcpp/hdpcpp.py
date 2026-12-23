@@ -40,9 +40,27 @@ Blocked Gibbs sweep (one "complete iteration", Fig. 2 training steps 8-9)
 2. emission parameters (mu_k, sigma2_k) from their NIG posteriors   - mixture parameters (mu, sigma)
 3. CPP rates lambda_k | durations (Gamma-Poisson conjugacy; the
    right-censored last segment completed by a truncated draw)        - lambda rate of CPP
-4. transitions: auxiliary self-transition counts (geometric), CRT
-   table counts, beta, pi_0 and pibar_j                              - G (the group measures)
-5. alpha, gamma by the auxiliary-variable method                     - hyper-parameters (alpha, G)
+4. table counts of the Chinese restaurant franchise, then gamma and alpha
+   with the weights integrated out                                   - hyper-parameters (alpha, G)
+5. beta, pi_0 and pi_j                                               - G (the group measures)
+
+Step 4 is exact for the weak-limit model (docs/11, Theorem 11).  A segment never returns to its own state, so row j
+of the transitions has the likelihood Gamma(alpha (1 - beta_j)) / Gamma(alpha (1 - beta_j) + n_j) prod_k ..; with
+
+    w_j ~ Beta(alpha (1 - beta_j), n_j),   L_j = -log w_j,   m_jj ~ Poisson(alpha beta_j L_j),
+    m_jk ~ CRT(n_jk, alpha beta_k),  k != j,
+
+(m_jj are the tables of the self-transitions that the semi-Markov chain skips) the conditionals are
+
+    gamma ~ Gamma(a + sum_k m'_k, b + L_0),   m'_k ~ CRT(m_.k, gamma / K),   L_0 = -log Beta(gamma, m_..),
+    beta  ~ Dir(gamma / K + m_.k),            alpha ~ Gamma(a + sum_jk m_jk, b + sum_j L_j) .
+
+The weights are redrawn after the concentrations: a quantity that was integrated out has to be redrawn before
+anything is conditioned on it (van Dyk and Park, 2008).
+
+``exact_hyper=False`` keeps the update of release 1.0 - auxiliary counts of the skipped self-transitions with odds
+clamped to 1e9, the number of occupied atoms for gamma, weights first and concentrations last - with which the
+bundled models were trained.
 """
 
 from __future__ import annotations
@@ -53,8 +71,8 @@ import numpy as np
 from scipy.special import betainc, betaln, gammainc, gammaln
 from scipy.stats import nbinom, poisson
 
-from .hdp import (crt, dirichlet, logsumexp, nig_posterior, sample_alpha, sample_gamma,
-                  sample_log_categorical, sample_nig)
+from .hdp import (crt, dirichlet, dirichlet_log, logsumexp, neg_log_beta, nig_posterior, poisson_variate,
+                  sample_alpha, sample_gamma, sample_gamma_weak_limit, sample_log_categorical, sample_nig)
 
 LOG2PI = float(np.log(2.0 * np.pi))
 
@@ -79,13 +97,15 @@ class HDPCPPConfig:
     nb_learn_shape: bool = False  # sample r_k from nb_shape_grid, p_k integrated out
     nb_shape_grid: tuple = (1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64)
     resample_hyper: bool = True
+    exact_hyper: bool = True      # exact update of alpha, gamma and the weights (docs/11, Theorem 11);
+    #                               False: the update of release 1.0
 
 
 @dataclass
 class HDPCPPState:
     beta: np.ndarray
     pi0: np.ndarray
-    pibar: np.ndarray             # (K, K) group weights including the self-transition mass
+    pibar: np.ndarray             # (K, K) group weights; exact_hyper: the law of the next state, zero diagonal
     mu: np.ndarray
     sig2: np.ndarray
     lam: np.ndarray               # CPP rates (mean segment length 1 + lambda)
@@ -130,8 +150,9 @@ class NodeStats:
     def from_data(cls, Y: np.ndarray, W: np.ndarray | None = None) -> "NodeStats":
         Y = np.atleast_2d(np.asarray(Y, dtype=np.float64))
         W = np.ones_like(Y) if W is None else np.atleast_2d(np.asarray(W, dtype=np.float64))
-        return cls(np.full(Y.shape[1], float(Y.shape[0])), W.sum(0), (W * Y).sum(0),
-                   (W * Y * Y).sum(0), np.log(W).sum(0))
+        on = W > 0                                       # weight 0: a missing observation
+        return cls(on.sum(0).astype(np.float64), W.sum(0), (W * Y).sum(0),
+                   (W * Y * Y).sum(0), np.log(np.where(on, W, 1.0)).sum(0))
 
     @property
     def T(self) -> int:
@@ -301,12 +322,42 @@ class HDPCPP:
             p = rng.beta(1.0 + nseg, 1.0 + sumn)
             s.lam = (1.0 - p) / np.maximum(p, 1e-12)
         s.lam = np.maximum(s.lam, 1e-6)
-        # transitions with auxiliary self-transition counts
-        ntr = np.zeros((K, K))
-        n0 = np.zeros(K)
-        n0[segs[0][2]] = 1.0
+        # transitions; row 0 of the counts is the initial state
+        counts = np.zeros((K + 1, K))
+        counts[0, segs[0][2]] = 1.0
         for a, b in zip(segs[:-1], segs[1:]):
-            ntr[a[2], b[2]] += 1.0
+            counts[1 + a[2], b[2]] += 1.0
+        if cfg.exact_hyper:
+            self._sample_weights(counts)
+        else:
+            self._sample_weights_v1(counts)
+
+    def _sample_weights(self, counts: np.ndarray) -> None:
+        """Tables, gamma, alpha, then beta, pi_0 and pi_j (exact, docs/11, Theorem 11)."""
+        cfg, s, rng, K = self.cfg, self.state, self.rng, self.cfg.K
+        first, n = counts[0], counts[1:]
+        dep = n.sum(axis=1)
+        L = np.zeros(K)
+        for j in np.flatnonzero(dep > 0):
+            L[j] = neg_log_beta(rng, s.alpha * float(np.delete(s.beta, j).sum()), dep[j])
+        m = crt(rng, n, s.alpha * s.beta[None, :])               # n has a zero diagonal
+        m[np.diag_indices(K)] = poisson_variate(rng, s.alpha * s.beta * L)
+        tables = first + m.sum(axis=0)                           # the first segment opens one table of its state
+        if cfg.resample_hyper:
+            s.gamma = sample_gamma_weak_limit(rng, s.gamma, tables, cfg.a_gamma, cfg.b_gamma)
+            s.alpha = float(rng.gamma(cfg.a_alpha + m.sum()) / (cfg.b_alpha + L.sum()))
+        s.beta = dirichlet_log(rng, s.gamma / K + tables)
+        s.pi0 = dirichlet_log(rng, s.alpha * s.beta + first)
+        s.pibar = np.zeros((K, K))
+        for j in range(K):
+            other = np.arange(K) != j
+            if K > 1:
+                s.pibar[j, other] = dirichlet_log(rng, (s.alpha * s.beta + n[j])[other])
+
+    def _sample_weights_v1(self, counts: np.ndarray) -> None:
+        """The update of release 1.0: weights first, concentrations last (kept to reproduce the bundled models)."""
+        cfg, s, rng, K = self.cfg, self.state, self.rng, self.cfg.K
+        n0, ntr = counts[0], counts[1:]
         dep = ntr.sum(axis=1)
         rho = np.zeros(K)
         for j in np.flatnonzero(dep > 0):
@@ -314,7 +365,7 @@ class HDPCPP:
             rho[j] = rng.negative_binomial(int(dep[j]), 1.0 - pjj)
         aug = ntr + np.diag(rho)
         counts = np.vstack([n0[None, :], aug])
-        m = crt(rng, counts.astype(np.int64), s.alpha * s.beta[None, :])
+        m = crt(rng, counts, s.alpha * s.beta[None, :])
         s.beta = dirichlet(rng, s.gamma / K + m.sum(axis=0))
         s.pi0 = dirichlet(rng, s.alpha * s.beta + n0)
         for j in range(K):

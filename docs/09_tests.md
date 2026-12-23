@@ -8,9 +8,10 @@ python -m pytest python/tests -q          # Python: unit, sampler-correctness an
 >> cd matlab; setup_paths; run_all_tests  % MATLAB / Octave: parity with Python and smoke test
 ```
 
-The Python suite — 77 tests, about 12 s on one core — needs only the files of the repository (the
-redistributable images of `data/test_images` and the bundled models); it does not need the fetched
-benchmark images.
+The Python suite — 182 tests, about two minutes on one core — runs with the files of the repository alone (the
+redistributable images of `data/test_images` and the bundled models). Two groups of tests are skipped where something is missing:
+those of the C kernel of the sampler, which is compiled during the tests, without a C compiler, and seven experiments on real images
+without the fetched image banks.
 
 ## 9.1 Python
 
@@ -54,6 +55,24 @@ benchmark images.
 | | `test_negative_binomial_vst_and_unbiased_inverse` | Anscombe's negative-binomial transform: unit variance, unbiased inverse |
 | | `test_duration_study_smoke` | the four step laws on a synthetic segmentation: valid boundary probabilities and scores |
 | | `test_noise_study_smoke[...]` | each of the six noise models through the up-scaling: the matched transform beats no denoising (and, for the filtered shot noise, the white-noise sub-band power) |
+| `test_theory.py` | `test_t1_…` to `test_t5_…` | Poisson limit between its bounds; decompounding inverts the Panjer recursion to 1e-13 and scatters as predicted; tails from the tilted process; first-order error of the normal limit |
+| | `test_t6_…` | six noise laws: no $`1/x`$ term is left in the variance at the matched offset, the predicted one with $`3a/8`$; exact inverse; simulated moments; the Poisson case is Anscombe's |
+| | `test_t7_…`, `test_t8_…`, `test_t9_…` | zero coefficients, variance and kurtosis of Haar coefficients; constant blocks of a line mosaic; covariance of the prior; marginal step law, closest geometric law |
+| | `test_t10_t11_sampler_reproduces_the_exact_posterior` | three step laws: Python and C sampler against the posterior summed over all paths |
+| | `test_t11_geweke_test_of_the_python_sweep`, `test_t11_independent_runs_keep_the_prior_law` | the sweep leaves the posterior invariant; the update of release 1.0 fails the second test |
+| | `test_native_kernel_messages_match_python` | duration tables and messages of the C kernel, 1e-11 |
+| | `test_t12_price_and_detection_probability` | exact Bayes factors against the closed-form detection probability |
+| | `test_t13_…` | bicubic, Lanczos and linear interpolation are diagonal up to folding (leakage below 1e-13); the degradations in the DCT domain |
+| | `test_t14_…` | covariance of DCT coefficients; exact risk against the error measured on 150 images; the best linear estimator; amplitude 1/2 at the band edge |
+| | `test_t15_…` | sufficient statistics give the image-domain error (1e-10), the Levenberg–Marquardt filter and its covariance; learning rate of a Gaussian field; the filters of lowest pooled error and of highest mean PSNR as averages of the single-pair filters, and the pair that decides alone |
+| | `test_t16_…`, `test_p17_…` | on a Gaussian field the detail path cannot win; blind noise estimate near the Cramér–Rao bound |
+| | `test_t18_…`, `test_t19_…` | ratio of the laws with K atoms and with the Dirichlet process: by hand for three labels, mean 1, first-order distance; error change by the gain of a band; scale-free, blurred and Gaussian fields through self-validation |
+| `test_synthetic_data.py` | `test_every_data_result_model_and_figure_file_has_a_tag`, `test_result_tables_carry_the_tag_column` | **the data tags**: no file without a tag, every row of every table tagged as the registry says |
+| | `test_synthetic_images_are_named_and_tagged`, `test_a_copied_file_keeps_its_tag` | names, PNG text entries, manifest |
+| | `test_the_images_are_reproduced_from_the_manifest` | regenerated images have the stored SHA-256 |
+| | `test_covariance_of_the_random_fields[…]` | seven families against their closed-form covariance |
+| | `test_every_experiment_runs[…]` | **smoke test of every experiment** of [chapter 12](12_synthetic_data.md) at 1 % of its size |
+| | `test_training_on_synthetic_images_only`, `test_blind_and_matched_noise_removal` | a model trained without T91 beats the Daub-8 start on a photograph; noise known, matched and estimated |
 | `test_pipeline_smoke.py` | `test_train_and_upscale_end_to_end` | **smoke test**: train (×2 ideal, ×2 bicubic, ×3 ideal), up-scale, ρ in [0, 1], LL path beats bicubic, save/load gives identical outputs |
 | | `test_odd_sizes_and_colour` | odd image sizes and colour up-scaling |
 | | `test_noisy_input_is_denoised` | the noise removal inside the up-scaling raises the PSNR by more than 1 dB |
@@ -64,6 +83,6 @@ benchmark images.
 
 | File | What it checks |
 |---|---|
-| `tests/test_parity.m` | every deterministic stage against the Python golden vectors (`matlab/tests/golden`): filters, all 2D-DWT bands, wavelet zero padding, least-squares targets, degradations, `imresize`, PSNR, SSIM, patches, HDP-CPP duration tables and messages (Poisson, geometric and negative-binomial steps), Levenberg–Marquardt, and the complete up-scaling with each bundled model (sub-bands, ρ, LL path, output) — 96 checks |
-| `tests/smoke_test.m` | messages against the sum over all 81 segmentations; a small model trained in MATLAB improves on the Daub-8 start; denoising raises the PSNR |
+| `tests/test_parity.m` | every deterministic stage against the Python golden vectors (`matlab/tests/golden`): filters, all 2D-DWT bands, wavelet zero padding, least-squares targets, degradations, `imresize`, PSNR, SSIM, patches, HDP-CPP duration tables and messages (Poisson, geometric and negative-binomial steps), Levenberg–Marquardt, the sufficient statistics and exact risk of [chapter 11](11_mathematics.md), matched transforms, blind noise estimate, the corrected gains, and the complete up-scaling with each bundled model (sub-bands, ρ, LL path, output) — 176 checks |
+| `tests/smoke_test.m` | messages against the sum over all 81 segmentations; the sampler against the exact posterior; a small model trained in MATLAB improves on the Daub-8 start; denoising raises the PSNR |
 | `tests/run_all_tests.m` | runs both |

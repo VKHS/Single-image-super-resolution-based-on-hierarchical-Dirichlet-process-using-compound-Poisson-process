@@ -1,0 +1,40 @@
+path,data_tag,note
+data/synthetic/*,synthetic,"images drawn from known laws, charts, manifest (docs/12, Sect. 12.3)"
+data/test_images/*,real,photographs and scans of the scikit-image collection
+data/test_images/zoneplate.png,synthetic,deterministic chart
+data/test_images/siemens.png,synthetic,deterministic chart
+data/external/*,real,"fetched image banks T91, Set5, Set14, BSD100, Urban100 (not in the repository)"
+paper_results/*,real,tables 1-2 of the article as published
+models/*,real,trained on 28 T91 images
+models/hdpcpp_syn_*,synthetic,trained on data/synthetic/train only
+results/*,real,measured on Set5 / Set14 / B100 / U100 with models trained on T91
+results/test_images.csv,mixed,one row per image: column data_tag
+results/test_images_summary.csv,mixed,means over 14 photographs and 2 synthetic charts
+results/noise.csv,real+synthetic-noise,compound Poisson noise drawn on the LR images of Set5 + Set14
+results/noise_results.csv,real+synthetic-noise,compound Poisson noise drawn on the LR images of Set5 + Set14
+results/post_filter.csv,mixed,clean and noisy inputs: column data_tag
+results/poisson/scenario*.csv,mixed,"simulations of the Poisson family; three checks of S3 draw photons from a photograph: column data_tag"
+results/poisson/durations_filter.csv,real,filters learned from T91
+results/poisson/noise_family*.csv,real+synthetic-noise,six noise models drawn on the LR images of Set5 + Set14
+results/synthetic/*,synthetic,the experiments of docs/12
+results/synthetic/*_real.csv,real,measured on T91 and on the benchmark image banks
+results/synthetic/e10_transfer_to_real_images.csv,real,"models trained on synthetic or real pairs, measured on Set5, Set14, B100"
+results/synthetic/e06_optimal_filters.csv,mixed,filters from closed-form spectra and from T91: column data_tag
+results/synthetic/e09_blind_upscaling.csv,mixed,"synthetic images, real images, real images with synthetic noise: column data_tag"
+docs/diagrams/*,none,block diagrams
+docs/figures/*,real,drawn from T91-trained models and real images
+docs/figures/fig02_start_and_two_state_seed.png,none,closed-form filters
+docs/figures/fig03_compound_poisson_process.png,synthetic,simulated compound Poisson paths
+docs/figures/fig10_zoom_siemens.png,synthetic,deterministic chart
+docs/figures/fig16_noise_and_post_filter.png,real+synthetic-noise,compound Poisson noise drawn on real images
+docs/figures/poisson/*,synthetic,simulations of the Poisson family
+docs/figures/poisson/p02_spatial_and_operations.png,mixed,"(a-d) photons drawn from a photograph, (e-h) simulations"
+docs/figures/poisson/p09_noise_study.png,real+synthetic-noise,six noise models drawn on real images
+docs/figures/poisson/p10_duration_study.png,mixed,"(a-c) synthetic segmentations, (d-f) filters learned from T91"
+docs/figures/synthetic/*,synthetic,figures of docs/11 and docs/12
+docs/figures/synthetic/s05_price_of_a_boundary.png,mixed,"(c) filters learned from T91, the rest synthetic"
+docs/figures/synthetic/s07_exact_risk.png,mixed,"(c, e) spectrum and loss on T91, the rest synthetic"
+docs/figures/synthetic/s08_learning_curves.png,mixed,"(e, f) T91, the rest synthetic"
+docs/figures/synthetic/s10_blind_noise.png,mixed,"synthetic images and Set5 + Set14, both with synthetic noise"
+docs/figures/synthetic/s11_benchmark_and_transfer.png,mixed,"(a) synthetic test set, (b, c) Set5, Set14, B100"
+docs/figures/synthetic/s12_self_validation.png,mixed,"(d-f) four real image banks, the rest synthetic"

@@ -29,6 +29,7 @@ from dwt_hdpcpp.baselines import upscale as baseline  # noqa: E402
 from dwt_hdpcpp.datasets import example_image, lr_hr  # noqa: E402
 from dwt_hdpcpp.filters import FilterSpec, daub8_start, paper_grid_amplitude, two_state_seed  # noqa: E402
 from dwt_hdpcpp.interscale import fit_detail_targets  # noqa: E402
+from dwt_hdpcpp.synthetic.tags import REAL, figure_metadata, stamp, tag_of  # noqa: E402
 
 FIG = ROOT / "docs" / "figures"
 DIA = ROOT / "docs" / "diagrams"
@@ -54,7 +55,10 @@ plt.rcParams.update({
 
 def save(fig, name: str, where: Path = FIG) -> None:
     where.mkdir(parents=True, exist_ok=True)
-    fig.savefig(where / name, bbox_inches="tight", facecolor="white")
+    tag = tag_of(where / name) or "none"                         # data/TAGS.csv
+    if tag != REAL:
+        stamp(fig, tag, 0.995, 1.01, 9)
+    fig.savefig(where / name, bbox_inches="tight", facecolor="white", metadata=figure_metadata(tag))
     plt.close(fig)
     print("wrote", (where / name).relative_to(ROOT))
 

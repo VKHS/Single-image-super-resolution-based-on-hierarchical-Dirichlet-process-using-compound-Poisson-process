@@ -31,6 +31,29 @@ for z1 = 1:3, for z2 = 1:3, for z3 = 1:3, for z4 = 1:3 %#ok<ALIGN>
     acc = acc + exp(lp + sum(ell(sub2ind(size(ell), 1:4, z))));
 end, end, end, end
 hc_assert_close('messages = sum over all 81 segmentations', total, log(acc), 1e-10);
+% ---- the sampler against the posterior by enumeration (docs/11, Theorem 10; golden_exact_posterior.mat)
+G = load(fullfile(here, 'golden', 'golden_exact_posterior.mat'));
+st = hc_hdpcpp_state(hc_hdpcpp_config('K', 3, 'm0', 0, 'k0', 0.2, 'a0', 2.5, 'b0', 0.2));
+ns = hc_node_stats(G.y); st = hc_hdpcpp_init(st, ns, ones(1, 7));
+nb = 20; nsw = 150; b = zeros(nb, 7);
+for q = 1:nb
+    for it = 1:nsw
+        [st, segs] = hc_hdpcpp_sweep(st, ns);
+        b(q, segs(2:end, 1)) = b(q, segs(2:end, 1)) + 1 / nsw;
+    end
+end
+b = b(3:end, :); se = std(b, 0, 1) / sqrt(size(b, 1));
+fprintf('  boundary probabilities: sampler %s\n                          exact   %s\n', mat2str(mean(b, 1), 2), mat2str(G.boundary, 2));
+assert(all(abs(mean(b, 1) - G.boundary) < 5 * se + 0.01), 'the sampler must reproduce the exact posterior');
+% ---- an image without an edge says nothing about the filter: infinite variance, weight 0 (docs/11, Theorem 15)
+spec = hc_filter_spec(2); c0 = hc_daub8_start(spec); fX = 90 * ones(16); fY = 90 * ones(32);
+[c, ~, cov] = hc_lm_fit(fX, fY, spec, c0, 3);
+assert(all(isinf(diag(cov))) && max(abs(c(:) - c0(:))) < 1e-9, 'flat image, image-domain fit');
+[c, ~, cov] = hc_ls_filter(hc_pair_statistics(fX, fY, spec), spec, c0);
+assert(all(isinf(diag(cov))) && max(abs(c(:) - c0(:))) < 1e-9, 'flat image, statistics');
+ns = hc_node_stats([1 2; 3 4], [1 0; 1 1]);
+assert(isequal(ns.n, [2 1]) && isequal(ns.slogw, [0 0]) && isequal(ns.swy, [4 4]), 'missing observations');
+fprintf('  an image without an edge has no weight\n');
 % ---- tiny training run
 opts.filter = struct('sweeps_per_pair', 150);
 opts.interscale = hc_interscale_config('K', 6, 'n_per_relation', 2000, 'sweeps', 8, 'burn_in', 4, 'keep', 2);

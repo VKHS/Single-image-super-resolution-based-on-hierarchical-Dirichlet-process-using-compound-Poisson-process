@@ -65,13 +65,29 @@ def wzp_and_jacobian(X: np.ndarray, spec: FilterSpec, c: np.ndarray):
     return Yh, J
 
 
+def laplace_covariance(JTJ: np.ndarray, sigma2: float, energy: float) -> np.ndarray:
+    """sigma^2 (J^T J)^{-1}, with an infinite variance for coefficients about which the pair says nothing.
+
+    An image without an edge has neither curvature nor residual: its precision is 0 / 0, and a pseudo-inverse alone
+    would turn that into a variance of 0, an infinite weight.  ``energy``: squared norm of the HR image, which sets
+    the scale of J^T J.
+    """
+    cov = sigma2 * np.linalg.pinv(JTJ)
+    blind = np.diag(JTJ) <= 1e-12 * energy
+    cov[blind, :] = 0.0
+    cov[:, blind] = 0.0
+    cov[blind, blind] = np.inf
+    return cov
+
+
 def lm_fit(X: np.ndarray, Y: np.ndarray, spec: FilterSpec, c0: np.ndarray, n_iter: int = 8,
            lam: float = 1e-3):
     """Levenberg-Marquardt highest-PSNR filter of one pair.
 
     The search runs over the free normalised amplitudes a_k = A_k / sqrt(s);
     DC and the alias zeros stay fixed.  Returns (c, sse, cov) with cov the
-    Laplace covariance sigma^2 (J^T J)^{-1} of the free normalised amplitudes.
+    Laplace covariance sigma^2 (J^T J)^{-1} of the free normalised amplitudes
+    (``laplace_covariance``).
     """
     free = spec.free
     a = spec.normalised(c0)
@@ -86,6 +102,9 @@ def lm_fit(X: np.ndarray, Y: np.ndarray, spec: FilterSpec, c0: np.ndarray, n_ite
     J = Jc @ G
     r = (Y - Yh).ravel()
     E = float(r @ r)
+    energy = float(np.sum(np.asarray(Y, dtype=np.float64) ** 2))
+    if np.all(np.sum(J * J, axis=0) <= 1e-12 * energy):       # no edge in the image: every filter fits, keep c0
+        return c, E, laplace_covariance(J.T @ J, 0.0, energy)
     for _ in range(n_iter):
         JTJ = J.T @ J
         g = J.T @ r
@@ -109,8 +128,7 @@ def lm_fit(X: np.ndarray, Y: np.ndarray, spec: FilterSpec, c0: np.ndarray, n_ite
         J = Jc @ G
         r = (Y - Yh).ravel()
     sigma2 = E / max(r.size - free.size, 1)
-    cov = sigma2 * np.linalg.pinv(J.T @ J)
-    return to_c(a_free), E, cov
+    return to_c(a_free), E, laplace_covariance(J.T @ J, sigma2, energy)
 
 
 def _fill(spec: FilterSpec, a_free) -> np.ndarray:
@@ -168,9 +186,19 @@ class FilterLearningConfig:
     hdp: HDPCPPConfig = field(default_factory=HDPCPPConfig)
     method: str = "hdpcpp"               # "hdpcpp" | "pooled_ls" | "start"
     precision_weights: bool = True
+    pair_variance: str = "own"            # residual variance in the Laplace precision of a pair: "own" (the method:
+    #                                       aims at the highest mean PSNR) or "common" (one for all pairs: aims at
+    #                                       the lowest pooled error; docs/11, Theorem 15 d)
     seed_blue: tuple = (9.0, 8.0)         # N_BLUE(9, 8): (mean, variance) on the 16-point grid
     seed_red: tuple = (9.0, 21.0)         # N_RED(9, 21)
     crp_init: bool = True                 # CRP seating of the first pair, Eqs. (10)-(13)
+    engine: str = "python"                # "python" | "native": the pairs through their DCT statistics
+    #                                       (theory.risk, Theorem 15) and the sweeps in C (dwt_hdpcpp.native)
+
+    def release1(self) -> "FilterLearningConfig":
+        """The concentration update of release 1.0, with which the bundled filters were trained."""
+        self.hdp.exact_hyper = False
+        return self
 
 
 @dataclass
@@ -202,6 +230,60 @@ def _start_result(spec, c, c_start, J, t0):
                                 np.tile(spec.normalised(c), (max(J, 1), 1)), np.zeros(M), np.zeros(T),
                                 np.eye(T), np.zeros(T, dtype=np.int64), [], [], [], [], [], [], None,
                                 time.perf_counter() - t0)
+
+
+def _pair_fit(X, Y, spec: FilterSpec, c0: np.ndarray, cfg: FilterLearningConfig):
+    """Highest-PSNR half filter of one pair and the Laplace covariance of its free amplitudes."""
+    if cfg.engine == "native":
+        from .theory.risk import least_squares_filter, pair_statistics
+        a, sse, cov = least_squares_filter(pair_statistics(X, Y, spec), spec, spec.normalised(c0))
+        c = spec.from_normalised(a)
+    else:
+        c, sse, cov = lm_fit(X, Y, spec, c0, cfg.lm_iters)
+    if cfg.pair_variance == "common":                    # (J^T J)^-1: the scale is common and drops out
+        cov = cov / max(sse / max(np.size(Y) - spec.free.size, 1), 1e-300)
+    return c, cov
+
+
+def _chain_python(model: HDPCPP, st: NodeStats, n_sw: int, burn: int, lam_trace: list) -> dict:
+    """``n_sw`` sweeps with ``HDPCPP.sweep``; posterior summaries of the node values after ``burn``."""
+    T = st.T
+    acc, acc2, bacc, cacc, cnt = np.zeros(T), np.zeros(T), np.zeros(T), np.zeros((T, T)), 0
+    for it in range(n_sw):
+        segs = model.sweep(st)
+        if it >= burn:
+            z = path_from_segments(segs, T)
+            a_s = model.state.mu[z]
+            acc += a_s
+            acc2 += a_s * a_s
+            for (t, _d, _k, _c) in segs[1:]:
+                bacc[t] += 1.0
+            cacc += (z[:, None] == z[None, :])
+            cnt += 1
+        if it % 10 == 0:
+            zz = path_from_segments(segs, T)
+            lam_trace.append(model.state.lam[np.unique(zz)].tolist())
+    mean = acc / cnt
+    return {"mean": mean, "sd": np.sqrt(np.maximum(acc2 / cnt - mean ** 2, 0.0)), "boundary": bacc / cnt,
+            "coassign": cacc / cnt, "path": path_from_segments(segs, T)}
+
+
+def _chain_native(model: HDPCPP, st: NodeStats, n_sw: int, burn: int, lam_trace: list) -> dict:
+    """The same chain with the C kernel (its own random numbers, seeded from the generator of the model)."""
+    from . import native
+    out = None
+    for sweeps in (burn, n_sw - burn):
+        if sweeps <= 0:
+            continue
+        out = native.run(model, st, sweeps, 0, 1)
+        for name in ("n_states", "n_segments"):
+            getattr(model.log, name).extend(out["scalars"][name].astype(int).tolist())
+        for name in ("loglik", "alpha", "gamma"):
+            getattr(model.log, name).extend(out["scalars"][name].tolist())
+        for z, lam in zip(out["paths"][::10], out["lam"][::10]):
+            lam_trace.append(lam[np.unique(z, return_index=True)[1]].tolist())
+    return {"mean": out["mean"], "sd": out["sd"], "boundary": out["boundary"], "coassign": out["coassign"],
+            "path": out["paths"][-1].astype(np.int64)}
 
 
 def learn_filter(pairs, spec: FilterSpec, cfg: FilterLearningConfig, rng: np.random.Generator,
@@ -237,49 +319,36 @@ def learn_filter(pairs, spec: FilterSpec, cfg: FilterLearningConfig, rng: np.ran
     bprob = np.zeros(T)
     coas = np.eye(T)
     lam_trace = []
+    started = False
     for j, (X, Y) in enumerate(pairs):
-        cj, _, cov = lm_fit(X, Y, spec, c_cur, cfg.lm_iters)
+        cj, cov = _pair_fit(X, Y, spec, c_cur, cfg)
         est[j] = cj
         amps[j] = spec.normalised(cj)
         var[j] = np.maximum(np.diag(cov), 1e-300)
         Yobs = np.vstack([Yobs, amps[j][None, free]])
+        seen = np.isfinite(var[:j + 1])                 # weight 0: the pair says nothing about the coefficient
+        if not seen[j].any():                           # an image without an edge: the filter stays as it is
+            amps[j], est[j], post[j] = spec.normalised(c_cur), c_cur, spec.normalised(c_cur)
+            continue
         if cfg.precision_weights:
-            W = np.median(var[:j + 1]) / var[:j + 1]
+            W = np.median(var[:j + 1][seen]) / var[:j + 1]
         else:
-            W = np.ones_like(Yobs)
+            W = seen.astype(np.float64)
         st = NodeStats.from_data(Yobs, W)
-        if j == 0:
+        if not started:
             if cfg.crp_init:
-                path = model.crp_seat(amps[0][free], y_seed, z_seed)
+                path = model.crp_seat(amps[j][free], y_seed, z_seed)
             model.init_from_path(st, path)
+            started = True
         n_sw = cfg.sweeps_per_pair
-        burn = int(cfg.burn_in_frac * n_sw)
-        acc = np.zeros(T)
-        acc2 = np.zeros(T)
-        bacc = np.zeros(T)
-        cacc = np.zeros((T, T))
-        cnt = 0
-        for it in range(n_sw):
-            segs = model.sweep(st)
-            if it >= burn:
-                z = path_from_segments(segs, T)
-                a_s = model.state.mu[z]
-                acc += a_s
-                acc2 += a_s * a_s
-                for (t, _d, _k, _c) in segs[1:]:
-                    bacc[t] += 1.0
-                cacc += (z[:, None] == z[None, :])
-                cnt += 1
-            if it % 10 == 0:
-                zz = path_from_segments(segs, T)
-                lam_trace.append(model.state.lam[np.unique(zz)].tolist())
-        path = path_from_segments(segs, T)
+        chain = _chain_native if cfg.engine == "native" else _chain_python
+        ps = chain(model, st, n_sw, int(cfg.burn_in_frac * n_sw), lam_trace)
+        path = ps["path"]
         a_post = spec.normalised(c_start)
-        a_post[free] = acc / cnt
+        a_post[free] = ps["mean"]
         sd = np.zeros(M)
-        sd[free] = np.sqrt(np.maximum(acc2 / cnt - (acc / cnt) ** 2, 0.0))
-        bprob = bacc / cnt
-        coas = cacc / cnt
+        sd[free] = ps["sd"]
+        bprob, coas = ps["boundary"], ps["coassign"]
         post[j] = a_post
         c_cur = spec.from_normalised(a_post)           # symmetrising step
         if verbose:

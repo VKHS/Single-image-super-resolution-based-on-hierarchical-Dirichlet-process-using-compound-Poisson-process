@@ -72,10 +72,27 @@ describes photon-limited image noise, which the method removes in the learned wa
   the step law matters on long noisy segmentations (the learned negative-binomial step is the most
   robust) but not for the learned filter, and the transform matched to each noise model gains up to
   2.20 dB over the Poisson assumption.
+* **The mathematics, with proofs** ([section](#mathematics-and-synthetic-data),
+  [chapter 11](docs/11_mathematics.md)): 19 results, each with its proof, a function and a check. The
+  error of every linear up-scaler can be *computed* from the covariance of the image, without an image;
+  the filter learned from photographs is within 0.012 dB of the best 16-tap filter for images with
+  edges, because photographs have the spectrum of edges; no detail path can gain anything on a Gaussian
+  image; a Gibbs sweep that leaves the posterior exactly invariant; a theorem on self-validation that
+  says when its gains are right and gives two corrections when they are not (one of
+  them, a single number learned from the training pairs, adds 0.02 to 0.07 dB on all four image banks at ×2
+  under bicubic degradation).
+* **Tagged synthetic data and twelve experiments** ([chapter 12](docs/12_synthetic_data.md)): 68 images
+  and random fields whose covariance is known in closed form, among them **Gaussian twins** that share
+  the covariance of a mosaic but have no edges. Every data file, table row, model and figure of the
+  repository is tagged `synthetic`, `real`, `real+synthetic-noise` or `mixed`. A model trained on
+  synthetic images alone stays within 0.21 dB of the same model trained on photographs.
+* **Two defects of release 1.0 found by these experiments and corrected:** the update of the
+  concentrations biased the posterior (the learned filters are unchanged), and an image without an edge
+  got an infinite weight in the learning (no such image is in the bank of the bundled models).
 * **Fully documented:** the methodology with every equation of the article, a figure-by-figure
   walkthrough, the compound Poisson process from the ground up, the mapping from the article to the
-  code, 77 Python tests including end-to-end smoke tests, and a MATLAB/Octave suite with a smoke
-  test and 96 parity checks against Python (largest difference 3.3e-12 grey levels).
+  code, 182 Python tests including end-to-end smoke tests, and a MATLAB/Octave suite with a smoke
+  test and 176 parity checks against Python (HR images agree to 2.3e-13 grey levels).
 
 ## Results measured in this repository
 
@@ -101,7 +118,9 @@ PSNR / SSIM; "gain" = HDP-CPP − bicubic. Protocol in
 
 All methods with PSNR and SSIM, per scale and degradation, are in
 [chapter 5](docs/05_experiments_and_ablation.md#52-results-on-the-four-image-banks); per-image values
-in [`results/`](results).
+in [`results/`](results). With the optional calibrated gains of
+[Theorem 19](docs/11_mathematics.md#1119-self-validation-across-scales) the ×2 results under bicubic degradation become
+35.62 / 31.75 / 30.78 / 28.28 dB ([E11](docs/12_synthetic_data.md#1214-e11--self-validation-across-scales)).
 
 **What the numbers show.** Under bicubic degradation, 77–89 % of the gain comes from the learned
 filter alone (the LL path): it learns the inverse of the bicubic down-sampler's attenuation — its
@@ -175,6 +194,196 @@ The prior of the filter (A3, A4, A6, A7) and the second scale relation in traini
 A11) change the PSNR by at most 0.01 dB. The true level-0 sub-bands (A12) set the bound for any
 detail predictor at +12.4 / +16.2 dB over the LL path. Every variant is described in
 [Sect. 5.6](docs/05_experiments_and_ablation.md#56-ablation-study).
+
+## Mathematics and synthetic data
+
+New in release 1.1. [Chapter 11](docs/11_mathematics.md) proves 19 results about the method, from the Poisson limit to the
+self-validation across scales, each with its proof and a function in [`dwt_hdpcpp.theory`](python/dwt_hdpcpp/theory).
+[Chapter 12](docs/12_synthetic_data.md) checks them on **synthetic data**: images and sequences drawn from known laws, for which the right
+answer is computed and not estimated. This section shows what came out.
+
+### Synthetic data, tagged
+
+![The synthetic image set](docs/figures/synthetic/s00_image_set.png)
+
+[`data/synthetic`](data/synthetic) holds 68 images: line mosaics, grid mosaics, dead leaves, Boolean discs, shot noise, cluster noise, two **Gaussian
+twins** (Gaussian fields with exactly the covariance of a mosaic, but no edges), a power law, and four charts. The first six families are built
+from Poisson processes, and all nine have a covariance or a spectrum in closed form ([proofs](docs/12_synthetic_data.md#122-the-families-and-their-covariances)).
+
+**Nothing synthetic can be mistaken for a measurement.** Every file with data, results, trained parameters or a figure has a tag, and the tag travels with it: in the registry
+[`data/TAGS.csv`](data/TAGS.csv), in the name (`syn_*`), inside the PNG, in a column `data_tag` of every result table, and as a coloured chip on every figure. A
+test fails when a file has no tag.
+
+<!-- BEGIN:syn_tags -->
+| Tag | Meaning | Images | Tables | Models | Figures |
+|---|---|---|---|---|---|
+| `synthetic` | generated by a program from a known law or formula | 70 | 28 | 8 | 16 |
+| `real` | photographs or scans, or measured on them | 21 | 22 | 12 | 20 |
+| `real+synthetic-noise` | real images with noise drawn by a program |  | 4 |  | 2 |
+| `mixed` | several tags: see the column data_tag (tables) or the panels (figures) |  | 7 |  | 8 |
+| `none` | diagrams and formulas without data |  |  |  | 8 |
+<!-- END:syn_tags -->
+
+![Families and their covariances](docs/figures/synthetic/s01_families.png)
+
+### What the experiments answer
+
+<!-- BEGIN:syn_summary -->
+|  | Question | Answer |
+|---|---|---|
+| [E0](docs/12_synthetic_data.md#122-the-families-and-their-covariances) | Do the random fields have the covariances derived for them? | Yes: 90 comparisons, largest deviation 2.3 standard errors. |
+| [E1](docs/12_synthetic_data.md#124-e1--laws-of-the-compound-poisson-process) | Do the limit theorems hold at the sizes of image noise? | Yes. Tail probabilities down to 2·10⁻¹⁰ are estimated to 1.8 % from 40,000 draws of a tilted process. |
+| [E2](docs/12_synthetic_data.md#125-e2--the-transform-matched-to-the-marks) | Does the offset matched to the marks help the noise removal? | It repairs the variance (0.86 → 0.98 for EMCCD noise at 5 grey levels) and hardly changes the PSNR (−0.12 to +0.28 dB). |
+| [E3](docs/12_synthetic_data.md#126-e3--the-sampler-against-exact-answers) | Does the Gibbs sampler draw from the posterior? | The new sweep does (smallest of 15 p-values 0.05). That of release 1.0 did not: E[α] 0.11 too large. The learned filters are the same. |
+| [E4](docs/12_synthetic_data.md#127-e4--the-price-of-a-boundary-and-the-worth-of-the-prior) | What is the compound Poisson prior worth against a Gaussian one? | An error 2.8 times smaller at low noise; nothing (1.0) when the noise hides the segments. |
+| [E5](docs/12_synthetic_data.md#128-e5--what-the-steps-can-tell) | Can the data tell Poisson from geometric steps? | Not from clusters visited once. It takes 7 segments of one cluster at λ = 4; the filters have one. |
+| [E6](docs/12_synthetic_data.md#129-e6--exact-risk-and-the-best-filter) | Is the learned filter the best one, and can it be computed? | The exact risk matches 220 measurements to 0.2 % (median). The filter learned from photographs is within 0.012 dB of the best one for images with edges; the one computed for a line mosaic, from no image, loses at most 0.003 dB on T91. |
+| [E7](docs/12_synthetic_data.md#1210-e7--learning-curves) | How many images does the filter need? | The loss with the 28 images of T91 is 0.0004 to 0.0024 dB, as the formula says. Line mosaics need 6 to 9 times the images of a Gaussian field with the same covariance. |
+| [E8](docs/12_synthetic_data.md#1211-e8--edges-against-gaussian-twins) | Where does the gain of the detail path come from? | From edges alone: +0.16 to +1.53 dB on mosaics, none on Gaussian fields with the same covariance (−0.006 to 0.000 dB). |
+| [E9](docs/12_synthetic_data.md#1212-e9--the-noise-of-one-image) | Can the noise be read off the noisy image? | Yes: estimated instead of known noise changes the PSNR by −0.03 dB on synthetic and 0.00 dB on real images. Only fine random textures are taken for noise. |
+| [E10](docs/12_synthetic_data.md#1213-e10--benchmark-and-transfer) | Can the method be trained on synthetic images only? | Yes: on Set5, Set14 and B100 the filter path differs by −0.05 to 0.00 dB and the full method by −0.21 to 0.00 dB from training on T91. |
+| [E11](docs/12_synthetic_data.md#1214-e11--self-validation-across-scales) | When does self-validation find the right gain? | When the image has no preferred scale (1.37 against 1.43). A blur of w pixels is judged as w/2. Two corrections follow; on the four real image banks at ×2 they add 0.025 dB (a third scale, ideal degradation) and 0.042 dB (one learned factor, bicubic). |
+<!-- END:syn_summary -->
+
+### The learned filter is the filter of edges
+
+Zero padding with a symmetric filter looks like a sparse matrix product. In the DCT domain it is a multiplication up to a *folding* of the frequencies
+(Theorem 13): with $`y = \mathrm{DCT}(Y)`$ and $`x = s\,\mathrm{DCT}(X)`$,
+
+```math
+x_v = \sum_{u \to v} \pm\, g(\omega_{u_1})g(\omega_{u_2})\,y_u, \qquad \hat y_u = \pm\, a(\omega_{u_1})a(\omega_{u_2})\,x_{v(u)} .
+```
+
+The same holds for bicubic, Lanczos and DCT interpolation. So the expected error of an up-scaler on an image with a known covariance is a sum that can be
+*computed* (Theorem 14), and so can the best filter.
+
+![Exact risk and optimal filters](docs/figures/synthetic/s07_exact_risk.png)
+
+* **(a)** 220 computed errors against errors measured on simulated images: median deviation 0.2 %, none beyond 2.8 standard errors.
+* **(b)** The filter learned from photographs is within 0.012 dB of the best 16-tap filter for every image law with edges, and under bicubic degradation within
+  0.04 dB of the best linear estimator of any length.
+* **(c, d)** Photographs have a spectrum of $`1/\lvert\omega\rvert^3`$ around the band edge, the signature of edges. Minimising the exact risk for the covariance of a line
+  mosaic, **without a single image**, gives the filter that the method learns from the 28 images of T91. At the band edge the best amplitude is 1/2. An orthonormal wavelet such as
+  Daub-8 has $`1/\sqrt2`$ there: it preserves energy, which is the wrong goal. The method learns 0.47 (×2) and 0.49 (×3).
+* **(e)** On the real images the filter of the line mosaic loses 0.0005 to 0.003 dB against least squares, the Daub-8 start 0.36 to 0.50 dB. What the image bank teaches is
+  that images have edges.
+
+### Why 28 images are more than enough
+
+An LR–HR pair of any size enters the learning of the filter through 1361 numbers (×2), its sufficient statistics (Theorem 15). So the filter of all 28 pairs is found in
+0.05 s, and the error that a finite image bank causes has a formula: the excess over the best filter is
+
+```math
+\mathbb E\,R(\hat a_J) - R(a^*) \approx \frac{1}{2J}\,\mathrm{tr}(H^{-1}V),
+```
+
+with $`H`$ the curvature of the risk and $`V`$ the scatter of the gradient between images.
+
+![Learning curves](docs/figures/synthetic/s08_learning_curves.png)
+
+* **(a–d)** Least squares (squares) follows the formula (solid line). Images with edges need 3 to 9 times the pairs of a Gaussian field with the same covariance (dotted line), because $`V`$ contains fourth moments. The prior has little variance to
+  remove and pays for its ties with a bias.
+* **(e)** The weights of the pairs have a meaning. With the residual variance of each pair in its weight, as in the method, the HDP-CPP finds at ×2 the filter with the highest *mean PSNR*; with one common variance, the filter with the
+  lowest *pooled error*.
+* **(f)** On T91 the formula predicts both learning curves. With the 28 pairs of the method either filter is within 0.003 dB of the best one. With two or four pairs the weights of the method win by both criteria, though the ties of the
+  prior then cost more than the weights gain.
+
+### What the detail path can gain: only what is not Gaussian
+
+Theorem 16: on a Gaussian image no method, trained or not, beats the best linear one. So whatever the detail path gains must come from what a spectrum does not show. The test is pure: one model, trained on photographs,
+up-scales mosaics and Gaussian fields **with exactly the same covariance**. On the mosaics the details gain 0.16 to 1.53 dB and carry the method past the best linear estimator of any length. On the twins they gain nothing, and the
+method notices: self-validation gives them a gain of 0.04 to 0.10 instead of 0.51 to 0.97.
+
+![Edges against Gaussian twins](docs/figures/synthetic/s09_gaussian_twins.png)
+
+### When the gain of the details is right
+
+The predicted details are multiplied by a gain that the method measures inside the LR image, one octave lower, where the truth is known. Theorem 19 says when that is right.
+
+* **(a)** For images without a preferred scale the gain read off the LR image is the best gain: 1.37 against 1.43 for line mosaics, 0.70 against 0.69 for dead leaves.
+* **(b)** An image with a blur of $`w`$ pixels is judged as if the blur were $`w/2`$: the crosses, the gain read off drawn at half the blur, fall on the curve of the best gains. Nothing is fitted here. So a soft image gets too much detail.
+* **(c)** The best gain falls like a Gaussian in $`w`$, so a third scale is enough to extrapolate it: $`\rho^* = \hat\rho\,(\hat\rho/\hat\rho')^{s^2}`$. `upscale(X, gains="three-scales")` takes the loss on line mosaics blurred by 1.5 pixels from 4.57 to 0.18 dB.
+* **(e)** On real images (×2, ideal degradation) the third scale adds 0.09 dB on Set5, which has soft images, and 0.00 to 0.01 dB on the other banks.
+* **(f)** After bicubic down-sampling every gain comes out too small, because the LR image is not filtered like its LL band. One number learned from the 28 training pairs repairs that: `gains="calibrated"` adds 0.02 / 0.05 / 0.03 / 0.07 dB on
+  Set5 / Set14 / B100 / U100 at ×2. At ×3 neither correction helps. The default stays the method of the article.
+
+![Self-validation across scales](docs/figures/synthetic/s12_self_validation.png)
+
+### A sampler that draws from the posterior, and a correction
+
+The rows of a semi-Markov chain have no self-transitions, which breaks the conjugacy of the hierarchical Dirichlet process. The usual remedy draws how many self-transitions were
+skipped, a number without a scale. Theorem 11 gives a sweep that never needs it: $`w_k \sim \mathrm{Beta}(\alpha(1 - \beta_k), n_k)`$, then a Poisson number of tables
+$`m_{kk} \sim \mathrm{Poisson}(-\alpha\beta_k\log w_k)`$, then $`\gamma, \beta, \alpha`$ and only then the transition laws. Theorem 10 gives the exact posterior of short sequences by summation over all
+paths, so the sampler can be compared with the truth.
+
+![The sampler against exact answers](docs/figures/synthetic/s04_exact_sampler.png)
+
+* **The new sweep draws from the posterior.** It passes Geweke's test, 100,000 independent runs per step law that start at the truth and must reproduce the prior, and the exact posteriors of 45 random problems, in Python and in C.
+* **The update of release 1.0 did not.** It drew the weights before the concentrations that they belong to; its $`\mathbb E[\alpha]`$ is 0.11 too large and weakly supported boundaries are off by up to 0.03. The filters learned from T91 are the same
+  under both updates, to 0.0003 in every coefficient, so the bundled models and the tables of chapters 5 and 10 stay as they were. `exact_hyper=False` keeps the old update.
+
+### When a cluster is opened
+
+![The price of a boundary](docs/figures/synthetic/s05_price_of_a_boundary.png)
+
+* **(a, b)** A boundary between two groups of coefficients has a price (Theorem 12): it is opened when their difference exceeds about 2.5 to 3.2 standard errors, and the threshold *rises* slowly with
+  the number of observations. The formula agrees with simulation and with the exact posterior of the complete model.
+* **(c)** Every boundary of the learned filters in the pass band and the transition has a log Bayes factor of 18 to 155. In the stop band it is at most 1.6: those coefficients are zero and tied.
+* **(d–f)** Against the best *linear* estimate, which is told the exact covariance of the prior, the HDP-CPP divides the error by 2 to 3 at low noise: that coefficients are *equal* within a
+  segment is worth more than their covariance. When the noise hides the segments the advantage is gone.
+
+### The noise: its marks, its transform, its size
+
+The noise is a compound Poisson count, and the size law of its events (the marks) decides about the transform that stabilises it. With $`a = \mathbb E D^2/\mathbb E D`$ and
+$`a_3 = \mathbb E D^3/\mathbb E D`$ the best offset of the square root is
+
+```math
+c^* = \frac{7a}{8} - \frac{a_3}{2a},
+```
+
+the usual $`3a/8`$ when all events have one size, and something else for every other law (Theorem 6).
+
+![The transform matched to the marks](docs/figures/synthetic/s03_matched_transform.png)
+
+* **(a–c)** It repairs the variance: at a mean of 5 grey levels, from 0.860 to 0.979 for the EMCCD gain. **(d)** It can be read off a flat field without knowing the marks.
+* **(e, f)** It hardly changes the PSNR of the denoising (−0.12 to +0.28 dB). The generalised Anscombe transform stays the default.
+
+![Blind noise](docs/figures/synthetic/s10_blind_noise.png)
+
+The size of the noise can be read off the noisy image itself: blocks of 4 × 4 pixels are chosen by some of their DCT coefficients, and the noise is measured on the others, which are independent of the choice (Proposition 17).
+`upscale(X, noise="auto")` does this. Estimating the noise instead of knowing it costs 0.00 to 0.03 dB on average, removing it gains 2.0 to 3.2 dB (c). Fine random textures are taken for noise, so it is an option and not the default.
+
+### The laws behind it
+
+![Laws of the compound Poisson process](docs/figures/synthetic/s02_compound_poisson_laws.png)
+
+Rare events make Poisson counts, with an error that is bounded from both sides (a). The marks can be read back from the sum, but only from dark fields: the standard errors grow like $`e^{\lambda/2}`$ (b).
+A sum that occurs once in 26 million draws is simulated by a *tilted* compound Poisson process in which it is typical (c). Sums become normal at a rate that the skewness of the marks fixes (d). And a wavelet
+coefficient of a compound Poisson path is exactly zero with probability $`e^{-\lambda(L-1)}`$ and heavy-tailed otherwise (e, f): the red and the blue state of Eq. (2) of the article, derived rather than assumed.
+
+### A model that has never seen a photograph
+
+Four models were trained on the 28 synthetic training images alone, with the settings of the bundled ones. On Set5, Set14 and B100 (real images) their filter is within 0.05 dB of the one trained on T91 and the full method within 0.21 dB;
+at ×2 under bicubic degradation it is still 1.76 dB above bicubic interpolation on Set5. They are in [`models/`](models) as `hdpcpp_syn_*`.
+
+![Synthetic benchmark and transfer](docs/figures/synthetic/s11_benchmark_and_transfer.png)
+
+<!-- BEGIN:syn_e10_transfer -->
+| Real test images |  | bicubic | *LL path:* trained on T91 | on synthetic images | *full method:* bundled (T91) | T91, exact updates | **synthetic images** | synthetic − T91 |
+|---|---|---|---|---|---|---|---|---|
+| ×2 ideal | Set5 | 34.19 | 35.15 | 35.12 | 35.34 | 35.30 | **35.19** | −0.11 |
+|  | Set14 | 30.56 | 31.28 | 31.26 | 31.50 | 31.49 | **31.40** | −0.10 |
+|  | B100 | 29.84 | 30.46 | 30.46 | 30.63 | 30.62 | **30.57** | −0.06 |
+| ×2 bicubic | Set5 | 33.65 | 35.21 | 35.16 | 35.60 | 35.61 | **35.41** | −0.21 |
+|  | Set14 | 30.23 | 31.40 | 31.38 | 31.71 | 31.73 | **31.64** | −0.09 |
+|  | B100 | 29.55 | 30.55 | 30.55 | 30.75 | 30.77 | **30.72** | −0.05 |
+| ×3 ideal | Set5 | 30.72 | 31.34 | 31.34 | 31.37 | 31.34 | **31.26** | −0.09 |
+|  | Set14 | 27.76 | 28.24 | 28.23 | 28.34 | 28.33 | **28.29** | −0.04 |
+|  | B100 | 27.35 | 27.71 | 27.71 | 27.79 | 27.78 | **27.75** | −0.03 |
+| ×3 bicubic | Set5 | 30.39 | 31.42 | 31.42 | 31.55 | 31.55 | **31.53** | −0.02 |
+|  | Set14 | 27.54 | 28.32 | 28.32 | 28.44 | 28.45 | **28.44** | −0.01 |
+|  | B100 | 27.20 | 27.78 | 27.78 | 27.85 | 27.85 | **27.85** | 0.00 |
+<!-- END:syn_e10_transfer -->
 
 ## The Poisson family: from the Poisson process to the HDP-CPP
 
@@ -301,26 +510,26 @@ between memoryless and CPP-like steps.
 
 ![Duration study](docs/figures/poisson/p10_duration_study.png)
 
-**What the step law changes.** On synthetic noisy segmentations of 100 bins (ten data sets per true
+**What the step law changes.** On synthetic noisy segmentations of 100 bins (60 data sets per true
 law) the step law matters: every prior over-segments, the Poisson step most when the segments have no
-typical width (18.1 segments too many on geometric steps), and the negative-binomial step with a
-learned shape is the best or within 0.001 of the best Brier score for every true law:
+typical width (16.1 segments too many on geometric steps), and the negative-binomial step with a
+learned shape is the best or within 0.0005 of the best Brier score for every true law:
 
 <!-- BEGIN:poisson_durations_synthetic -->
-| true steps | fitted step law | Brier score | boundary F1 | segment-count error | true segments | mean learned r |
+| true steps | fitted step law | Brier score ± s.e. | boundary F1 | segment-count error | true segments | mean learned r |
 |---|---|---|---|---|---|---|
-| 1 + Poisson(λ) | Poisson steps (HDP-CPP) | 0.0428 | 0.917 | +5.63 | 12.6 |  |
-|  | NB steps, r = 4 | 0.0398 | 0.870 | +3.05 | 12.6 |  |
-|  | NB steps, r learned | **0.0357** | 0.880 | +1.29 | 12.6 | 15.2 |
-|  | geometric steps (HDP-HMM) | 0.0535 | 0.859 | +7.51 | 12.6 |  |
-| 1 + NB(r = 4) | Poisson steps (HDP-CPP) | 0.0763 | 0.737 | +12.25 | 12.3 |  |
-|  | NB steps, r = 4 | 0.0469 | 0.822 | +3.02 | 12.3 |  |
-|  | NB steps, r learned | **0.0461** | 0.811 | +2.36 | 12.3 | 12.3 |
-|  | geometric steps (HDP-HMM) | 0.0657 | 0.753 | +8.67 | 12.3 |  |
-| geometric | Poisson steps (HDP-CPP) | 0.0950 | 0.759 | +18.11 | 12.1 |  |
-|  | NB steps, r = 4 | **0.0444** | 0.806 | +2.94 | 12.1 |  |
-|  | NB steps, r learned | 0.0449 | 0.782 | +1.63 | 12.1 | 11.4 |
-|  | geometric steps (HDP-HMM) | 0.0555 | 0.828 | +5.87 | 12.1 |  |
+| 1 + Poisson(λ) | Poisson steps (HDP-CPP) | 0.0447 ± 0.0024 | 0.901 | +6.46 | 13.2 |  |
+|  | NB steps, r = 4 | 0.0392 ± 0.0020 | 0.899 | +2.84 | 13.2 |  |
+|  | NB steps, r learned | **0.0376** ± 0.0020 | 0.894 | +1.88 | 13.2 | 15.4 |
+|  | geometric steps (HDP-HMM) | 0.0594 ± 0.0025 | 0.870 | +9.65 | 13.2 |  |
+| 1 + NB(r = 4) | Poisson steps (HDP-CPP) | 0.0645 ± 0.0031 | 0.845 | +10.48 | 13.2 |  |
+|  | NB steps, r = 4 | 0.0463 ± 0.0026 | 0.849 | +3.02 | 13.2 |  |
+|  | NB steps, r learned | **0.0457** ± 0.0027 | 0.847 | +2.09 | 13.2 | 12.8 |
+|  | geometric steps (HDP-HMM) | 0.0617 ± 0.0028 | 0.845 | +8.55 | 13.2 |  |
+| geometric | Poisson steps (HDP-CPP) | 0.0932 ± 0.0048 | 0.803 | +16.11 | 13.7 |  |
+|  | NB steps, r = 4 | **0.0530** ± 0.0037 | 0.826 | +2.48 | 13.7 |  |
+|  | NB steps, r learned | 0.0535 ± 0.0037 | 0.823 | +1.58 | 13.7 | 11.8 |
+|  | geometric steps (HDP-HMM) | 0.0638 ± 0.0045 | 0.836 | +7.31 | 13.7 |  |
 <!-- END:poisson_durations_synthetic -->
 
 In the learning of the filters (panels d–f) the step law does not matter: the 28 training pairs fix
@@ -426,8 +635,11 @@ degradation. Guides: [Python](docs/07_python_guide.md), [MATLAB](docs/08_matlab_
 | Sequential learning over the image bank, symmetrising step | Fig. 2 step 10, Fig. 7 | `filter_learning.learn_filter` | `hc_learn_filter` |
 | Inter-scale HDP: mixture of Gaussian operators shared by relations 2 → 1 and 1 → 0 | Sect. 2, Fig. 8 | `interscale` | `hc_train_interscale`, `hc_interscale_predict` |
 | Level-0 sub-bands, self-validation across scales, inverse 2D-DWT | Fig. 8, Fig. 2 (end stage) | `model.Model.upscale` | `hc_upscale` |
+| Corrected gains for soft images and for bicubic LR images (optional) | [Theorem 19](docs/11_mathematics.md#1119-self-validation-across-scales) | `upscale(gains=…)`, `Model.calibrate` | `hc_validated_gains`, `hc_calibrate` |
 | Compound-Poisson noise removal; Gaussian post-filter | Sect. 2–3, Eq. (2) | `denoise` | `hc_denoise`, `hc_post_filter` |
 | The Poisson family: scenarios S1–S11, negative-binomial steps, noise models and matched transforms | [chapter 10](docs/10_poisson_family.md) | `poisson`, `hdpcpp` (`duration="negbin"`), `denoise.denoise_vst` | `hc_hdpcpp_*` (`'negbin'`) |
+| Exact risk, best filters, sufficient statistics, exact sweep, transforms matched to the marks, blind noise estimate | [chapter 11](docs/11_mathematics.md) | `theory`, `native` (sampler in C) | `hc_exact_risk`, `hc_pair_statistics`, `hc_ls_filter`, `hc_sample_weights`, `hc_matched_vst`, `hc_estimate_noise` |
+| Tagged synthetic images and random fields with known covariance | [chapter 12](docs/12_synthetic_data.md) | `synthetic` | images in `data/synthetic` |
 
 The [methodology](docs/02_methodology.md) derives every step;
 [the walkthrough](docs/03_algorithm_walkthrough.md) follows one image through the method with the
@@ -460,6 +672,8 @@ per detail band.*
 | [8. MATLAB guide](docs/08_matlab_guide.md) | quick start, functions, training, tests |
 | [9. Tests and smoke tests](docs/09_tests.md) | what every test checks |
 | [10. The Poisson family](docs/10_poisson_family.md) | from the Poisson process to the HDP-CPP: eleven scenarios with closed-form checks, figures and smoke tests; negative-binomial steps; the step-law and noise-model studies |
+| [11. The mathematics of the method](docs/11_mathematics.md) | 19 results with proofs: compound Poisson laws, matched transforms, prior and exact posterior, an exact Gibbs sweep, exact risk and best filters, learning curves, blind noise, truncation, self-validation |
+| [12. Synthetic data](docs/12_synthetic_data.md) | the data tags, the random fields with their covariances, the image set, and experiments E0–E11 |
 
 Block diagrams of the complete workflow, the sequential learning, the blocked Gibbs sweep, the
 graphical model, the inter-scale HDP and the level-0 generation are in
@@ -471,17 +685,23 @@ graphical model, the inter-scale HDP and the level-0 generation are in
 python/dwt_hdpcpp/     library: filters, dwt, hdp, hdpcpp, filter_learning, interscale, denoise, model, cli
 python/dwt_hdpcpp/poisson/  the Poisson family: processes, compound, mixed, shot_noise, levy, hawkes, renewal,
                        imaging, scenarios (S1-S11), studies
+python/dwt_hdpcpp/theory/   the theorems as functions: laws, stabilise, prior, exact, detect, risk, noise, scales
+python/dwt_hdpcpp/synthetic/  random fields, the synthetic image set, data tags, experiments E0-E11
+python/dwt_hdpcpp/native/   the sampler in C, compiled on first use
 python/scripts/        fetch_data, train_models, run_experiments, make_figures, make_diagrams, make_tables, export_matlab,
-                       run_poisson, figures_poisson
+                       run_poisson, figures_poisson, run_synthetic, figures_synthetic
 python/tests/          unit tests and end-to-end smoke tests (pytest)
 matlab/core/           MATLAB / Octave implementation (hc_*.m)
 matlab/demos/          quick start, walkthrough, training
 matlab/tests/          parity with Python, smoke test
-models/                four trained models (.npz for Python, .mat for MATLAB), filter-learning traces
+models/                four trained models (.npz for Python, .mat for MATLAB), filter-learning traces;
+                       hdpcpp_syn_*: the same trained on synthetic images only
 data/test_images/      16 redistributable grey test images and 7 colour images
+data/synthetic/        68 synthetic images with a known law, manifest.csv
+data/TAGS.csv          data tag of every file: synthetic, real, real+synthetic-noise, mixed, none
 paper_results/         Tables 1-2 of the article, transcribed
-results/               every measurement of chapter 5 (CSV); results/poisson: chapter 10
-docs/                  chapters 1-10, figures, block diagrams
+results/               every measurement of chapter 5 (CSV); results/poisson: chapter 10; results/synthetic: chapter 12
+docs/                  chapters 1-12, figures, block diagrams
 ```
 
 ## Reproducing everything
@@ -493,14 +713,16 @@ python python/scripts/run_experiments.py all      # results/*.csv (about 80 min 
 python python/scripts/make_figures.py             # docs/figures
 python python/scripts/make_diagrams.py            # docs/diagrams (Graphviz)
 python python/scripts/make_tables.py              # every table of README and docs, from results/
-python python/scripts/export_matlab.py            # models/*.mat and the MATLAB golden vectors
+python python/scripts/export_matlab.py            # models/*.mat and the MATLAB golden vectors (after run_synthetic.py once more)
 python python/scripts/run_poisson.py all          # results/poisson/*.csv: the Poisson family (about 20 min)
 python python/scripts/figures_poisson.py          # docs/figures/poisson
+python python/scripts/run_synthetic.py all        # data/synthetic, results/synthetic, models/hdpcpp_syn_* (about 2 h on two cores)
+python python/scripts/figures_synthetic.py        # docs/figures/synthetic
 ```
 
-The tables of this README and of chapters [5](docs/05_experiments_and_ablation.md) and
-[10](docs/10_poisson_family.md) are written by `make_tables.py` from `results/`; no number in them is
-typed by hand.
+The tables of this README and of chapters [5](docs/05_experiments_and_ablation.md),
+[10](docs/10_poisson_family.md) and [12](docs/12_synthetic_data.md) are written by `make_tables.py` from `results/`; no number in
+them is typed by hand. The rows of `results/synthetic` with the tag `synthetic` need no download at all.
 
 ## Citation
 

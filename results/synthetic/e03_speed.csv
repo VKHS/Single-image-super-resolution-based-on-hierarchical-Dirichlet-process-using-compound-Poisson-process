@@ -1,0 +1,9 @@
+bins,states,engine,microseconds_per_sweep,data_tag
+7,12,Python,1646.61,synthetic
+7,12,C kernel,32.5015,synthetic
+10,12,Python,1859.47,synthetic
+10,12,C kernel,43.7713,synthetic
+24,8,Python,2015.28,synthetic
+24,8,C kernel,70.1375,synthetic
+100,10,Python,5558.68,synthetic
+100,10,C kernel,909.404,synthetic

@@ -12,8 +12,9 @@ from dwt_hdpcpp.metrics import psnr
 
 
 def _tiny_config(scale, degradation):
+    # the filter keeps the 100 sweeps per pair of ``fast``: after 30, one chain in eight has not yet given the
+    # transition coefficient an atom of its own
     cfg = ModelConfig.fast(scale, degradation)
-    cfg.filter.sweeps_per_pair = 30
     cfg.interscale.n_per_relation = 4000
     cfg.interscale.sweeps = 10
     cfg.interscale.burn_in = 5

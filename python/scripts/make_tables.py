@@ -240,6 +240,8 @@ def tables() -> dict[str, str]:
         T["self_validation_corr"] = (f"Correlation of ρ(2→1) with the best ρ(1→0) over {r21.size} image-band pairs: "
                                      f"{np.corrcoef(r21, r10)[0, 1]:.2f}.")
     T.update(poisson_tables())
+    from tables_synthetic import synthetic_tables
+    T.update(synthetic_tables())
     return T
 
 
@@ -317,24 +319,6 @@ def poisson_tables() -> dict[str, str]:
                 f"Filtered shot noise with the matched variance but the white-noise sub-band power: "
                 f"{w[0]['psnr']:.2f} dB / {w[0]['ssim']:.3f}, against {idx[(k, NOISE_METHODS[3])]['psnr']:.2f} dB with "
                 f"the sub-band power of its covariance and {idx[(k, NOISE_METHODS[1])]['psnr']:.2f} dB without denoising.")
-    syn = read(POI / "durations_synthetic.csv")
-    if syn:
-        truths = list(dict.fromkeys(r["truth"] for r in syn))
-        tl = {"poisson": "1 + Poisson(λ)", "negbin": "1 + NB(r = 4)", "geometric": "geometric"}
-        rows = []
-        for t in truths:
-            best = min(np.mean([r["brier"] for r in syn if r["truth"] == t and r["fit"] == k]) for k, _ in DUR)
-            for k, lab in DUR:
-                q = [r for r in syn if r["truth"] == t and r["fit"] == k]
-                b = np.mean([r["brier"] for r in q])
-                bs = f"{b:.4f}"
-                rows.append([tl[t] if k == DUR[0][0] else "", lab, f"**{bs}**" if abs(b - best) < 5e-5 else bs,
-                             f"{np.mean([r['f1'] for r in q]):.3f}", f"{np.mean([r['count_error'] for r in q]):+.2f}",
-                             f"{np.mean([r['true_segments'] for r in q]):.1f}",
-                             f"{np.mean([r['mean_r'] for r in q]):.1f}" if k == "negbin_learned" else ""])
-        T["poisson_durations_synthetic"] = md(
-            ["true steps", "fitted step law", "Brier score", "boundary F1", "segment-count error", "true segments",
-             "mean learned r"], rows)
     fil = read(POI / "durations_filter.csv")
     if fil:
         rows = []

@@ -10,6 +10,7 @@ to_c = @(af) tohalf(spec, af);
 yv = reshape(Y', [], 1);
 [Yh, Jc] = hc_wzp_jacobian(X, spec, to_c(af));
 J = Jc * G; r = yv - reshape(Yh', [], 1); E = r' * r; lam = 1e-3;
+if all(sum(J .^ 2, 1) <= 1e-12 * sum(yv .^ 2)), n_iter = 0; end  % no edge in the image: every filter fits, keep c0
 for it = 1:n_iter
     JTJ = J' * J; g = J' * r; Dg = diag(max(diag(JTJ), 1e-12));
     improved = false;
@@ -27,7 +28,7 @@ for it = 1:n_iter
     J = Jc * G; r = yv - reshape(Yh', [], 1);
 end
 sigma2 = E / max(numel(r) - numel(fr), 1);
-cov = sigma2 * pinv(J' * J);
+cov = hc_laplace_covariance(J' * J, sigma2, sum(yv .^ 2));
 c = to_c(af);
 end
 

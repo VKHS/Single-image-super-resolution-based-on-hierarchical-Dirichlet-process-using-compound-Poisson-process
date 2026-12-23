@@ -315,7 +315,7 @@ transform** follows from the variance function alone:
   transform (GAT) with the dispersion $`a = \mathbb E D^2/\mathbb E D`$ applies — 2 for the EMCCD gain,
   $`1/(1 - n)^2`$ = 2.04 for afterpulsing, $`4\sum h^2`$ = 0.67 for the filtered shot noise;
 * for the mixed Poisson law the variance is quadratic, and the transform
-  $`f(y) = 2\sqrt{L - 1/2}\,\operatorname{asinh}\sqrt{(y + 3/8)/(L - 3/4)}`$ (Anscombe, 1948) has variance within
+  $`f(y) = 2\sqrt{L - 1/2}\,\mathrm{asinh}\,\sqrt{(y + 3/8)/(L - 3/4)}`$ (Anscombe, 1948) has variance within
   0.6 % of 1 from a mean of 5 counts on and within 0.1 % from 20 counts (L = 10 and 50); its exact unbiased inverse $`\mathbb E[f(y) \mid x] \mapsto x`$ is tabulated
   from the negative-binomial pmf, the construction of Mäkitalo and Foi (2011) for Poisson noise;
 * the filtered shot noise keeps unit variance after the GAT but stays correlated, $`(h * w)/\|h\|`$; its
@@ -335,40 +335,41 @@ bright pixels and is 4.8 for the read noise at dark ones.
 
 **Synthetic segmentations.** Noisy piecewise-constant sequences of 100 bins (three levels −1, 0, 1,
 noise σ = 0.6, two observations per bin) whose segment lengths follow each step law with mean 8; the
-HDP-CPP with each of the four step laws, 600 blocked Gibbs sweeps (300 kept), ten data sets per law
-(`run_poisson.py synthetic`). The Brier score is the mean squared difference between the posterior
+HDP-CPP with each of the four step laws, 1500 blocked Gibbs sweeps (1000 kept), 60 data sets per law
+(`run_synthetic.py e05-durations`, part of [experiment E5](12_synthetic_data.md#128-e5--what-the-steps-can-tell); all data here are
+synthetic). The Brier score is the mean squared difference between the posterior
 boundary probabilities and the true boundaries; the boundary F1 counts the boundaries of probability
 above 1/2 within one bin of a true one.
 
 <!-- BEGIN:poisson_durations_synthetic -->
-| true steps | fitted step law | Brier score | boundary F1 | segment-count error | true segments | mean learned r |
+| true steps | fitted step law | Brier score ± s.e. | boundary F1 | segment-count error | true segments | mean learned r |
 |---|---|---|---|---|---|---|
-| 1 + Poisson(λ) | Poisson steps (HDP-CPP) | 0.0428 | 0.917 | +5.63 | 12.6 |  |
-|  | NB steps, r = 4 | 0.0398 | 0.870 | +3.05 | 12.6 |  |
-|  | NB steps, r learned | **0.0357** | 0.880 | +1.29 | 12.6 | 15.2 |
-|  | geometric steps (HDP-HMM) | 0.0535 | 0.859 | +7.51 | 12.6 |  |
-| 1 + NB(r = 4) | Poisson steps (HDP-CPP) | 0.0763 | 0.737 | +12.25 | 12.3 |  |
-|  | NB steps, r = 4 | 0.0469 | 0.822 | +3.02 | 12.3 |  |
-|  | NB steps, r learned | **0.0461** | 0.811 | +2.36 | 12.3 | 12.3 |
-|  | geometric steps (HDP-HMM) | 0.0657 | 0.753 | +8.67 | 12.3 |  |
-| geometric | Poisson steps (HDP-CPP) | 0.0950 | 0.759 | +18.11 | 12.1 |  |
-|  | NB steps, r = 4 | **0.0444** | 0.806 | +2.94 | 12.1 |  |
-|  | NB steps, r learned | 0.0449 | 0.782 | +1.63 | 12.1 | 11.4 |
-|  | geometric steps (HDP-HMM) | 0.0555 | 0.828 | +5.87 | 12.1 |  |
+| 1 + Poisson(λ) | Poisson steps (HDP-CPP) | 0.0447 ± 0.0024 | 0.901 | +6.46 | 13.2 |  |
+|  | NB steps, r = 4 | 0.0392 ± 0.0020 | 0.899 | +2.84 | 13.2 |  |
+|  | NB steps, r learned | **0.0376** ± 0.0020 | 0.894 | +1.88 | 13.2 | 15.4 |
+|  | geometric steps (HDP-HMM) | 0.0594 ± 0.0025 | 0.870 | +9.65 | 13.2 |  |
+| 1 + NB(r = 4) | Poisson steps (HDP-CPP) | 0.0645 ± 0.0031 | 0.845 | +10.48 | 13.2 |  |
+|  | NB steps, r = 4 | 0.0463 ± 0.0026 | 0.849 | +3.02 | 13.2 |  |
+|  | NB steps, r learned | **0.0457** ± 0.0027 | 0.847 | +2.09 | 13.2 | 12.8 |
+|  | geometric steps (HDP-HMM) | 0.0617 ± 0.0028 | 0.845 | +8.55 | 13.2 |  |
+| geometric | Poisson steps (HDP-CPP) | 0.0932 ± 0.0048 | 0.803 | +16.11 | 13.7 |  |
+|  | NB steps, r = 4 | **0.0530** ± 0.0037 | 0.826 | +2.48 | 13.7 |  |
+|  | NB steps, r learned | 0.0535 ± 0.0037 | 0.823 | +1.58 | 13.7 | 11.8 |
+|  | geometric steps (HDP-HMM) | 0.0638 ± 0.0045 | 0.836 | +7.31 | 13.7 |  |
 <!-- END:poisson_durations_synthetic -->
 
 On long noisy sequences the step law matters. Every prior over-segments these data (all
 segment-count errors are positive), and the Poisson step most when the segments have no typical
-width: on geometric steps it finds 18.1 segments too many and its Brier score (0.095) is 1.7 to 2.1
+width: on geometric steps it finds 16.1 segments too many and its Brier score (0.093) is 1.5 to 1.8
 times that of the other three laws. On Poisson steps the Poisson prior beats the geometric one
-(0.043 against 0.054) but not the negative-binomial ones (0.040 with r = 4, 0.036 with r learned).
-The negative-binomial step with a learned shape is the best or within 0.001 of the best for all
-three truths, over-segments least (+1.3 to +2.4 segments) and has the lowest Brier score on 9 of the
-10 Poisson data sets. Its learned shapes move in the expected direction — 15.2 on Poisson steps,
-12.3 on NB(4) steps, 11.4 on geometric steps, against 18.3 for the mean of the uniform prior on the
+(0.045 against 0.059) but not the negative-binomial ones (0.039 with r = 4, 0.038 with r learned).
+The negative-binomial step with a learned shape is the best or within 0.0005 of the best for all
+three truths, over-segments least (+1.6 to +2.1 segments) and has the lowest Brier score on 38 of the
+60 Poisson data sets. Its learned shapes move in the expected direction — 15.4 on Poisson steps,
+12.8 on NB(4) steps, 11.8 on geometric steps, against 18.3 for the mean of the uniform prior on the
 grid — but with about four segments per level the data say little about r, and r = 4 fixed does as
-well. The geometric step of the HDP-HMM has the best boundary F1 on its own data (0.828), not the best
-Brier score.
+well. The geometric step of the HDP-HMM has the best boundary F1 on its own data (0.836), not the best
+Brier score. How many steps it takes to tell the laws apart is computed in [Theorem 9](11_mathematics.md#119-what-the-steps-can-tell).
 
 **Filter learning.** The four step laws in the learning of the filters from the 28 training pairs
 (1000 sweeps per pair, three seeds; LL path on Set5 + Set14):
@@ -611,7 +612,7 @@ the compound setting do not change at two decimals, and the post-filter study is
 ```bash
 python -m pytest python/tests/test_poisson_family.py -q        # one smoke test per scenario, the two studies
 python python/scripts/run_poisson.py scenarios                  # results/poisson/scenarios.csv (10 s)
-python python/scripts/run_poisson.py synthetic                  # results/poisson/durations_synthetic.csv
+python python/scripts/run_synthetic.py e05-durations            # results/synthetic/e05_step_laws.csv
 python python/scripts/run_poisson.py filter --jobs 2            # results/poisson/durations_filter.csv (needs T91, Set5, Set14)
 python python/scripts/run_poisson.py noise                      # results/poisson/noise_family*.csv (needs Set5, Set14)
 python python/scripts/figures_poisson.py                        # docs/figures/poisson/*.png
@@ -652,7 +653,7 @@ print(all(c.ok for c in res.checks))
 * Y. W. Teh, M. I. Jordan, M. J. Beal, D. M. Blei, "Hierarchical Dirichlet processes", *J. Amer. Stat. Assoc.* 101 (2006). [doi:10.1198/016214506000000302](https://doi.org/10.1198/016214506000000302)
 * A. G. Hawkes, "Spectra of some self-exciting and mutually exciting point processes", *Biometrika* 58 (1971). [doi:10.1093/biomet/58.1.83](https://doi.org/10.1093/biomet/58.1.83)
 * Y. Ogata, "On Lewis' simulation method for point processes", *IEEE Trans. Inf. Theory* 27 (1981). [doi:10.1109/TIT.1981.1056305](https://doi.org/10.1109/TIT.1981.1056305)
-* M. J. Johnson, A. S. Willsky, "Bayesian nonparametric hidden semi-Markov models", *J. Mach. Learn. Res.* 14 (2013).
+* M. J. Johnson, A. S. Willsky, "Bayesian nonparametric hidden semi-Markov models", *J. Mach. Learn. Res.* 14 (2013). [arXiv:1203.1365](https://arxiv.org/abs/1203.1365)
 * F. J. Anscombe, "The transformation of Poisson, binomial and negative-binomial data", *Biometrika* 35 (1948). [doi:10.1093/biomet/35.3-4.246](https://doi.org/10.1093/biomet/35.3-4.246)
 * M. Mäkitalo, A. Foi, "Optimal inversion of the Anscombe transformation in low-count Poisson image denoising", *IEEE Trans. Image Process.* 20 (2011). [doi:10.1109/TIP.2010.2056693](https://doi.org/10.1109/TIP.2010.2056693)
 * M. Mäkitalo, A. Foi, "Optimal inversion of the generalized Anscombe transformation for Poisson-Gaussian noise", *IEEE Trans. Image Process.* 22 (2013). [doi:10.1109/TIP.2012.2202675](https://doi.org/10.1109/TIP.2012.2202675)

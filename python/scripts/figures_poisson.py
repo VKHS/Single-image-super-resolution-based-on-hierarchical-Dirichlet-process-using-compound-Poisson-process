@@ -33,6 +33,7 @@ from dwt_hdpcpp.metrics import psnr  # noqa: E402
 from dwt_hdpcpp.poisson import compound as cp  # noqa: E402
 from dwt_hdpcpp.poisson import hawkes as hk  # noqa: E402
 from dwt_hdpcpp.poisson import imaging, scenarios, studies  # noqa: E402
+from dwt_hdpcpp.synthetic.tags import REAL, REAL_NOISE, figure_metadata, stamp, tag_of  # noqa: E402
 
 FIG = ROOT / "docs" / "figures" / "poisson"
 RES = ROOT / "results" / "poisson"
@@ -52,8 +53,11 @@ plt.rcParams.update({
 
 
 def save(fig, name: str) -> None:
+    """Save with the data tag of data/TAGS.csv: a chip above the figure and a PNG text entry."""
     FIG.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIG / name, bbox_inches="tight", facecolor="white")
+    tag = tag_of(FIG / name)
+    stamp(fig, tag, 0.995, 1.01, 9)
+    fig.savefig(FIG / name, bbox_inches="tight", facecolor="white", metadata=figure_metadata(tag))
     plt.close(fig)
     print("wrote", (FIG / name).relative_to(ROOT), flush=True)
 
@@ -200,6 +204,7 @@ def fig_p02():
         p = 10 * np.log10(1.0 / np.mean((img / b - x) ** 2))              # y / b against x in [0, 1]
         ax.set_title(f"({'abcd'[j]}) b = {b:g} photons per pixel at x = 1\n{img.sum():.0f} photons, "
                      f"{img.mean():.3g} per pixel\nPSNR of y/b against x: {p:.1f} dB", fontsize=9, loc="left")
+        stamp(ax, REAL_NOISE, 0.99, 0.015, 6.5)
     ax = fig.add_subplot(gs[1, 0])
     pts = d3["points"]
     pts = pts[pts[:, 1] < 30]
@@ -209,7 +214,7 @@ def fig_p02():
     ax.set_aspect("equal")
     ax.set_xlabel("u")
     ax.set_ylabel("v")
-    panel(ax, "e", f"planar Poisson process, ρ = {d3['rho']:g} (30 × 30)")
+    panel(ax, "e", f"planar process, ρ = {d3['rho']:g}")
     ax = fig.add_subplot(gs[1, 1])
     d = d3["nn"]
     rr = np.linspace(0, 3, 200)
@@ -668,7 +673,7 @@ def fig_p09():
         ax.text(b_, xi - 0.18, f" {b_:+.2f}", va="center", fontsize=7)
     ax.axvline(0, color=INK, lw=0.8)
     ax.set_yticks(x)
-    ax.set_yticklabels([nm.key for nm in models], fontsize=8)
+    ax.set_yticklabels([short[nm.key].split("\n")[0] for nm in models], fontsize=8)
     ax.invert_yaxis()
     ax.set_xlabel("PSNR gain over no denoising (dB)")
     ax.legend(loc="lower right", fontsize=7)
@@ -686,7 +691,7 @@ def fig_p09():
         both = np.concatenate([bic[box], out[box]], axis=0)
         image(sub, both, vmin=0, vmax=255)
         sub.axhline(box[0].stop - box[0].start - 0.5, color="white", lw=1.5)
-        sub.set_title(f"({'cdefgh'[i]}) {nm.key}\nbicubic {psnr(Y, bic, 2):.2f} dB (top)\nmatched {psnr(Y, out, 2):.2f} dB "
+        sub.set_title(f"({'cdefgh'[i]}) {short[nm.key].split(chr(10))[0]}\nbicubic {psnr(Y, bic, 2):.2f} dB (top)\nmatched {psnr(Y, out, 2):.2f} dB "
                       f"(bottom)", fontsize=8, loc="left")
     fig.tight_layout()
     save(fig, "p09_noise_study.png")
@@ -694,7 +699,7 @@ def fig_p09():
 
 # ================================================================== p10: duration study
 def fig_p10():
-    syn = read_csv(RES / "durations_synthetic.csv")
+    syn = read_csv(ROOT / "results" / "synthetic" / "e05_step_laws.csv")
     fil = read_csv(RES / "durations_filter.csv")
     keys = [k for k, _l, _o in studies.DURATIONS]
     labs = {k: lab for k, lab, _o in studies.DURATIONS}
@@ -713,12 +718,13 @@ def fig_p10():
                 ax.bar(np.arange(3) + (j - 1.5) * 0.2, m, width=0.18, yerr=se, color=kc[k], label=labs[k],
                        error_kw=dict(lw=0.8, capsize=2))
             ax.set_xticks(np.arange(3))
-            ax.set_xticklabels([f"true steps: {FAM_LABEL[t].split('  ')[0]}" for t in truths], fontsize=8)
+            ax.set_xticklabels([FAM_LABEL[t].split('  ')[0] for t in truths])
+            ax.set_xlabel("true steps")
             ax.set_ylabel(ylabel)
             if metric == "count_error":
                 ax.axhline(0, color=INK, lw=0.8)
             ax.legend(fontsize=7)
-            panel(ax, letter, "synthetic segmentations, 10 data sets per law" if letter == "a"
+            panel(ax, letter, "synthetic segmentations, 60 data sets per law" if letter == "a"
                   else "over- and under-segmentation")
         sub = gs[0, 2].subgridspec(2, 1, height_ratios=[1.0, 1.0], hspace=0.08)
         ax = fig.add_subplot(sub[0])
@@ -762,6 +768,7 @@ def fig_p10():
             else:
                 ax.legend(fontsize=6.8, loc="center left", bbox_to_anchor=(0.1, 0.45))
             panel(ax, "def"[col], f"filter learning ×{s}, {deg}: 28 pairs, 3 seeds")
+            stamp(ax, REAL, 0.02, 0.93, 7.5, ha="left")
     fig.tight_layout()
     save(fig, "p10_duration_study.png")
 

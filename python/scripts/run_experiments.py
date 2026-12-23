@@ -13,7 +13,8 @@
 Protocol: HR luma (BT.601, rounded) cropped to a multiple of s; LR = degradation
 rounded to 8 bits; outputs rounded to 8 bits; PSNR and SSIM on the luma with an
 s-pixel border excluded; times are wall-clock seconds of one up-scaling on one
-CPU thread (training excluded).
+CPU thread (training excluded).  Variant models are trained with the
+concentration updates of release 1.0 (``release1()``), like the bundled models.
 """
 
 from __future__ import annotations
@@ -41,6 +42,7 @@ from dwt_hdpcpp.degradation import compound_poisson_noise, quantize  # noqa: E40
 from dwt_hdpcpp.dwt import detail_synthesis, wzp  # noqa: E402
 from dwt_hdpcpp.filter_learning import FilterLearningConfig  # noqa: E402
 from dwt_hdpcpp.interscale import oracle_details  # noqa: E402
+from dwt_hdpcpp.synthetic.tags import row_tag  # noqa: E402
 
 RES = ROOT / "results"
 MODELS = ROOT / "models"
@@ -48,8 +50,10 @@ FIELDS = ["dataset", "image", "scale", "degradation", "method", "psnr", "ssim", 
 
 
 def write_csv(path: Path, rows: list[dict], fields=None) -> None:
+    """Rows with their data tag (real, synthetic, real+synthetic-noise; data/TAGS.csv)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    fields = fields or list(rows[0].keys())
+    rows = [dict(r, data_tag=row_tag(path, r)) for r in rows]
+    fields = [f for f in (fields or list(rows[0].keys())) if f != "data_tag"] + ["data_tag"]
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
@@ -179,7 +183,7 @@ def ablation_models(deg: str, sweeps: int):
         out[name] = Model.train(pairs, cfg)
 
     def cfg_with(**kw):
-        cfg = ModelConfig(scale=2, degradation=deg)
+        cfg = ModelConfig(scale=2, degradation=deg).release1()
         cfg.filter.sweeps_per_pair = sweeps
         for k, v in kw.items():
             setattr(cfg, k, v)
@@ -268,7 +272,7 @@ def part_gallery(args):
     images = benchmark("Set5") + benchmark("Set14")
     for deg in ("ideal", "bicubic"):
         for J in (1, 2, 4, 7, 14, 28, 56, 91):
-            cfg = ModelConfig(scale=2, degradation=deg)
+            cfg = ModelConfig(scale=2, degradation=deg).release1()
             cfg.filter.sweeps_per_pair = args.sweeps
             pairs = gallery(2, deg, J, files=gallery_files(J))
             t0 = time.perf_counter()
@@ -305,7 +309,7 @@ def part_budget(args):
         lr = [(n, *lr_hr(Y, 2, deg)) for n, Y in images]
         for S in (10, 100, 1000, 8000):
             for seed in (1, 2, 3):
-                cfg = FilterLearningConfig(sweeps_per_pair=S)
+                cfg = FilterLearningConfig(sweeps_per_pair=S).release1()
                 t0 = time.perf_counter()
                 fl = learn_filter(pairs, spec, cfg, np.random.default_rng(seed))
                 tt = time.perf_counter() - t0
@@ -420,7 +424,7 @@ def part_prior(args):
                 if dur is None:
                     c = pooled_lm(pairs, spec, daub8_start(spec))
                 else:
-                    cfg = FilterLearningConfig(sweeps_per_pair=args.sweeps)
+                    cfg = FilterLearningConfig(sweeps_per_pair=args.sweeps).release1()
                     cfg.hdp.duration = dur
                     c = learn_filter(pairs, spec, cfg, np.random.default_rng(seed)).c
                 h = spec.half_to_full(c)

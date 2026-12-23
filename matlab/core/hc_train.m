@@ -17,6 +17,7 @@ if opts.details
     ism = hc_train_interscale(pairs, model.h, model.bank, scale, opts.interscale);
     fn = fieldnames(ism);
     for i = 1:numel(fn), model.(fn{i}) = ism.(fn{i}); end
+    model = hc_calibrate(model, pairs);
 end
 model.filter_learning = fl;
 end

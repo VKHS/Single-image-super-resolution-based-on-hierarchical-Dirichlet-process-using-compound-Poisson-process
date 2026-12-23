@@ -1,0 +1,55 @@
+duration,update,statistic,prior,sampler,se,z,iterations,data_tag
+poisson,exact,alpha,0.998639,0.994256,0.00467651,-0.937338,2000000,synthetic
+poisson,exact,alpha^2,1.99621,1.96261,0.0194411,-1.72833,2000000,synthetic
+poisson,exact,gamma,1.00059,1.00254,0.00481877,0.405606,2000000,synthetic
+poisson,exact,gamma^2,2.0073,2.0122,0.0172591,0.283613,2000000,synthetic
+poisson,exact,segments,4.39421,4.3945,0.00755312,0.0383948,2000000,synthetic
+poisson,exact,states,2.1396,2.1411,0.00196718,0.762511,2000000,synthetic
+poisson,exact,log(1 + lambda(1)),0.922859,0.922271,0.00214711,-0.273871,2000000,synthetic
+poisson,exact,tanh mu(1),0.000945462,0.00258489,0.00303196,0.540714,2000000,synthetic
+poisson,exact,log sigma2(1),-0.922296,-0.922041,0.00232196,0.110068,2000000,synthetic
+poisson,release 1.0,alpha,0.998639,1.12129,0.0039419,31.1146,2000000,synthetic
+poisson,release 1.0,alpha^2,1.99621,2.29473,0.0175748,16.9856,2000000,synthetic
+poisson,release 1.0,gamma,1.00059,0.952623,0.00316856,-15.1371,2000000,synthetic
+poisson,release 1.0,gamma^2,2.0073,1.59965,0.0129378,-31.5088,2000000,synthetic
+poisson,release 1.0,segments,4.39421,4.39945,0.00704397,0.745318,2000000,synthetic
+poisson,release 1.0,states,2.1396,2.15446,0.00168488,8.81667,2000000,synthetic
+poisson,release 1.0,log(1 + lambda(1)),0.922859,0.922789,0.00187218,-0.0369254,2000000,synthetic
+poisson,release 1.0,tanh mu(1),0.000945462,0.00314233,0.0029459,0.745739,2000000,synthetic
+poisson,release 1.0,log sigma2(1),-0.922296,-0.922994,0.00226096,-0.308495,2000000,synthetic
+geometric,exact,alpha,1.00024,0.999085,0.00435926,-0.265886,2000000,synthetic
+geometric,exact,alpha^2,2.00384,1.99069,0.0176143,-0.746632,2000000,synthetic
+geometric,exact,gamma,1.00117,1.00277,0.00402482,0.396193,2000000,synthetic
+geometric,exact,gamma^2,2.00257,2.00629,0.0163576,0.227427,2000000,synthetic
+geometric,exact,segments,4.7405,4.72962,0.00999026,-1.08906,2000000,synthetic
+geometric,exact,states,2.06088,2.0602,0.00205296,-0.336101,2000000,synthetic
+geometric,exact,log(1 + lambda(1)),0.998045,1.00396,0.00358009,1.65134,2000000,synthetic
+geometric,exact,tanh mu(1),0.00246521,-0.00074094,0.00279237,-1.14818,2000000,synthetic
+geometric,exact,log sigma2(1),-0.924544,-0.920276,0.00222137,1.92103,2000000,synthetic
+geometric,release 1.0,alpha,1.00024,1.08778,0.00341562,25.6278,2000000,synthetic
+geometric,release 1.0,alpha^2,2.00384,2.19554,0.0151724,12.6344,2000000,synthetic
+geometric,release 1.0,gamma,1.00117,0.921209,0.00310255,-25.7736,2000000,synthetic
+geometric,release 1.0,gamma^2,2.00257,1.52839,0.0128116,-37.0125,2000000,synthetic
+geometric,release 1.0,segments,4.7405,4.74596,0.00925578,0.590442,2000000,synthetic
+geometric,release 1.0,states,2.06088,2.06187,0.00197757,0.498086,2000000,synthetic
+geometric,release 1.0,log(1 + lambda(1)),0.998045,1.0066,0.00354651,2.41234,2000000,synthetic
+geometric,release 1.0,tanh mu(1),0.00246521,-0.00130066,0.00281881,-1.33597,2000000,synthetic
+geometric,release 1.0,log sigma2(1),-0.924544,-0.923075,0.0021276,0.690447,2000000,synthetic
+negbin,exact,alpha,1.00317,1.00058,0.00367805,-0.702684,2000000,synthetic
+negbin,exact,alpha^2,2.01509,2.00462,0.0160135,-0.654145,2000000,synthetic
+negbin,exact,gamma,1.00118,1.00601,0.00358745,1.3443,2000000,synthetic
+negbin,exact,gamma^2,2.00625,2.03097,0.0145303,1.7013,2000000,synthetic
+negbin,exact,segments,1.90806,1.91609,0.00668968,1.20036,2000000,synthetic
+negbin,exact,states,1.51992,1.5213,0.00251369,0.550984,2000000,synthetic
+negbin,exact,log(1 + lambda(1)),2.59674,2.59241,0.00958952,-0.451416,2000000,synthetic
+negbin,exact,tanh mu(1),0.000354335,-0.00261825,0.00323514,-0.918844,2000000,synthetic
+negbin,exact,log sigma2(1),-0.924194,-0.920723,0.00214832,1.6158,2000000,synthetic
+negbin,release 1.0,alpha,1.00317,1.03893,0.00314108,11.386,2000000,synthetic
+negbin,release 1.0,alpha^2,2.01509,2.08251,0.0138211,4.8777,2000000,synthetic
+negbin,release 1.0,gamma,1.00118,1.0029,0.00316765,0.542328,2000000,synthetic
+negbin,release 1.0,gamma^2,2.00625,1.91494,0.0136889,-6.66992,2000000,synthetic
+negbin,release 1.0,segments,1.90806,1.9035,0.00640003,-0.711716,2000000,synthetic
+negbin,release 1.0,states,1.51992,1.50897,0.00247346,-4.42498,2000000,synthetic
+negbin,release 1.0,log(1 + lambda(1)),2.59674,2.64835,0.00832785,6.19736,2000000,synthetic
+negbin,release 1.0,tanh mu(1),0.000354335,0.00419628,0.00331175,1.16009,2000000,synthetic
+negbin,release 1.0,log sigma2(1),-0.924194,-0.923412,0.00231306,0.338228,2000000,synthetic

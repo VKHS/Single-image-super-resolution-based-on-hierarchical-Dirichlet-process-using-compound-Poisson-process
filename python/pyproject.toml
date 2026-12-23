@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dwt-hdpcpp"
-version = "1.0.0"
+version = "1.1.0"
 description = "Single-image super-resolution based on hierarchical Dirichlet process using compound Poisson process (reference implementation)"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -19,7 +19,10 @@ experiments = ["matplotlib>=3.5", "pytest>=7"]
 dwt-hdpcpp = "dwt_hdpcpp.cli:main"
 
 [tool.setuptools]
-packages = ["dwt_hdpcpp", "dwt_hdpcpp.poisson"]
+packages = ["dwt_hdpcpp", "dwt_hdpcpp.native", "dwt_hdpcpp.poisson", "dwt_hdpcpp.synthetic", "dwt_hdpcpp.theory"]
+
+[tool.setuptools.package-data]
+"dwt_hdpcpp.native" = ["*.c"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -27,12 +27,16 @@ def _load_model(args) -> Model:
 def cmd_upscale(args) -> int:
     model = _load_model(args)
     noise = {"a": args.noise_gain, "sigma_r": args.read_noise} if args.noise_gain else None
-    kw = {"post_sigma": args.post_sigma, "noise": noise, "details": not args.no_details}
+    if args.blind_noise:
+        noise = "auto"
+    kw = {"post_sigma": args.post_sigma, "noise": noise, "details": not args.no_details, "gains": args.gains}
     if args.color:
         out = upscale_color(model, load_rgb(args.input), **kw)
         save_rgb(args.output, out)
     else:
         save_gray(args.output, model.upscale(load_y(args.input), **kw))
+    if noise:
+        print("removed noise of variance a x + s^2 with a = {a:.4g}, s = {sigma_r:.4g}".format(**model.last_noise))
     print(f"wrote {args.output} (x{model.scale})")
     return 0
 
@@ -63,7 +67,12 @@ def cmd_train(args) -> int:
                                                                                          degradation=args.degradation)
     if args.sweeps:
         cfg.filter.sweeps_per_pair = args.sweeps
-    pairs = gallery(args.scale, args.degradation, args.gallery)
+    cfg.filter.engine = args.engine
+    if args.data == "synthetic":
+        from .synthetic import gallery as synthetic_gallery
+        pairs = synthetic_gallery(args.scale, args.degradation)[:args.gallery]
+    else:
+        pairs = gallery(args.scale, args.degradation, args.gallery)
     model = Model.train(pairs, cfg, verbose=True)
     out = Path(args.output) if args.output else default_model_path(args.scale, args.degradation)
     model.save(out)
@@ -96,6 +105,10 @@ def main(argv=None) -> int:
     q.add_argument("--no-details", action="store_true", help="LL path only")
     q.add_argument("--noise-gain", type=float, default=0.0, help="remove compound-Poisson noise of this gain")
     q.add_argument("--read-noise", type=float, default=0.0)
+    q.add_argument("--blind-noise", action="store_true", help="estimate the noise from the image and remove it")
+    q.add_argument("--gains", default="two-scales", choices=["two-scales", "three-scales", "calibrated"],
+                   help="gains of the detail bands: the method; corrected for a blur with a third scale (ideal degradation); "
+                        "times the factor learned from the training pairs (bicubic degradation)")
     q.set_defaults(func=cmd_upscale)
 
     q = sub.add_parser("evaluate", help="degrade an HR image, up-scale, report PSNR/SSIM")
@@ -103,8 +116,12 @@ def main(argv=None) -> int:
     common(q)
     q.set_defaults(func=cmd_evaluate)
 
-    q = sub.add_parser("train", help="train a model on the T91 image bank")
+    q = sub.add_parser("train", help="train a model on the T91 image bank or on the synthetic gallery")
     common(q)
+    q.add_argument("--data", default="T91", choices=["T91", "synthetic"],
+                   help="training pairs: T91 (fetch_data.py) or data/synthetic/train (in the repository)")
+    q.add_argument("--engine", default="python", choices=["python", "native"],
+                   help="filter learning in Python or with the C kernel")
     q.add_argument("--gallery", type=int, default=28)
     q.add_argument("--sweeps", type=int, default=0, help="Gibbs sweeps per pair (default 8000)")
     q.add_argument("--fast", action="store_true")

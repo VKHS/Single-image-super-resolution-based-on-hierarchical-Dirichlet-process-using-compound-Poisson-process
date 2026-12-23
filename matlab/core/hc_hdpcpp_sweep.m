@@ -1,7 +1,8 @@
 function [st, segs, info] = hc_hdpcpp_sweep(st, ns)
 %HC_HDPCPP_SWEEP One blocked Gibbs sweep of the HDP-CPP (see hdpcpp.py).
 %   1 segmentation (backward messages, forward sampling), 2 (mu, sigma2), 3 CPP rates lambda,
-%   4 auxiliary self-transitions, CRT tables, beta, pi0, pibar, 5 alpha and gamma.
+%   4 CRT tables, gamma and alpha with the weights integrated out, 5 beta, pi0, pi (hc_sample_weights).
+%   cfg.exact_hyper = false keeps the order of release 1.0 (weights first, concentrations last).
 cfg = st.cfg; K = cfg.K;
 mu = st.mu; s2 = st.sig2;
 quad = ns.swyy' - 2 * ns.swy' * mu + ns.sw' * mu .^ 2;
@@ -63,21 +64,25 @@ else
     st.lam = (1 - p) ./ max(p, 1e-12);
 end
 st.lam = max(st.lam, 1e-6);
-% ---- transitions with auxiliary self-transition counts
+% ---- concentrations and weights
 ntr = zeros(K, K); n0 = zeros(1, K); n0(segs(1, 3)) = 1;
 for q = 1:size(segs, 1) - 1, ntr(segs(q, 3), segs(q + 1, 3)) = ntr(segs(q, 3), segs(q + 1, 3)) + 1; end
-dep = sum(ntr, 2);
-for j = find(dep' > 0)
-    pjj = min(max(st.pibar(j, j), 1e-12), 1 - 1e-9);
-    ntr(j, j) = hc_rand_poisson(hc_rand_gamma(dep(j)) * pjj / (1 - pjj));
-end
-counts = [n0; ntr];
-m = hc_crt(counts, st.alpha * repmat(st.beta, K + 1, 1));
-st.beta = hc_rand_dirichlet(st.gamma / K + sum(m, 1));
-st.pi0 = hc_rand_dirichlet(st.alpha * st.beta + n0);
-for j = 1:K, st.pibar(j, :) = hc_rand_dirichlet(st.alpha * st.beta + ntr(j, :)); end
-if cfg.resample_hyper
-    [st.alpha, st.gamma] = hc_sample_concentrations(st.alpha, st.gamma, counts, m);
+if cfg.exact_hyper
+    st = hc_sample_weights(st, segs(1, 3), ntr);
+else                                                     % release 1.0: auxiliary self-transition counts
+    dep = sum(ntr, 2);
+    for j = find(dep' > 0)
+        pjj = min(max(st.pibar(j, j), 1e-12), 1 - 1e-9);
+        ntr(j, j) = hc_rand_poisson(hc_rand_gamma(dep(j)) * pjj / (1 - pjj));
+    end
+    counts = [n0; ntr];
+    m = hc_crt(counts, st.alpha * repmat(st.beta, K + 1, 1));
+    st.beta = hc_rand_dirichlet(st.gamma / K + sum(m, 1));
+    st.pi0 = hc_rand_dirichlet(st.alpha * st.beta + n0);
+    for j = 1:K, st.pibar(j, :) = hc_rand_dirichlet(st.alpha * st.beta + ntr(j, :)); end
+    if cfg.resample_hyper
+        [st.alpha, st.gamma] = hc_sample_concentrations(st.alpha, st.gamma, counts, m);
+    end
 end
 info.n_states = numel(unique(z));
 info.z = z;

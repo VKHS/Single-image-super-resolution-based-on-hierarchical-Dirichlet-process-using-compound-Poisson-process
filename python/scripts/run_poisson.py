@@ -1,13 +1,13 @@
 """The Poisson family (docs/10_poisson_family.md): scenarios and studies -> results/poisson/*.csv.
 
     python python/scripts/run_poisson.py scenarios   # S1-S11 at full size: every closed-form check
-    python python/scripts/run_poisson.py synthetic   # step laws fitted to synthetic segmentations
     python python/scripts/run_poisson.py filter      # step laws in the filter learning (T91, x2 and x3)
     python python/scripts/run_poisson.py noise       # six noise models through the up-scaling (Set5 + Set14)
     python python/scripts/run_poisson.py all
 
 ``filter`` and ``noise`` need the fetched image banks (python/scripts/fetch_data.py);
-``scenarios`` and ``synthetic`` need nothing but the repository.
+``scenarios`` needs nothing but the repository.  The step laws fitted to synthetic segmentations
+(docs/10, Sect. 10.12) are the study ``e05-durations`` of python/scripts/run_synthetic.py.
 """
 
 from __future__ import annotations
@@ -34,12 +34,14 @@ from dwt_hdpcpp.datasets import benchmark, gallery, gallery_files, lr_hr  # noqa
 from dwt_hdpcpp.degradation import quantize  # noqa: E402
 from dwt_hdpcpp.dwt import wzp  # noqa: E402
 from dwt_hdpcpp.poisson import imaging, scenarios, studies  # noqa: E402
+from dwt_hdpcpp.synthetic.tags import row_tag  # noqa: E402
 
 RES = ROOT / "results" / "poisson"
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    rows = [dict(r, data_tag=row_tag(path, r)) for r in rows]
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
@@ -63,26 +65,6 @@ def part_scenarios(args):
     write_csv(RES / "scenario_summary.csv", summ)
 
 
-# --------------------------------------------------------------------------- synthetic
-def part_synthetic(args):
-    rows = []
-    for truth in ("poisson", "negbin", "geometric"):
-        for rep in range(args.reps):
-            Y, z, bnd = studies.hsmm_data(truth, 100, np.random.default_rng(500 + rep))
-            ntrue = int(bnd.sum()) + 1
-            for key, _lab, opts in studies.DURATIONS:
-                fit = studies.fit_segmentation(Y, opts, args.synthetic_sweeps, args.synthetic_sweeps // 2,
-                                               np.random.default_rng(900 + rep))
-                sc = studies.segmentation_scores(fit["boundary"], bnd, ntrue, fit["n_segments"])
-                rows.append({"truth": truth, "rep": rep, "fit": key, "true_segments": ntrue,
-                             "mean_segments": float(fit["n_segments"].mean()), **sc,
-                             "mean_r": float(fit["r"].mean()), "seconds": fit["seconds"]})
-            last = rows[-len(studies.DURATIONS):]
-            print(f"  truth {truth} rep {rep}: " + ", ".join(f"{q['fit']} Brier {q['brier']:.4f}" for q in last),
-                  flush=True)
-        write_csv(RES / "durations_synthetic.csv", rows)
-
-
 # ------------------------------------------------------------------------------ filter
 _PAIRS = {}
 
@@ -97,7 +79,7 @@ def _filter_task(task):
                                 [lr_hr(Y, scale, deg) for _n, Y in benchmark("Set5") + benchmark("Set14")])
     pairs, test = _PAIRS[(scale, deg)]
     spec = FilterSpec.for_scale(scale)
-    cfg = FilterLearningConfig(sweeps_per_pair=sweeps)
+    cfg = FilterLearningConfig(sweeps_per_pair=sweeps).release1()
     for k, v in opts.items():
         setattr(cfg.hdp, k, v)
     t0 = time.perf_counter()
@@ -158,15 +140,13 @@ def summarise_noise(rows: list[dict]) -> list[dict]:
     return summ
 
 
-PARTS = {"scenarios": part_scenarios, "synthetic": part_synthetic, "filter": part_filter, "noise": part_noise}
+PARTS = {"scenarios": part_scenarios, "filter": part_filter, "noise": part_noise}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("parts", nargs="+", choices=list(PARTS) + ["all"])
     ap.add_argument("--sweeps", type=int, default=1000, help="Gibbs sweeps per pair in the filter study")
-    ap.add_argument("--synthetic-sweeps", type=int, default=600, help="Gibbs sweeps per synthetic fit")
-    ap.add_argument("--reps", type=int, default=10, help="synthetic data sets per step law")
     ap.add_argument("--jobs", type=int, default=2, help="processes of the filter study")
     args = ap.parse_args()
     parts = list(PARTS) if "all" in args.parts else args.parts

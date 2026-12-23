@@ -2,9 +2,11 @@
 
 * gallery: J = 28 T91 images (``data/external/T91``, see fetch_data.py);
 * intra-scale HDP-CPP: 8000 blocked Gibbs sweeps after every pair (burn-in half);
-* inter-scale HDP: up to 200,000 coarse pixels per scale relation, 120 sweeps.
+* inter-scale HDP: up to 200,000 coarse pixels per scale relation, 120 sweeps;
+* gain factor of the details (``gains="calibrated"``) from the same pairs.
 
-Usage:  python python/scripts/train_models.py [--scales 2 3] [--degradations ideal bicubic]
+Usage:  python python/scripts/train_models.py [--scales 2 3] [--degradations ideal bicubic] [--exact] [--engine native]
+        python python/scripts/train_models.py --calibrate         # gain factor of the stored models only
 """
 
 from __future__ import annotations
@@ -30,14 +32,32 @@ def main() -> int:
     ap.add_argument("--degradations", nargs="+", default=["ideal", "bicubic"])
     ap.add_argument("--sweeps", type=int, default=8000)
     ap.add_argument("--gallery", type=int, default=28)
+    ap.add_argument("--exact", action="store_true",
+                    help="exact concentration updates (default: those of release 1.0, which made the bundled models)")
+    ap.add_argument("--engine", default="python", choices=["python", "native"], help="sampler of the filter learning")
+    ap.add_argument("--calibrate", action="store_true", help="keep the stored models, compute their gain factor only")
     ap.add_argument("--out", default=str(ROOT / "models"))
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     report = {}
+    if args.calibrate:
+        report = json.loads((out / "training_report.json").read_text())
     for s in args.scales:
         for deg in args.degradations:
+            if args.calibrate:
+                path = out / f"hdpcpp_{deg}_x{s}.npz"
+                model = Model.load(path)
+                model.calibrate(gallery(s, deg, args.gallery))
+                model.save(path.with_suffix(".new.npz"))
+                path.with_suffix(".new.npz").replace(path)          # a running experiment never sees half a file
+                report[path.name]["gain_factor"] = round(model.gain_factor, 4)
+                print(f"{path.name}: gain factor {model.gain_factor:.4f}", flush=True)
+                continue
             cfg = ModelConfig(scale=s, degradation=deg)
+            if not args.exact:
+                cfg.release1()                         # the sampler the bundled models were trained with
+            cfg.filter.engine = args.engine
             cfg.filter.sweeps_per_pair = args.sweeps
             pairs = gallery(s, deg, args.gallery)
             t0 = time.perf_counter()

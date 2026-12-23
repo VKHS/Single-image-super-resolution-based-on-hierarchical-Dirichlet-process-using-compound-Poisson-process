@@ -212,8 +212,10 @@ v_{jt} = [\Sigma_j]_{tt},
 ```
 
 and the observation of pair $`j`$ at node $`t`$ enters the HDP-CPP with the relative precision
-$`w_{jt} = \operatorname{median}(v)/v_{jt}`$: an image with little energy near a frequency says
-little about the coefficient there.
+$`w_{jt} = \mathrm{median}(v)/v_{jt}`$: an image with little energy near a frequency says
+little about the coefficient there. With these weights the average of the pairs is, to first order, the
+filter with the highest mean PSNR over the bank (Theorem 15 d,
+[Sect. 11.15](11_mathematics.md#1115-sufficient-statistics-and-the-learning-curve)).
 
 *Code:* `filter_learning.wzp_and_jacobian`, `lm_fit` · MATLAB `hc_wzp_jacobian`, `hc_lm_fit`.
 
@@ -320,15 +322,39 @@ $`\lambda_k \sim \mathrm{Ga}\big(1 + \sum_i (d_i - 1),\ 0.5 + n_k\big)`$ over th
 the censored last segment is completed by a draw of its total length given that it is at least the
 observed one.
 
-**4 — group measures $`G`$.** The semi-Markov rows exclude self-transitions; the auxiliary-variable
-scheme of Johnson and Willsky restores conjugacy: for each of the $`n_{k\cdot}`$ departures from
-state $`k`$, the number of self-transitions it "skipped" is geometric with parameter
-$`1 - \bar\pi_{kk}`$ (their sum is negative binomial). With these counts added to the diagonal, the
-Chinese-restaurant-franchise table counts $`m_{kk'} \sim \mathrm{CRT}(n_{kk'}, \alpha\beta_{k'})`$ (first
-2000 customers exact, the rest by their Poisson limit), then $`\beta \sim \mathrm{Dir}(\gamma/K + m_{\cdot k})`$,
-$`\pi_0 \sim \mathrm{Dir}(\alpha\beta + n_0)`$, $`\bar\pi_k \sim \mathrm{Dir}(\alpha\beta + n_k)`$.
+**4 — auxiliary tables.** The semi-Markov rows exclude self-transitions, which breaks the conjugacy of the
+HDP. Johnson and Willsky restore it with the number of self-transitions each departure "skipped". The sweep
+uses an augmentation that never needs that number: with $`n_{kk'}`$ the transition counts of the path and
+$`n_{k\cdot}`$ the departures from state $`k`$,
 
-**5 — hyper-parameters $`(\alpha, \gamma)`$** by the auxiliary-variable method of Teh et al. (2006).
+```math
+w_k \sim \mathrm{Beta}\big(\alpha(1 - \beta_k),\, n_{k\cdot}\big),\qquad
+m_{kk} \sim \mathrm{Poisson}(-\alpha\beta_k\log w_k),\qquad
+m_{kk'} \sim \mathrm{CRT}(n_{kk'}, \alpha\beta_{k'})\quad (k' \ne k),
+```
+
+$`\mathrm{CRT}(n, c)`$ being the number of tables that $`n`$ customers open in a Chinese restaurant of
+concentration $`c`$ (first 2000 customers exact, the rest by their Poisson limit).
+
+**5 — concentrations and group measures $`G`$.** Let $`m_{\cdot k'} = \sum_k m_{kk'} + 1\{z^{(1)} = k'\}`$ (the first segment opens
+a table too), $`m'_k \sim \mathrm{CRT}(m_{\cdot k}, \gamma/K)`$ and $`w_0 \sim \mathrm{Beta}(\gamma, m_{\cdot\cdot})`$. Then
+
+```math
+\gamma \sim \mathrm{Ga}\Big(1 + \sum_k m'_k,\ 1 - \log w_0\Big),\quad
+\beta \sim \mathrm{Dir}(\gamma/K + m_{\cdot k}),\quad
+\alpha \sim \mathrm{Ga}\Big(1 + \sum_{kk'} m_{kk'},\ 1 - \sum_k\log w_k\Big),
+```
+
+and only then the transition laws, $`\pi_0 \sim \mathrm{Dir}(\alpha\beta + e_{z^{(1)}})`$ and
+$`\pi_k \sim \mathrm{Dir}\big((\alpha\beta_{k'} + n_{kk'})_{k' \ne k}\big)`$. The order matters: the next path is drawn given
+a $`\pi`$ that belongs to the current $`(\alpha, \beta)`$. [Theorem 11](11_mathematics.md#1111-an-exact-sweep) proves that this sweep
+leaves the posterior invariant, and [experiment E3](12_synthetic_data.md#126-e3--the-sampler-against-exact-answers) checks it
+against exactly computed posteriors.
+
+*Release 1.0* of this repository drew $`\beta, \pi`$ before $`\alpha, \gamma`$ (the auxiliary-variable method of Teh et al., 2006) and
+the skipped self-transitions as a negative binomial number. Its concentrations are biased; its filters are the same, because
+28 image pairs determine them (E3). The four bundled models were trained with it; `HDPCPPConfig(exact_hyper=False)` or
+`ModelConfig.release1()` reproduces them.
 
 **Chinese-restaurant seating (Eqs. 10–13).** The coefficients of the first pair are seated one at a
 time against the two-state seed with the collapsed conditionals
@@ -348,8 +374,8 @@ sampler then corrects it.
 ![One blocked Gibbs sweep](diagrams/blocked_gibbs_sweep.png)
 
 *Code:* `hdpcpp.HDPCPP.sweep`, `backward`, `sample_segments`, `sample_params`, `crp_seat`,
-`hdp.crt`, `sample_alpha`, `sample_gamma` · MATLAB `hc_hdpcpp_sweep`, `hc_hdpcpp_backward`,
-`hc_crt`, `hc_sample_concentrations`, `hc_crp_seat`.
+`hdp.crt`, `neg_log_beta`, `sample_gamma_weak_limit`; the same sweep in C: `native.run` · MATLAB
+`hc_hdpcpp_sweep`, `hc_hdpcpp_backward`, `hc_sample_weights`, `hc_crt`, `hc_crp_seat`.
 
 ## 2.8 Sequential learning and the symmetrising step
 
@@ -425,7 +451,7 @@ $`(m_{kd}, v_{kd}) \sim \mathrm{NG}(0, 0.01, 2, 0.5)`$; $`K = 32`$.
 (1) gating and operator parameters of every atom from their conjugate posteriors (one shared design
 matrix $`X_k^{\mathsf T}X_k`$ per atom for all sub-bands); (2) all assignments jointly,
 $`P(z_i = k) \propto \pi_{gk}\,\mathcal N(\mathbf f_i; \mathbf m_k, \mathbf v_k)\prod_b \mathcal N(W_{ib}; \mathbf x_i^{\mathsf T}\mathbf b_{kb}, s^2_{kb})`$;
-(3) CRT tables, $`\beta`$, $`\pi_g`$; (4) $`\alpha, \gamma`$. Training draws up to 200,000 coarse
+(3) CRT tables, then $`\gamma`$ and $`\alpha`$ with the weights integrated out; (4) $`\beta`$ and $`\pi_g`$ given them. Training draws up to 200,000 coarse
 pixels per relation from the image bank; 120 sweeps, burn-in 60, 4 posterior samples kept.
 
 **Prediction** of the level-0 sub-bands of a new LR image is Bayesian model averaging over the kept
@@ -450,7 +476,7 @@ known from the two-level decomposition: $`P_b`$ predicted, $`T_b`$ least-squares
 The per-band gain
 
 ```math
-\rho_b = \operatorname{clip}\!\Big(\frac{\langle P_b, T_b\rangle}{\langle P_b, P_b\rangle},\ 0,\ 1\Big)
+\rho_b = \mathrm{clip}\Big(\frac{\langle P_b, T_b\rangle}{\langle P_b, P_b\rangle},\ 0,\ 1\Big)
 ```
 
 is the factor that best scales the prediction one octave down; it multiplies the level-0 prediction
@@ -465,7 +491,17 @@ of band $`b`$. An image whose fine scale follows from its coarse scale keeps the
 
 ![Generation of the level-0 sub-bands](diagrams/level0_generation.png)
 
-*Code:* `model.Model.upscale`, `predict_details` · MATLAB `hc_upscale`.
+**Two optional corrections of the gains** (Theorem 19 d, e;
+[Sect. 11.19](11_mathematics.md#1119-self-validation-across-scales)). An image that is soft at full
+resolution looks sharp one octave lower, so its gain is overestimated. With `gains="three-scales"` the
+relation 3 → 2 is measured as well, and if the gain $`\hat\rho'`$ found there is larger still, all gains are
+multiplied by $`(\hat\rho/\hat\rho')^{s^2}`$. After bicubic down-sampling all gains are underestimated; with
+`gains="calibrated"` they are multiplied by one number per model, which the training pairs fix by
+least squares (`Model.calibrate`). The default is the method as described above; what the corrections
+change on real images is measured in [E11](12_synthetic_data.md#1214-e11--self-validation-across-scales).
+
+*Code:* `model.Model.upscale`, `predict_details`, `validated_gains`, `calibrate` · MATLAB `hc_upscale`,
+`hc_validated_gains`, `hc_calibrate`.
 
 ## 2.11 Compound-Poisson noise and its removal; the post-filter
 
@@ -495,6 +531,14 @@ $`D \le f(0) = 2\sqrt{3/8}`$: no mean $`x \ge 0`$ has a smaller expected transfo
 the closed form turns negative and then grows without bound as $`D \to 0`$, which turned denoised dark
 pixels into bright ones ([Sect. 10.13](10_poisson_family.md#1013-noise-models-of-the-poisson-family-in-the-up-scaling)).
 
+**The transform matched to the marks.** The offset $`\tfrac38a`$ is right for marks of one size only. For any mark law
+$`c^* = \tfrac{7a}{8} - \tfrac{a_3}{2a}`$, $`a_3 = \mathbb E D^3/\mathbb E D`$, removes the first-order error of the variance, and the inverse
+can be computed from the law itself without an approximation ([Theorem 6](11_mathematics.md#116-the-transform-matched-to-the-marks)):
+`upscale(X, noise=CompoundNoise("exponential", {"g": 1.0}, 3.0))`.
+
+**Unknown noise.** $`a`$ and $`\sigma_r^2`$ can be estimated from the noisy image itself, from the high-frequency DCT coefficients of
+its flat 4 × 4 blocks ([Proposition 17](11_mathematics.md#1117-the-noise-of-one-image)): `upscale(X, noise="auto")`.
+
 **Post-filter.** "A Gaussian filter as low pass filter could apply to remove noise-filled high
 frequency components … if $`\sigma`$ will take a larger value than it should … we have erased the
 fruit of our entire process" (Sect. 3): an optional Gaussian of standard deviation $`\sigma`$ (HR
@@ -511,7 +555,7 @@ pixels) on the output; $`\sigma = 0`$ (off) for clean inputs, where every $`\sig
 |---|---|
 | LM fit of one pair | $`O(N_\mathrm{pix}\,M)`$ per iteration (exact Jacobian, sparse operators) |
 | one HDP-CPP sweep | $`O(T^2 K + T K^2)`$ messages, $`T \le 10`$ bins — about 0.7 ms |
-| filter learning, $`J = 28`$, 8000 sweeps per pair | 224,000 sweeps: about 2.6 min (Python, one core) |
+| filter learning, $`J = 28`$, 8000 sweeps per pair | 224,000 sweeps: about 2.6 min (Python, one core); about 10 s with `engine="native"` (sufficient statistics of [Theorem 15](11_mathematics.md#1115-sufficient-statistics-and-the-learning-curve), sweeps in C) |
 | inter-scale training | 120 sweeps over up to 400,000 pixels: about 2 min (×2) |
 | up-scaling one image | two-level decomposition $`O(N_\mathrm{pix}L)`$, operators $`O(N_\mathrm{LR}\,K\,S\,(d + p\,s^2))`$, self-validation on a quarter of the pixels |
 

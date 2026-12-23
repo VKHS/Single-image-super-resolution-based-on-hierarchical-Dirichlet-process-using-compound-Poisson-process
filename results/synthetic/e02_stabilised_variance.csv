@@ -1,0 +1,617 @@
+law,label,offset,c,a,a3,x,mean,variance,variance_simulated,se,data_tag
+poisson,"Poisson, α = 1",gat,0.375,1,1,0.25,1.49347,0.269545,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,0.297302,1.5419,0.311741,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,0.353553,1.59857,0.358788,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,0.420448,1.66469,0.41061,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,0.5,1.74159,0.466875,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,0.594604,1.83071,0.526927,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,0.707107,1.93357,0.589731,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,0.840896,2.05177,0.653845,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,1,2.18691,0.717443,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,1.18921,2.3406,0.778406,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,1.41421,2.51443,0.834508,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,1.68179,2.70989,0.883674,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,2,2.92843,0.924297,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,2,2.92843,0.924297,0.921736,0.00184604,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,2.37841,3.17145,0.955542,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,2.82843,3.44037,0.97753,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,3.36359,3.73671,0.991339,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,4,4.06217,0.998754,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,4.75683,4.41876,1.00185,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,5,4.52745,1.00221,1.00107,0.00235326,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,5.65685,4.80884,1.00251,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,6.72717,5.23513,1.00214,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,8,5.70074,1.00154,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,9.51366,6.20915,1.00103,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,11.3137,6.76418,1.00067,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,13.4543,7.37,1.00045,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,16,8.03117,1.0003,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,19.0273,8.75266,1.0002,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,20,8.97217,1.00018,0.998839,0.00225946,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,22.6274,9.53989,1.00014,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,26.9087,10.3988,1.0001,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,32,11.3358,1.00007,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,38.0546,12.3579,1.00005,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,45.2548,13.4729,1.00003,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,53.8174,14.6891,1.00002,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,64,16.0156,1.00002,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,76.1093,17.4624,1.00001,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,90.5097,19.0404,1.00001,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,107.635,20.7615,1.00001,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,128,22.6385,1,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,152.219,24.6855,1,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,181.019,26.918,1,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,215.269,29.3526,1,,,synthetic
+poisson,"Poisson, α = 1",gat,0.375,1,1,256,32.0078,1,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,0.25,1.49347,0.269545,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,0.297302,1.5419,0.311741,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,0.353553,1.59857,0.358788,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,0.420448,1.66469,0.41061,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,0.5,1.74159,0.466875,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,0.594604,1.83071,0.526927,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,0.707107,1.93357,0.589731,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,0.840896,2.05177,0.653845,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,1,2.18691,0.717443,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,1.18921,2.3406,0.778406,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,1.41421,2.51443,0.834508,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,1.68179,2.70989,0.883674,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,2,2.92843,0.924297,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,2,2.92843,0.924297,0.92353,0.00185131,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,2.37841,3.17145,0.955542,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,2.82843,3.44037,0.97753,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,3.36359,3.73671,0.991339,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,4,4.06217,0.998754,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,4.75683,4.41876,1.00185,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,5,4.52745,1.00221,1.00318,0.00236502,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,5.65685,4.80884,1.00251,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,6.72717,5.23513,1.00214,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,8,5.70074,1.00154,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,9.51366,6.20915,1.00103,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,11.3137,6.76418,1.00067,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,13.4543,7.37,1.00045,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,16,8.03117,1.0003,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,19.0273,8.75266,1.0002,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,20,8.97217,1.00018,0.998712,0.00226626,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,22.6274,9.53989,1.00014,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,26.9087,10.3988,1.0001,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,32,11.3358,1.00007,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,38.0546,12.3579,1.00005,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,45.2548,13.4729,1.00003,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,53.8174,14.6891,1.00002,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,64,16.0156,1.00002,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,76.1093,17.4624,1.00001,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,90.5097,19.0404,1.00001,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,107.635,20.7615,1.00001,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,128,22.6385,1,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,152.219,24.6855,1,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,181.019,26.918,1,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,215.269,29.3526,1,,,synthetic
+poisson,"Poisson, α = 1",matched,0.375,1,1,256,32.0078,1,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,0.25,1.36751,0.129927,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,0.297302,1.39374,0.152105,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,0.353553,1.42462,0.177568,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,0.420448,1.46092,0.206617,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,0.5,1.50349,0.239505,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,0.594604,1.55332,0.276409,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,0.707107,1.61147,0.317387,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,0.840896,1.67912,0.36234,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,1,1.75757,0.410955,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,1.18921,1.84817,0.462676,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,1.41421,1.95237,0.516669,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,1.68179,2.07165,0.571833,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,2,2.20752,0.626835,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,2,2.20752,0.626835,0.628111,0.00140553,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,2.37841,2.36149,0.680208,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,2.82843,2.53503,0.730484,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,3.36359,2.72962,0.776364,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,4,2.94671,0.816887,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,4.75683,3.18781,0.851548,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,5,3.26184,0.860421,0.858253,0.00182267,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,5.65685,3.45447,0.880337,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,6.72717,3.74842,0.903681,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,8,4.07157,0.922299,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,9.51366,4.42609,0.937031,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,11.3137,4.81443,0.948687,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,13.4543,5.23934,0.957959,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,16,5.70391,0.965394,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,19.0273,6.21154,0.971403,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,20,6.36609,0.972913,0.971704,0.00216277,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,22.6274,6.76598,0.976294,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,26.9087,7.37137,0.980299,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,32,8.03221,0.983593,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,38.0546,8.75345,0.986314,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,45.2548,9.5405,0.988568,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,53.8174,10.3992,0.99044,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,64,11.3361,0.991998,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,76.1093,12.3582,0.993298,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,90.5097,13.4731,0.994382,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,107.635,14.6893,0.995289,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,128,16.0157,0.996047,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,152.219,17.4625,0.996682,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,181.019,19.0405,0.997215,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,215.269,20.7615,0.997661,,,synthetic
+emccd,"EMCCD, g = 1",gat,0.75,2,6,256,22.6385,0.998035,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,0.25,0.893276,0.202059,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,0.297302,0.927057,0.235168,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,0.353553,0.966668,0.272659,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,0.420448,1.013,0.314727,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,0.5,1.06704,0.361424,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,0.594604,1.12987,0.412604,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,0.707107,1.20264,0.467863,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,0.840896,1.28659,0.526479,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,1,1.38297,0.587381,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,1.18921,1.49308,0.649135,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,1.41421,1.61816,0.709995,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,1.68179,1.75942,0.768019,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,2,1.91801,0.821252,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,2,1.91801,0.821252,0.819274,0.00168111,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,2.37841,2.09496,0.86797,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,2.82843,2.29127,0.906942,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,3.36359,2.50789,0.93764,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,4,2.74585,0.960324,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,4.75683,3.00627,0.975968,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,5,3.08555,0.979362,0.979296,0.00209713,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,5.65685,3.29055,0.986012,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,6.72717,3.60032,0.992035,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,8,3.93758,0.995452,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,9.51366,4.30465,0.997333,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,11.3137,4.70415,0.998373,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,13.4543,5.13904,0.998969,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,16,5.61255,0.999328,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,19.0273,6.12822,0.999553,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,20,6.28493,0.999601,0.99737,0.00222891,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,22.6274,6.68993,0.999698,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,26.9087,7.30189,0.999795,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,32,7.9687,0.999859,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,38.0546,8.69536,0.999903,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,45.2548,9.48735,0.999933,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,53.8174,10.3506,0.999953,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,64,11.2916,0.999967,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,76.1093,12.3174,0.999977,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,90.5097,13.4357,0.999984,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,107.635,14.655,0.999989,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,128,15.9844,0.999992,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,152.219,17.4338,0.999994,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,181.019,19.0142,0.999996,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,215.269,20.7374,0.999997,,,synthetic
+emccd,"EMCCD, g = 1",matched,0.25,2,6,256,22.6164,0.999998,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,0.25,1.44362,0.216127,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,0.297302,1.48337,0.25115,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,0.353553,1.53,0.290658,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,0.420448,1.58457,0.334787,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,0.5,1.64825,0.383506,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,0.594604,1.72234,0.436555,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,0.707107,1.80821,0.493384,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,0.840896,1.90737,0.553101,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,1,2.02135,0.614446,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,1.18921,2.15174,0.675805,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,1.41421,2.30011,0.735289,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,1.68179,2.46802,0.790886,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,2,2.65698,0.840689,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,2,2.65698,0.840689,0.842323,0.00162805,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,2.37841,2.86844,0.883169,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,2.82843,3.10382,0.917435,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,3.36359,3.36455,0.943406,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,4,3.65216,0.961818,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,4.75683,3.96836,0.974033,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,5,4.0649,0.976633,0.979606,0.00221774,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,5.65685,4.31512,0.981707,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,6.72717,4.69474,0.986414,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,8,5.10986,0.989385,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,9.51366,5.56348,0.991412,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,11.3137,6.05896,0.992926,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,13.4543,6.59998,0.994127,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,16,7.19061,0.995107,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,19.0273,7.83527,0.995916,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,20,8.03143,0.996122,0.994713,0.00224399,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,22.6274,8.5388,0.996587,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,26.9087,9.30648,0.997144,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,32,10.1441,0.997608,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,38.0546,11.0579,0.997995,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,45.2548,12.0548,0.998319,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,53.8174,13.1422,0.99859,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,64,14.3283,0.998816,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,76.1093,15.6221,0.999006,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,90.5097,17.0333,0.999166,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,107.635,18.5723,0.999299,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,128,20.2509,0.999411,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,152.219,22.0817,0.999505,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,181.019,24.0783,0.999584,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,215.269,26.2557,0.999651,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",gat,0.46875,1.25,1.75,256,28.6304,0.999706,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,0.25,1.35116,0.234625,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,0.297302,1.3926,0.272326,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,0.353553,1.44117,0.314732,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,0.420448,1.49795,0.361931,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,0.5,1.56416,0.41382,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,0.594604,1.64108,0.470029,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,0.707107,1.73013,0.529866,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,0.840896,1.83279,0.59226,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,1,1.95058,0.655748,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,1.18921,2.08506,0.7185,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,1.41421,2.23775,0.778428,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,1.68179,2.41015,0.833374,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,2,2.60366,0.881377,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,2,2.60366,0.881377,0.882835,0.00170635,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,2.37841,2.81963,0.920973,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,2.82843,3.05937,0.951473,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,3.36359,3.32424,0.973114,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,4,3.61568,0.987012,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,4.75683,3.93536,0.994898,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,5,4.03283,0.996328,0.996527,0.00228112,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,5.65685,4.28524,0.998706,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,6.72717,4.66763,1.00016,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,8,5.08522,1.0005,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,9.51366,5.54105,1.00045,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,11.3137,6.03851,1.00032,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,13.4543,6.58131,1.00021,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,16,7.17355,1.00014,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,19.0273,7.81967,1.0001,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,20,8.01623,1.00009,1.00128,0.00226905,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,22.6274,8.52453,1.00007,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,26.9087,9.29342,1.00005,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,32,10.1321,1.00003,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,38.0546,11.0469,1.00002,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,45.2548,12.0447,1.00002,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,53.8174,13.133,1.00001,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,64,14.3199,1.00001,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,76.1093,15.6144,1.00001,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,90.5097,17.0262,1,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,107.635,18.5659,1,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,128,20.245,1,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,152.219,22.0762,1,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,181.019,24.0733,1,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,215.269,26.2511,1,,,synthetic
+gaussian,"Gaussian marks, α = 1, σ_D = 0.5",matched,0.39375,1.25,1.75,256,28.6262,1,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,0.25,1.3643,0.128675,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,0.297302,1.38997,0.150684,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,0.353553,1.42021,0.17597,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,0.420448,1.45576,0.204835,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,0.5,1.49748,0.237542,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,0.594604,1.54633,0.274272,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,0.707107,1.60338,0.315097,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,0.840896,1.6698,0.359921,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,1,1.74687,0.408444,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,1.18921,1.83596,0.460109,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,1.41421,1.9385,0.51408,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,1.68179,2.05599,0.569237,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,2,2.18993,0.624221,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,2,2.18993,0.624221,0.621558,0.00145867,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,2.37841,2.34183,0.677524,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,2.82843,2.51318,0.727635,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,3.36359,2.70544,0.773221,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,4,2.92005,0.813311,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,4.75683,3.15847,0.847427,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,5,3.2317,0.856133,0.85758,0.00190972,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,5.65685,3.42225,0.875634,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,6.72717,3.71306,0.898454,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,8,4.03278,0.916706,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,9.51366,4.38355,0.931293,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,11.3137,4.76779,0.943036,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,13.4543,5.18825,0.952592,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,16,5.64797,0.960441,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,19.0273,6.15033,0.966934,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,20,6.30329,0.968588,0.967565,0.00217689,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,22.6274,6.69906,0.972327,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,26.9087,7.29823,0.976819,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,32,7.95232,0.980569,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,38.0546,8.66622,0.983703,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,45.2548,9.44527,0.986325,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,53.8174,10.2953,0.988521,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,64,11.2227,0.990362,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,76.1093,12.2345,0.991905,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,90.5097,13.3381,0.9932,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,107.635,14.542,0.994287,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,128,15.8551,0.995199,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,152.219,17.2873,0.995965,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,181.019,18.8494,0.996609,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,215.269,20.5531,0.99715,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",gat,0.765306,2.04082,6.66389,256,22.4112,0.997604,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,0.25,0.744248,0.236095,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,0.297302,0.77988,0.274498,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,0.353553,0.821648,0.31786,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,0.420448,0.870483,0.366338,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,0.5,0.927414,0.419904,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,0.594604,0.993559,0.478264,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,0.707107,1.07011,0.540788,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,0.840896,1.15833,0.606439,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,1,1.25947,0.673726,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,1.18921,1.37482,0.740708,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,1.41421,1.50559,0.805068,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,1.68179,1.65289,0.864285,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,2,1.81772,0.915909,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,2,1.81772,0.915909,0.917993,0.0018825,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,2.37841,2.00094,0.957923,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,2.82843,2.20331,0.989123,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,3.36359,2.42553,1.00942,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,4,2.66834,1.01995,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,4.75683,2.93267,1.02284,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,5,3.01287,1.02264,1.01881,0.00234825,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,5.65685,3.21973,1.0208,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,6.72717,3.53112,1.01645,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,8,3.86888,1.01176,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,9.51366,4.23543,1.00787,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,11.3137,4.63355,1.0051,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,13.4543,5.06628,1.00329,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,16,5.53695,1.00216,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,19.0273,6.04914,1.00145,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,20,6.20473,1.00129,1.00087,0.00226378,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,22.6274,6.60672,1.00098,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,26.9087,7.2139,1.00068,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,32,7.87525,1.00047,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,38.0546,8.59574,1.00032,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,45.2548,9.38079,1.00023,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,53.8174,10.2363,1.00016,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,64,11.1687,1.00011,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,76.1093,12.185,1.00008,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,90.5097,13.2928,1.00005,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,107.635,14.5005,1.00004,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,128,15.8171,1.00003,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,152.219,17.2525,1.00002,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,181.019,18.8175,1.00001,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,215.269,20.5238,1.00001,,,synthetic
+borel0.3,"afterpulsing, n = 0.3",matched,0.153061,2.04082,6.66389,256,22.3844,1.00001,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,0.25,1.2986,0.0636371,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,0.297302,1.31235,0.0750408,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,0.353553,1.32861,0.0883512,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,0.420448,1.34782,0.103834,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,0.5,1.37049,0.121769,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,0.594604,1.3972,0.142446,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,0.707107,1.42862,0.16615,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,0.840896,1.46552,0.193143,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,1,1.50876,0.223644,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,1.18921,1.5593,0.257799,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,1.41421,1.6182,0.295643,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,1.68179,1.68663,0.337068,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,2,1.76585,0.381783,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,2,1.76585,0.381783,0.380999,0.00132857,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,2.37841,1.85718,0.429286,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,2.82843,1.96203,0.478851,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,3.36359,2.08184,0.52954,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,4,2.21805,0.580254,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,4.75683,2.37213,0.629811,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,5,2.41998,0.643689,0.641231,0.00165666,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,5.65685,2.54554,0.67706,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,6.72717,2.73974,0.721009,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,8,2.95619,0.760926,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,9.51366,3.19644,0.796412,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,11.3137,3.46213,0.827398,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,13.4543,3.75503,0.854085,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,16,4.07715,0.876858,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,19.0273,4.4307,0.896179,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,20,4.53859,0.901166,0.901765,0.00206717,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,22.6274,4.81818,0.912521,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,26.9087,5.24236,0.926319,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,32,5.70632,0.937958,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,38.0546,6.21344,0.94777,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,45.2548,6.76748,0.956038,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,53.8174,7.37254,0.963002,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,64,8.03313,0.968867,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,76.1093,8.75417,0.973805,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,90.5097,9.54105,0.977962,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,107.635,10.3997,0.981461,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,128,11.3365,0.984405,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,152.219,12.3585,0.986882,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,181.019,13.4733,0.988966,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,215.269,14.6894,0.99072,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",gat,1.5,4,32,256,16.0159,0.992195,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,0.25,0.131775,0.173884,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,0.297302,0.156051,0.203885,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,0.353553,0.184658,0.238438,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,0.420448,0.218309,0.277991,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,0.5,0.257816,0.322931,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,0.594604,0.304089,0.373543,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,0.707107,0.358138,0.429938,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,0.840896,0.421069,0.491973,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,1,0.494069,0.559161,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,1.18921,0.578383,0.630571,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,1.41421,0.675285,0.704738,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,1.68179,0.786028,0.779615,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,2,0.911788,0.852583,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,2,0.911788,0.852583,0.852274,0.00212942,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,2.37841,1.0536,0.920575,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,2.82843,1.21229,0.980332,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,3.36359,1.38845,1.02882,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,4,1.58237,1.06376,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,4.75683,1.79416,1.08416,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,5,1.8584,1.08739,1.08427,0.002418,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,5.65685,2.02378,1.09074,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,6.72717,2.27124,1.08593,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,8,2.53686,1.07348,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,9.51366,2.82141,1.05762,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,11.3137,3.12626,1.04197,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,13.4543,3.45341,1.0289,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,16,3.80538,1.01922,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,19.0273,4.18506,1.01266,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,20,4.29986,1.01123,1.01314,0.00233297,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,22.6274,4.59554,1.0084,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,26.9087,5.04014,1.00566,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,32,5.52233,1.00386,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,38.0546,6.04582,1.00266,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,45.2548,6.6146,1.00185,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,53.8174,7.23299,1.00129,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,64,7.90564,1.0009,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,76.1093,8.63763,1.00063,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,90.5097,9.43447,1.00044,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,107.635,10.3022,1.00031,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,128,11.2472,1.00022,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,152.219,12.2767,1.00015,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,181.019,13.3985,1.00011,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,215.269,14.6209,1.00008,,,synthetic
+borel0.5,"afterpulsing, n = 0.5",matched,-0.5,4,32,256,15.9531,1.00005,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,0.25,1.29675,0.0684277,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,0.297302,1.31018,0.0807284,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,0.353553,1.32607,0.0951004,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,0.420448,1.34485,0.111837,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,0.5,1.36702,0.131252,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,0.594604,1.39317,0.153669,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,0.707107,1.42397,0.179413,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,0.840896,1.46017,0.208786,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,1,1.50265,0.242047,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,1.18921,1.55236,0.279375,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,1.41421,1.6104,0.320832,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,1.68179,1.67794,0.366314,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,2,1.75627,0.415502,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,2,1.75627,0.415502,0.414826,0.00115862,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,2.37841,1.84678,0.467824,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,2.82843,1.9509,0.522425,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,3.36359,2.07013,0.578167,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,4,2.20597,0.633679,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,4.75683,2.35996,0.68744,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,5,2.40783,0.702366,0.703307,0.00150406,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,5.65685,2.53356,0.737933,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,6.72717,2.72825,0.783821,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,8,2.94548,0.82412,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,9.51366,3.18674,0.858335,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,11.3137,3.45358,0.886499,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,13.4543,3.7477,0.909105,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,16,4.071,0.926951,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,19.0273,4.42565,0.940942,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,20,4.53383,0.944377,0.942967,0.00209255,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,22.6274,4.81409,0.951935,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,26.9087,5.23909,0.960641,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,32,5.70372,0.967605,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,38.0546,6.21139,0.973228,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,45.2548,6.76587,0.977804,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,53.8174,7.37128,0.98155,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,64,8.03215,0.984633,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,76.1093,8.7534,0.98718,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,90.5097,9.54046,0.98929,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,107.635,10.3992,0.991043,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,128,11.3361,0.992502,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,152.219,12.3582,0.993719,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,181.019,13.4731,0.994735,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,215.269,14.6892,0.995584,,,synthetic
+geometric,"geometric marks, θ = 0.4",gat,1.5,4,23.5,256,16.0157,0.996295,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,0.25,0.841663,0.104103,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,0.297302,0.858663,0.122499,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,0.353553,0.878742,0.143866,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,0.420448,0.902427,0.168574,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,0.5,0.930325,0.196995,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,0.594604,0.963129,0.229485,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,0.707107,1.00163,0.266352,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,0.840896,1.0467,0.30782,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,1,1.09933,0.353983,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,1.18921,1.16059,0.404744,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,1.41421,1.23165,0.459755,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,1.68179,1.31375,0.51836,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,2,1.40818,0.579542,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,2,1.40818,0.579542,0.577056,0.00142447,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,2.37841,1.51625,0.641909,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,2.82843,1.63927,0.703727,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,3.36359,1.7785,0.763019,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,4,1.93514,0.817738,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,4.75683,2.11029,0.866021,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,5,2.16425,0.878505,0.880161,0.00177094,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,5.65685,2.30497,0.906458,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,6.72717,2.52018,0.938345,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,8,2.75693,0.961818,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,9.51366,3.01635,0.977809,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,11.3137,3.29976,0.98782,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,13.4543,3.60878,0.993563,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,16,3.94536,0.996605,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,19.0273,4.31181,0.998133,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,20,4.42313,0.998408,1.00025,0.002237,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,22.6274,4.71073,0.9989,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,26.9087,5.14508,0.999309,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,32,5.61809,0.999548,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,38.0546,6.13331,0.999697,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,45.2548,6.69459,0.999795,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,53.8174,7.30616,0.99986,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,64,7.97262,0.999903,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,76.1093,8.69896,0.999933,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,90.5097,9.49064,0.999954,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,107.635,10.3536,0.999968,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,128,11.2944,0.999977,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,152.219,12.3199,0.999984,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,181.019,13.4381,0.999989,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,215.269,14.6571,0.999992,,,synthetic
+geometric,"geometric marks, θ = 0.4",matched,0.5625,4,23.5,256,15.9863,0.999995,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,0.25,1.8921,0.800444,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,0.297302,1.9139,0.808369,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,0.353553,1.93965,0.817409,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,0.420448,1.97001,0.827636,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,0.5,2.00575,0.839094,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,0.594604,2.04775,0.851778,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,0.707107,2.09701,0.865616,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,0.840896,2.15464,0.880447,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,1,2.22187,0.895999,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,1.18921,2.30005,0.911869,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,1.41421,2.39063,0.927522,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,1.68179,2.49514,0.942297,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,2,2.61521,0.955463,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,2,2.61521,0.955463,0.959064,0.00241478,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,2.37841,2.75245,0.966295,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,2.82843,2.90851,0.974204,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,3.36359,3.08504,0.97888,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,4,3.28366,0.980428,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,4.75683,3.50603,0.979432,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,5,3.57464,0.978806,0.981655,0.00253003,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,5.65685,3.75384,0.976882,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,6.72717,4.02898,0.973968,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,8,4.3335,0.971756,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,9.51366,4.66977,0.9709,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,11.3137,5.04044,0.971521,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,13.4543,5.44843,0.97331,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,16,5.89697,0.975782,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,19.0273,6.38953,0.978502,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,20,6.53993,0.979287,0.977277,0.00220543,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,22.6274,6.92991,0.981187,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,26.9087,7.52221,0.983692,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,32,8.17093,0.985956,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,38.0546,8.88095,0.987964,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,45.2548,9.65764,0.989723,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,53.8174,10.5068,0.99125,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,64,11.4349,0.992567,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,76.1093,12.4489,0.993697,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,90.5097,13.5564,0.994664,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,107.635,14.7656,0.995487,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,128,16.0858,0.996187,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,152.219,17.5268,0.996781,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,181.019,19.0995,0.997284,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,215.269,20.8156,0.99771,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",gat,0.75,2,6,256,22.6881,0.99807,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,0.25,1.61399,0.897938,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,0.297302,1.63756,0.909076,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,0.353553,1.66539,0.921767,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,0.420448,1.69821,0.936103,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,0.5,1.73685,0.952126,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,0.594604,1.78226,0.969802,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,0.707107,1.83553,0.988989,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,0.840896,1.89783,1.0094,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,1,1.9705,1.03056,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,1.18921,2.05498,1.05178,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,1.41421,2.15278,1.07212,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,1.68179,2.26553,1.09044,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,2,2.39484,1.10541,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,2,2.39484,1.10541,1.10439,0.00254329,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,2.37841,2.54234,1.11572,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,2.82843,2.70961,1.12023,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,3.36359,2.89811,1.11826,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,4,3.10924,1.10991,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,4.75683,3.34435,1.09618,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,5,3.41663,1.09149,1.09911,0.00283385,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,5.65685,3.60481,1.07897,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,6.72717,3.89214,1.0607,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,8,4.20815,1.04374,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,9.51366,4.55504,1.0298,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,11.3137,4.9354,1.01953,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,13.4543,5.35221,1.0126,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,16,5.80877,1.00818,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,19.0273,6.30866,1.00542,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,20,6.46105,1.00483,1.00859,0.00227652,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,22.6274,6.85574,1.00365,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,26.9087,7.45419,1.00249,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,32,8.10853,1.00172,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,38.0546,8.82372,1.00119,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,45.2548,9.60515,1.00083,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,53.8174,10.4587,1.00058,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,64,11.3908,1.0004,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,76.1093,12.4084,1.00028,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,90.5097,13.5192,1.0002,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,107.635,14.7316,1.00014,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,128,16.0546,1.0001,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,152.219,17.4982,1.00007,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,181.019,19.0732,1.00005,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,215.269,20.7916,1.00003,,,synthetic
+emccd-read,"EMCCD, g = 1, σ_r = 1.5",matched,0.25,2,6,256,22.6661,1.00002,,,synthetic

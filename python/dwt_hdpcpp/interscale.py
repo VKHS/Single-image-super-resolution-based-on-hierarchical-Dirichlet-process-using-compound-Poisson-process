@@ -48,7 +48,8 @@ import numpy as np
 from scipy.cluster.vq import kmeans2
 
 from .dwt import detail_analysis, detail_keys, detail_synthesis, wzp
-from .hdp import crt, dirichlet, sample_alpha, sample_gamma, sample_rows_log_categorical
+from .hdp import (crt, dirichlet, dirichlet_log, sample_alpha, sample_gamma, sample_gamma_weak_limit,
+                  sample_rows_log_categorical)
 
 LOG2PI = float(np.log(2.0 * np.pi))
 
@@ -143,6 +144,7 @@ class InterscaleConfig:
     af0: float = 2.0
     bf0: float = 0.5
     resample_hyper: bool = True
+    exact_hyper: bool = True        # concentrations before the weights (docs/11, Theorem 11); False: release 1.0
 
 
 @dataclass
@@ -306,13 +308,21 @@ def train_interscale(data, scale: int, cfg: InterscaleConfig, rng: np.random.Gen
         # ---- weights: tables, beta, group weights
         counts = np.zeros((G, K))
         np.add.at(counts, (g, z), 1.0)
-        mt = crt(rng, counts.astype(np.int64), alpha * beta[None, :])
-        beta = dirichlet(rng, gamma / K + mt.sum(axis=0))
-        for gg in range(G):
-            pis[gg] = dirichlet(rng, alpha * beta + counts[gg])
-        if cfg.resample_hyper:
-            alpha = sample_alpha(rng, alpha, counts.sum(axis=1), float(mt.sum()))
-            gamma = sample_gamma(rng, gamma, float(mt.sum()), float(np.count_nonzero(mt.sum(axis=0) > 0)))
+        mt = crt(rng, counts, alpha * beta[None, :])
+        if cfg.exact_hyper:
+            if cfg.resample_hyper:
+                gamma = sample_gamma_weak_limit(rng, gamma, mt.sum(axis=0))
+                alpha = sample_alpha(rng, alpha, counts.sum(axis=1), float(mt.sum()))
+            beta = dirichlet_log(rng, gamma / K + mt.sum(axis=0))
+            for gg in range(G):
+                pis[gg] = dirichlet_log(rng, alpha * beta + counts[gg])
+        else:
+            beta = dirichlet(rng, gamma / K + mt.sum(axis=0))
+            for gg in range(G):
+                pis[gg] = dirichlet(rng, alpha * beta + counts[gg])
+            if cfg.resample_hyper:
+                alpha = sample_alpha(rng, alpha, counts.sum(axis=1), float(mt.sum()))
+                gamma = sample_gamma(rng, gamma, float(mt.sum()), float(np.count_nonzero(mt.sum(axis=0) > 0)))
         trace["n_states"].append(int(np.unique(z).size))
         trace["alpha"].append(alpha)
         trace["gamma"].append(gamma)

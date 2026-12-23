@@ -1,14 +1,22 @@
 function [Y, rho] = hc_upscale(model, X, opts)
 %HC_UPSCALE HR estimate of the LR image X (float, not rounded), see model.py.
 %   opts.details (default true), opts.post_sigma (default model.post_sigma),
-%   opts.noise_a / opts.noise_sigma_r (compound-Poisson denoising, default off).
+%   opts.noise_a / opts.noise_sigma_r (compound-Poisson denoising, default off),
+%   opts.noise_law (law of hc_compound_noise: matched transform) or opts.noise = 'auto' (hc_estimate_noise),
+%   opts.gains = 'two-scales' (default, the method), 'three-scales' or 'calibrated', see hc_validated_gains.
 if nargin < 3, opts = struct(); end
 if ~isfield(opts, 'details'), opts.details = true; end
 if ~isfield(opts, 'post_sigma'), opts.post_sigma = double(model.post_sigma); end
 s = model.scale;
 X = double(X);
 [R0, C0] = size(X);
-if isfield(opts, 'noise_a') && opts.noise_a > 0
+if isfield(opts, 'noise') && ischar(opts.noise) && strcmp(opts.noise, 'auto')
+    e = hc_estimate_noise(X);
+    if e.a <= 0, e.a = 1e-3 * max(e.sigma_r, 1e-3); end
+    X = hc_denoise(X, model.bank, s, e.a, e.sigma_r);
+elseif isfield(opts, 'noise_law')
+    X = hc_denoise(X, model.bank, s, opts.noise_law);
+elseif isfield(opts, 'noise_a') && opts.noise_a > 0
     sr = 0; if isfield(opts, 'noise_sigma_r'), sr = opts.noise_sigma_r; end
     X = hc_denoise(X, model.bank, s, opts.noise_a, sr);
 end
@@ -21,17 +29,8 @@ if opts.details && model.has_details
     nk = numel(det);
     rho = ones(nk, 1);
     if double(model.self_validation)
-        C1 = hc_coarse_of(Xp, model.h, s);
-        T1 = hc_fit_detail_targets(Xp - hc_wzp(C1, model.h, s), model.bank, s, 10);
-        P1 = hc_interscale_predict(model, C1);
-        for q = 1:nk
-            den = sum(P1{q}(:) .^ 2);
-            if den > 0
-                rho(q) = min(max(sum(P1{q}(:) .* T1{q}(:)) / den, 0), 1);
-            else
-                rho(q) = 0;
-            end
-        end
+        gains = 'two-scales'; if isfield(opts, 'gains'), gains = opts.gains; end
+        rho = hc_validated_gains(model, Xp, gains);
     end
     for q = 1:nk
         det{q} = rho(q) * det{q};

@@ -1,12 +1,12 @@
-scenario,title,checks,held,seconds
-S1,Homogeneous Poisson process,9,9,0.0377366
-S2,Inhomogeneous Poisson process,7,7,0.0750361
-S3,Spatial Poisson process and photon-limited imaging,5,5,0.0390537
-S4,"Superposition, thinning and marking",12,12,0.130126
-S5,Compound Poisson process and its mark families,36,36,0.130818
-S6,Mixed Poisson laws and Cox processes,9,9,0.111616
-S7,Shot noise (filtered Poisson process),9,9,0.0967519
-S8,Lévy view: gamma process and Dirichlet process,10,10,3.63409
-S9,Hawkes self-exciting process,10,10,0.226985
-S10,Discrete renewal processes: the steps of the HDP-CPP,17,17,0.933836
-S11,Image-formation noise models and their variance stabilisation,22,22,1.14528
+scenario,title,checks,held,seconds,data_tag
+S1,Homogeneous Poisson process,9,9,0.0377366,synthetic
+S2,Inhomogeneous Poisson process,7,7,0.0750361,synthetic
+S3,Spatial Poisson process and photon-limited imaging,5,5,0.0390537,mixed
+S4,"Superposition, thinning and marking",12,12,0.130126,synthetic
+S5,Compound Poisson process and its mark families,36,36,0.130818,synthetic
+S6,Mixed Poisson laws and Cox processes,9,9,0.111616,synthetic
+S7,Shot noise (filtered Poisson process),9,9,0.0967519,synthetic
+S8,Lévy view: gamma process and Dirichlet process,10,10,3.63409,synthetic
+S9,Hawkes self-exciting process,10,10,0.226985,synthetic
+S10,Discrete renewal processes: the steps of the HDP-CPP,17,17,0.933836,synthetic
+S11,Image-formation noise models and their variance stabilisation,22,22,1.14528,synthetic

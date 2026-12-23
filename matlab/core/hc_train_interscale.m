@@ -65,9 +65,16 @@ for it = 0:cfg.sweeps - 1
     counts = zeros(G, K);
     for gg = 1:G, counts(gg, :) = accumarray(z(g == gg), 1, [K 1])'; end
     mt = hc_crt(counts, alpha * repmat(beta, G, 1));
-    beta = hc_rand_dirichlet(gamma / K + sum(mt, 1));
-    for gg = 1:G, pis(gg, :) = hc_rand_dirichlet(alpha * beta + counts(gg, :)); end
-    [alpha, gamma] = hc_sample_concentrations(alpha, gamma, counts, mt);
+    if cfg.exact_hyper                                   % concentrations before the weights (docs/11, Theorem 11)
+        gamma = hc_sample_gamma_weak_limit(gamma, sum(mt, 1));
+        alpha = hc_sample_concentrations(alpha, 1, counts, mt);
+        beta = hc_rand_dirichlet_log(gamma / K + sum(mt, 1));
+        for gg = 1:G, pis(gg, :) = hc_rand_dirichlet_log(alpha * beta + counts(gg, :)); end
+    else                                                 % release 1.0
+        beta = hc_rand_dirichlet(gamma / K + sum(mt, 1));
+        for gg = 1:G, pis(gg, :) = hc_rand_dirichlet(alpha * beta + counts(gg, :)); end
+        [alpha, gamma] = hc_sample_concentrations(alpha, gamma, counts, mt);
+    end
     if it >= cfg.burn_in && mod(it - cfg.burn_in, keep_every) == 0 && S < cfg.keep
         S = S + 1;
         ism.is_pi0(S, :) = pis(1, :); ism.is_m(S, :, :) = reshape(m, 1, K, d);

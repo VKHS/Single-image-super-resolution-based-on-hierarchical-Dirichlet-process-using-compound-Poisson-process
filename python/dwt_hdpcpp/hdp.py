@@ -65,15 +65,15 @@ def crt(rng: np.random.Generator, counts: np.ndarray, conc: np.ndarray) -> np.nd
     self-transition counts of the semi-Markov sampler are large).
     """
     from scipy.special import digamma
-    counts = np.asarray(counts, dtype=np.int64)
+    counts = np.asarray(counts, dtype=np.float64)
     shape = counts.shape
     full = counts.ravel()
     c = np.broadcast_to(np.asarray(conc, dtype=np.float64), shape).ravel()
-    reps = np.minimum(full, CRT_EXACT)
+    reps = np.minimum(full, CRT_EXACT).astype(np.int64)
     total = int(reps.sum())
     m = np.zeros(full.size)
     if total > 0:
-        cvec = np.repeat(c, reps)
+        cvec = np.maximum(np.repeat(c, reps), 1e-300)
         starts = np.repeat(np.cumsum(reps) - reps, reps)
         ivec = np.arange(total) - starts
         p = cvec / (cvec + ivec)
@@ -85,6 +85,36 @@ def crt(rng: np.random.Generator, counts: np.ndarray, conc: np.ndarray) -> np.nd
         lam = cb * (digamma(cb + full[big]) - digamma(cb + CRT_EXACT))
         m[big] += rng.poisson(np.maximum(lam, 0.0))
     return m.reshape(shape)
+
+
+def log_gamma_variate(rng: np.random.Generator, a) -> np.ndarray:
+    """Logarithm of a Gamma(a, 1) variate, G(a) = G(a + 1) U^(1/a).
+
+    For a shape a << 1 the variate itself underflows (its median is about 2^(-1/a)); its logarithm does not.
+    """
+    a = np.maximum(np.asarray(a, dtype=np.float64), 1e-290)
+    return np.log(rng.gamma(a + 1.0)) + np.log1p(-rng.random(a.shape)) / a
+
+
+def dirichlet_log(rng: np.random.Generator, conc: np.ndarray) -> np.ndarray:
+    """Dirichlet draw from log-gamma variates: exact for any concentration > 0."""
+    g = log_gamma_variate(rng, conc)
+    p = np.exp(g - g.max())
+    return p / p.sum()
+
+
+def neg_log_beta(rng: np.random.Generator, a: float, b: float) -> float:
+    """-log w for w ~ Beta(a, b), without underflow for small a or large b."""
+    x, y = float(log_gamma_variate(rng, a)), float(log_gamma_variate(rng, b))
+    return float(np.logaddexp(x, y) - x)
+
+
+def poisson_variate(rng: np.random.Generator, mu) -> np.ndarray:
+    """Poisson variates of any mean (as floats); the normal limit beyond 1e15, where the relative spread is 3e-8."""
+    mu = np.asarray(mu, dtype=np.float64)
+    big = mu > 1e15
+    out = rng.poisson(np.where(big, 0.0, mu)).astype(np.float64)
+    return np.where(big, np.floor(mu + np.sqrt(mu) * rng.standard_normal(mu.shape)), out) if np.any(big) else out
 
 
 def sample_alpha(rng: np.random.Generator, alpha: float, n_rest: np.ndarray, m_total: float,
@@ -110,6 +140,20 @@ def sample_gamma(rng: np.random.Generator, gamma: float, m_total: float, k_bar: 
     pi_eta = odds / (1.0 + odds)
     shape = a + k_bar - (0.0 if rng.random() < pi_eta else 1.0)
     return float(rng.gamma(max(shape, 1e-3)) / rate)
+
+
+def sample_gamma_weak_limit(rng: np.random.Generator, gamma: float, m_k: np.ndarray, a: float = 1.0,
+                            b: float = 1.0) -> float:
+    """gamma | table counts m_k of the K atoms under beta ~ Dir(gamma/K, .., gamma/K), beta integrated out.
+
+    The likelihood Gamma(gamma) / Gamma(gamma + M) prod_k Gamma(gamma/K + m_k) / Gamma(gamma/K) is that of
+    second-level tables m'_k ~ CRT(m_k, gamma/K) and of w ~ Beta(gamma, M): given both it is proportional to
+    gamma^(sum m'_k) w^gamma, so gamma ~ Gamma(a + sum m'_k, b - log w).  (Release 1.0 used the number of
+    occupied atoms in place of sum m'_k, which is the limit K -> infinity.)
+    """
+    m_k = np.asarray(m_k, dtype=np.float64)
+    tables = float(crt(rng, m_k, np.full(m_k.shape, gamma / m_k.size)).sum())
+    return float(rng.gamma(a + tables) / (b + neg_log_beta(rng, gamma, float(m_k.sum()))))
 
 
 def dirichlet(rng: np.random.Generator, conc: np.ndarray) -> np.ndarray:
