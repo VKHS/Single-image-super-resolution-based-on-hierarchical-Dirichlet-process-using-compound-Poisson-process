@@ -370,7 +370,7 @@ def step_tables() -> dict[str, str]:
                                  [[f"`{s.name}`", s.what, "<br>".join(f"`{m.removeprefix('results/')}`" for m in s.makes), ", ".join(s.needs), f"{s.minutes:.1f}"]
                                   for s in reproduce.STEPS if s.level == level])
         done = [s for s in reproduce.STEPS if reproduce.LEVELS.index(s.level) <= reproduce.LEVELS.index(level)]
-        files = {f for s in done for f in reproduce.published(s)}
+        files = {f for s in done for f in reproduce.published(s) if f not in s.timing}
         sums.append([f"`{level}`", str(len(done)), str(len(files)), ", ".join(sorted({b for s in done for b in s.needs}, key=reproduce.BANKS.index)) or "nothing",
                      f"{sum(s.minutes for s in done):.0f}"])
     T["levels"] = md(["Level", "Steps", "Files compared", "Fetches", "Minutes of computing"], sums)

@@ -78,6 +78,7 @@ jobs:
           text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
           part = re.search(rf"^## {re.escape(tag.lstrip('v'))}\b.*?\n(.*?)(?=^## |\Z)", text, re.S | re.M).group(1)
           part = re.sub(r"\]\((?!https?://|#)", f"](https://github.com/{repo}/blob/{tag}/", part)          # links into the repository
+          part = re.sub(r"(?<=\S)\n(?=\S)(?!\* )", " ", re.sub(r"\n +(?=\S)", "\n", part))   # a release shows every line break
           pathlib.Path("notes.md").write_text(part.strip() + "\n", encoding="utf-8")
           EOF
           cp reproduction/REPORT.md reproduction_report.md

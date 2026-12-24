@@ -19,7 +19,7 @@ The last argument of `git clone` gives the folder a short name; the long one can
 |---|---|---|---|---|
 | `quick` | 5 | 102 | nothing | 1 |
 | `standard` | 32 | 135 | T91, Set5, Set14, B100, U100 | 63 |
-| `full` | 61 | 220 | T91, Set5, Set14, B100, U100 | 418 |
+| `full` | 61 | 218 | T91, Set5, Set14, B100, U100 | 418 |
 <!-- END:levels -->
 
 *Each level contains the one above. Minutes: sum over the steps on a GitHub machine with x86-64 and four threads, which runs four steps at a time and finishes the full level in 1 h 48 min; the ARM machine needs 57 min. `--jobs` sets
@@ -88,7 +88,7 @@ All 61 steps ran on four machines of GitHub on 24 December 2026, with the packag
 | C compiler | gcc 13.3 | gcc 13.3 | Apple clang 17 | gcc 15.2 (MinGW) |
 | time for the 61 steps | 108 min | 57 min | 133 min | 96 min |
 
-**No file differs.** 218 files with 1.6 million numbers are compared. Most of them are the same to the last digit; in the others the largest deviation of a number is 10% of the tolerance. The published
+**No file differs.** 218 files with 1.6 million numbers are compared. Most of them are the same to the last digit; in the others the largest deviation of a number is 10 % of the tolerance. The published
 files come from a fifth machine, an Intel Xeon with OpenBLAS for AVX2. The five differ in the compiler, in the mathematical library or in the instructions of the linear algebra, and so in the order in which every long sum is added.
 
 The complete list, file by file, is in [reproduction_report.md](reproduction_report.md). `python reproduce.py --combine linux/report.json mac/report.json` makes such a table from the reports of

@@ -9,7 +9,7 @@ the noise estimate that the first run on macOS had asked for ([Sect. 13.4](13_re
 | identical | 184 | 173 | 169 | 178 |
 | equal | 34 | 45 | 49 | 40 |
 | DIFFERENT | 0 | 0 | 0 | 0 |
-| largest deviation of an equal file | 10% of its tolerance | 10% of its tolerance | 10% of its tolerance | 10% of its tolerance |
+| largest deviation of an equal file | 10 % of its tolerance | 10 % of its tolerance | 10 % of its tolerance | 10 % of its tolerance |
 | numbers compared | 1,621,271 | 1,621,271 | 1,621,271 | 1,621,271 |
 | system | Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 | Linux-7.0.0-1020-azure-aarch64-with-glibc2.39 | macOS-15.8.3-arm64-arm-64bit-Mach-O | Windows-2025Server-10.0.26100-SP0 |
 | C compiler | cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 | Apple clang version 17.0.0 (clang-1700.0.13.5) | cc (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0 |
@@ -47,13 +47,13 @@ the noise estimate that the first run on macOS had asked for ([Sect. 13.4](13_re
 | `prior` | `results/prior_vs_bank_size.csv` | 924 | identical | identical | identical | identical |
 | `poisson-filter` | `results/poisson/durations_filter.csv` | 1,268 | identical | identical | identical | identical |
 | `train-ideal-x2` | `models/hdpcpp_ideal_x2.npz` | 17,246 | equal | equal | equal | equal |
-|  | `models/filter_learning_ideal_x2.npz` | 113,332 | equal (10% of the tolerance) | equal (10% of the tolerance) | equal (10% of the tolerance) | equal (10% of the tolerance) |
+|  | `models/filter_learning_ideal_x2.npz` | 113,332 | equal (10 % of the tolerance) | equal (10 % of the tolerance) | equal (10 % of the tolerance) | equal (10 % of the tolerance) |
 | `train-bicubic-x2` | `models/hdpcpp_bicubic_x2.npz` | 17,246 | equal | equal | equal | equal |
-|  | `models/filter_learning_bicubic_x2.npz` | 113,332 | equal (10% of the tolerance) | equal (10% of the tolerance) | equal (10% of the tolerance) | equal (10% of the tolerance) |
+|  | `models/filter_learning_bicubic_x2.npz` | 113,332 | equal (10 % of the tolerance) | equal (10 % of the tolerance) | equal (10 % of the tolerance) | equal (10 % of the tolerance) |
 | `train-ideal-x3` | `models/hdpcpp_ideal_x3.npz` | 34,541 | equal | equal | equal | equal |
-|  | `models/filter_learning_ideal_x3.npz` | 113,709 | equal (8% of the tolerance) | equal (8% of the tolerance) | equal (8% of the tolerance) | equal (8% of the tolerance) |
+|  | `models/filter_learning_ideal_x3.npz` | 113,709 | equal (8 % of the tolerance) | equal (8 % of the tolerance) | equal (8 % of the tolerance) | equal (8 % of the tolerance) |
 | `train-bicubic-x3` | `models/hdpcpp_bicubic_x3.npz` | 34,541 | equal | equal | equal | equal |
-|  | `models/filter_learning_bicubic_x3.npz` | 113,709 | equal (8% of the tolerance) | equal (8% of the tolerance) | equal (8% of the tolerance) | equal (8% of the tolerance) |
+|  | `models/filter_learning_bicubic_x3.npz` | 113,709 | equal (8 % of the tolerance) | equal (8 % of the tolerance) | equal (8 % of the tolerance) | equal (8 % of the tolerance) |
 | `train-synthetic` | `models/hdpcpp_syn_*.npz`, 4 files | 103,574 | 4 equal | 4 equal | 4 equal | 4 equal |
 | `transfer` | `results/synthetic/e10_transfer_to_real_images.csv` | 11,424 | equal | equal | equal | equal |
 | `e00` | `results/synthetic/e00_covariance.csv` | 630 | identical | identical | identical | identical |
@@ -84,7 +84,7 @@ the noise estimate that the first run on macOS had asked for ([Sect. 13.4](13_re
 | `e06-spectrum` | `results/synthetic/e06_t91_spectrum_real.csv` | 60 | identical | equal | equal | equal |
 | `e07-learning` | `results/synthetic/e07_learning_curves.csv` | 147,000 | equal | equal | equal | equal |
 | `e07-theory` | `results/synthetic/e07_learning_rates.csv` | 54 | identical | identical | identical | identical |
-| `e07-weights` | `results/synthetic/e07_pair_weights_real.csv` | 512 | equal (1% of the tolerance) | equal (1% of the tolerance) | equal (1% of the tolerance) | equal (1% of the tolerance) |
+| `e07-weights` | `results/synthetic/e07_pair_weights_real.csv` | 512 | equal (1 % of the tolerance) | equal (1 % of the tolerance) | equal (1 % of the tolerance) | equal (1 % of the tolerance) |
 | `e07-gallery` | `results/synthetic/e07_gallery_rate_real.csv` | 616 | equal | equal | equal | equal |
 | `e08` | `results/synthetic/e08_gaussian_twins.csv` | 5,760 | identical | identical | identical | identical |
 | `e09-estimation` | `results/synthetic/e09_noise_estimation.csv` | 18,000 | identical | equal | equal | equal |

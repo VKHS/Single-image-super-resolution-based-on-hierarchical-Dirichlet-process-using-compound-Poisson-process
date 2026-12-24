@@ -116,7 +116,7 @@ def test_reports_of_several_machines(rep, tmp_path):
     n = len(models)
     assert text.startswith("|  | Linux x86-64 | macOS ARM |")
     assert f"| identical | {n} | {n - 1} |" in text and "| equal | 0 | 1 |" in text and "| DIFFERENT | 0 | 0 |" in text
-    assert f"| `matlab-files` | `models/*.mat`, {n} files | {10 * n} | {n} identical | {n - 1} identical, 1 equal (25% of the tolerance) |" in text
+    assert f"| `matlab-files` | `models/*.mat`, {n} files | {10 * n} | {n} identical | {n - 1} identical, 1 equal (25 % of the tolerance) |" in text
     assert "`benchmarks`" not in text and "All with Python 3.13.0, numpy 2.5.3" in text
     assert rep.combine([f"old laptop={files[0]}"]).startswith("|  | old laptop |")
 

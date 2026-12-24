@@ -277,7 +277,7 @@ def compare_images(new: Path, ref: Path, name: str) -> Result:
     drawing = name.startswith("docs/")
     r = float(d.mean() / FIGURE_GREY) if drawing else float("inf")
     return Result(name, "equal" if r <= 1 else "DIFFERENT",
-                  worst=f"mean difference {d.mean():.3g} grey levels, largest {d.max()}, {np.mean(d.any(-1)):.2%} of the pixels", ratio=r)
+                  worst=f"mean difference {d.mean():.3g} grey levels, largest {d.max()}, {100 * np.mean(d.any(-1)):.2f} % of the pixels", ratio=r)
 
 
 def compare(new: Path, ref: Path, name: str, timing: bool = False) -> Result:
@@ -512,7 +512,7 @@ def combine(files: list[str]) -> str:
         for s in order:
             n = sum(r.status == s for r in results)
             if n:
-                words.append((f"{n} " if len(results) > 1 else "") + s + (f" ({worst:.0%} of the tolerance)" if s == "equal" and worst >= 0.01 else ""))
+                words.append((f"{n} " if len(results) > 1 else "") + s + (f" ({100 * worst:.0f} % of the tolerance)" if s == "equal" and worst >= 0.01 else ""))
         return ", ".join(words)
 
     def line(*cells) -> str:
@@ -522,7 +522,7 @@ def combine(files: list[str]) -> str:
     versions = [f"Python {e['python']}, " + ", ".join(f"{p} {e[p]}" for p in ("numpy", "scipy", "pillow", "matplotlib")) for e in env]
     lines = [line("", *names), line("---", *["---"] * len(names))]
     lines += [line(s, *(sum(q.status == s for q in f) for f in compared)) for s in order if s != "missing" or any(q.status == s for f in compared for q in f)]
-    lines += [line("largest deviation of an equal file", *(f"{max((q.ratio for q in f if q.status == 'equal'), default=0.0):.0%} of its tolerance" for f in compared)),
+    lines += [line("largest deviation of an equal file", *(f"{100 * max((q.ratio for q in f if q.status == 'equal'), default=0.0):.0f} % of its tolerance" for f in compared)),
               line("numbers compared", *(f"{sum(q.values for q in f):,}" for f in compared)),
               line("system", *(e["system"] for e in env)), line("C compiler", *(e["compiler"] or "none" for e in env))]
     lines += [line("versions", *versions)] if len(set(versions)) > 1 else []
