@@ -5,8 +5,8 @@
 **Reproducible with one command.** `python reproduce.py` recomputes the published numbers, models and figures in a copy of the repository and compares
 them value by value with the published files ([chapter 13](docs/13_reproducibility.md)). The versions are pinned with checksums
 (`requirements-lock.txt`), the 310 fetched images are checked by SHA-256, the figures no longer depend on the fonts and settings of the machine,
-and there is a container (`Dockerfile`). GitHub runs the tests on Linux, ARM, macOS and Windows with every push, and all levels of the reproduction with
-every release.
+and there is a container (`Dockerfile`). GitHub runs the tests on Linux, ARM, macOS and Windows with every push, the standard level of the reproduction with every
+change of the code, and the full level with every release.
 
 **Easier to try and to reuse.**
 

@@ -25,6 +25,9 @@ is tested with GNU Octave: `octave --eval "cd matlab/tests; run_all_tests"`.
   No number in a table is typed by hand. Then read the sentences around the table again.
 * **New data, tables or figures** get a tag in [`data/TAGS.csv`](data/TAGS.csv): `synthetic`, `real`, `real+synthetic-noise` or `mixed`.
 * **The page of the browser demo** is built: change `web/page.html` or `web/engine.js`, then run `python web/build.py`.
+* **A pull request** starts the tests on four systems and, if it touches the code or the results, the standard level of `reproduce.py`.
+* **A release** begins with a tag such as `v1.2.0`, set with git or on the page *Releases*. It starts the full level, about two hours. If nothing differs, the
+  release gets its part of the [change log](CHANGELOG.md), the package and the report.
 
 ## Where to add what
 

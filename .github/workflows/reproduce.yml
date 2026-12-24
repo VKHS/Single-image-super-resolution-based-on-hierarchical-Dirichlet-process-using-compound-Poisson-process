@@ -1,5 +1,6 @@
-# Recompute the published results on a GitHub machine: by hand (Actions, reproduce, Run workflow) and for every release tag.
-# A release appears when the full level has found no difference.
+# Recompute the published results on a GitHub machine: the standard level for every change of the code or of the results, the full level for
+# every release, any level by hand (Actions, reproduce, Run workflow).
+# A release gets its part of CHANGELOG.md, the package and the report when the full level has found no difference.
 name: reproduce
 on:
   workflow_dispatch:
@@ -15,13 +16,20 @@ on:
         options: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest, windows-latest]
         default: ubuntu-24.04
   push:
+    branches: [main]
     tags: ["v*"]
+    paths: [reproduce.py, requirements-lock.txt, "python/**", "models/**", "results/**", "data/**", .github/workflows/reproduce.yml]      # not looked at for tags
+  pull_request:
+    paths: [reproduce.py, requirements-lock.txt, "python/**", "models/**", "results/**", "data/**", .github/workflows/reproduce.yml]
 permissions:
   contents: read
+concurrency:
+  group: reproduce-${{ github.ref }}-${{ inputs.level }}-${{ inputs.system }}
+  cancel-in-progress: true
 
 jobs:
   reproduce:
-    name: Level ${{ inputs.level || 'full' }}, ${{ inputs.system || 'ubuntu-24.04' }}
+    name: Level ${{ inputs.level || (startsWith(github.ref, 'refs/tags/') && 'full') || 'standard' }}, ${{ inputs.system || 'ubuntu-24.04' }}
     runs-on: ${{ inputs.system || 'ubuntu-24.04' }}
     timeout-minutes: 355
     defaults:
@@ -36,7 +44,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install -r requirements-lock.txt
-      - run: python reproduce.py --level ${{ inputs.level || 'full' }}
+      - run: python reproduce.py --level ${{ inputs.level || (startsWith(github.ref, 'refs/tags/') && 'full') || 'standard' }}
       - name: Report
         if: success() || failure()
         run: tee -a "$GITHUB_STEP_SUMMARY" < reproduced/REPORT.md
@@ -82,4 +90,9 @@ jobs:
           pathlib.Path("notes.md").write_text(part.strip() + "\n", encoding="utf-8")
           EOF
           cp reproduction/REPORT.md reproduction_report.md
-          gh release create "$GITHUB_REF_NAME" --title "Release ${GITHUB_REF_NAME#v}" --notes-file notes.md dist/*.whl reproduction_report.md
+          if gh release view "$GITHUB_REF_NAME" > release.txt 2>&1; then          # the release was made on the web page: add what is missing
+            [ -n "$(gh release view "$GITHUB_REF_NAME" --json body --jq .body)" ] || gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
+            gh release upload "$GITHUB_REF_NAME" dist/*.whl reproduction_report.md --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" --title "Release ${GITHUB_REF_NAME#v}" --notes-file notes.md dist/*.whl reproduction_report.md
+          fi

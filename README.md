@@ -200,8 +200,9 @@ describes photon-limited image noise, which the method removes in the learned wa
   code, 245 Python tests including end-to-end smoke tests, and a MATLAB/Octave suite with a smoke
   test and 180 parity checks against Python (HR images agree to 2.3e-13 grey levels).
 * **Reproducible:** [`reproduce.py`](reproduce.py) computes every table, model and figure again and compares
-  it with the published one ([chapter 13](docs/13_reproducibility.md)); GitHub does so for every release,
-  and runs the tests on Linux, macOS and Windows for every change.
+  it with the published one ([chapter 13](docs/13_reproducibility.md)). GitHub does so for every release. For every
+  change of the code it computes the main tables and all studies without training again, and runs the
+  tests on Linux, macOS and Windows.
 
 ## Results measured in this repository
 

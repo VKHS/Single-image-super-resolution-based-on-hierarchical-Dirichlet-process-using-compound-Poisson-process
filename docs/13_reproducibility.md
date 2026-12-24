@@ -92,7 +92,8 @@ All 61 steps ran on four machines of GitHub on 24 December 2026, with the packag
 files come from a fifth machine, an Intel Xeon with OpenBLAS for AVX2. The five differ in the compiler, in the mathematical library or in the instructions of the linear algebra, and so in the order in which every long sum is added.
 
 The complete list, file by file, is in [reproduction_report.md](reproduction_report.md). `python reproduce.py --combine linux/report.json mac/report.json` makes such a table from the reports of
-several machines. The quick level also agrees with Python 3.9 and the oldest packages that are supported, and with Python 3.14 and the newest; GitHub tests that with every push.
+several machines. The quick level also agrees with Python 3.9 and the oldest packages that are supported, and with Python 3.14 and the newest; GitHub tests that with every push, the standard level
+with every change of the code and the full level with every release.
 
 **What the first runs found.** With the code of release 1.1 the same steps gave other numbers in 1 of the 59 tables on another x86-64 machine with Linux, in 9 on Windows and in 10 on ARM and macOS. They were
 equally valid draws from the same distributions, but not the published ones. A sampler decides millions of times by comparing two numbers. If both carry an error of 10⁻¹⁶, practically no
