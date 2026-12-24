@@ -77,19 +77,21 @@ can differ in the 16th digit. The samplers make discrete choices, so such a diff
 
 ## 13.4 Where it was checked
 
-All 61 steps ran on four machines of GitHub on 24 December 2026, with the packages of `requirements-lock.txt`, from a copy that did not contain the results:
+All 61 steps ran on five machines of GitHub on 24 December 2026, with the packages of `requirements-lock.txt`, from a copy that did not contain the results. The four steps that
+use the noise estimate ran a second time, after the last of the corrections below.
 
-|  | Linux x86-64 | Linux ARM | macOS ARM | Windows x86-64 |
-|---|---|---|---|---|
-| identical files | 184 | 173 | 169 | 178 |
-| equal up to rounding | 34 | 45 | 49 | 40 |
-| **different** | **0** | **0** | **0** | **0** |
-| linear algebra | OpenBLAS, AVX-512 | OpenBLAS, Neoverse V2 | Accelerate | OpenBLAS, AVX-512 |
-| C compiler | gcc 13.3 | gcc 13.3 | Apple clang 17 | gcc 15.2 (MinGW) |
-| time for the 61 steps | 108 min | 57 min | 133 min | 96 min |
+|  | Linux x86-64 | Linux x86-64, SSE only | Linux ARM | macOS ARM | Windows x86-64 |
+|---|---|---|---|---|---|
+| identical files | 184 | 178 | 173 | 169 | 178 |
+| equal up to rounding | 34 | 40 | 45 | 49 | 40 |
+| **different** | **0** | **0** | **0** | **0** | **0** |
+| linear algebra | OpenBLAS, AVX-512 | OpenBLAS, SSE4.2 | OpenBLAS, Neoverse V2 | Accelerate | OpenBLAS, AVX-512 |
+| C compiler | gcc 13.3 | gcc 13.3 | gcc 13.3 | Apple clang 17 | gcc 15.2 (MinGW) |
+| time for the 61 steps | 108 min | 181 min | 57 min | 133 min | 96 min |
 
 **No file differs.** 218 files with 1.6 million numbers are compared. Most of them are the same to the last digit; in the others the largest deviation of a number is 10 % of the tolerance. The published
-files come from a fifth machine, an Intel Xeon with OpenBLAS for AVX2. The five differ in the compiler, in the mathematical library or in the instructions of the linear algebra, and so in the order in which every long sum is added.
+files come from a sixth machine, an Intel Xeon with OpenBLAS for AVX2. The machines differ in the compiler, in the mathematical library or in the instructions of the linear algebra, and so in the order in which every long sum is
+added. In the column "SSE only" the linear algebra was restricted to the instructions of a processor of 2008.
 
 The complete list, file by file, is in [reproduction_report.md](reproduction_report.md). `python reproduce.py --combine linux/report.json mac/report.json` makes such a table from the reports of
 several machines. The quick level also agrees with Python 3.9 and the oldest packages that are supported, and with Python 3.14 and the newest; GitHub tests that with every push, the standard level
@@ -103,7 +105,7 @@ decision changes. The runs parted at three places where the error was much large
 |---|---|---|---|
 | accept-reject tests for gamma and Poisson variates, whose parameters reach 10²⁰⁰ in the exact update | as large as the parameter times 10⁻¹⁶ | two machines parted after 1,000 to 8,000 sweeps | the tests are written without differences of large numbers; twelve chains of a million sweeps stay together to nine digits, with an artificial error in the last digit of every logarithm, exponential and log-gamma |
 | end of the least-squares fit of a training pair: "is the squared error smaller?" | 10⁻⁸ to 5·10⁻⁷ in the coefficients | on ARM, macOS and Windows, in one of 28 trainings, one of the 48 million labels of the second phase changed, and from there on the chain | the last steps are taken without the test; the coefficients agree to 14 digits on four instruction sets, from two starts, and between the two engines |
-| noise estimated from an image without noise | as large as the estimate, 10⁻⁵ | another estimate of almost zero for one image on macOS | an estimate below the rounding of an image to grey levels is zero |
+| noise estimated from an image without noise | as large as the estimate, 10⁻⁵ | another estimate of almost zero for one image, on macOS and with SSE only | an estimate below the rounding of an image to grey levels is zero |
 
 The details are in [Sect. 4.4](04_implementation_details.md#44-numerics). The filters and models trained on photographs, the main tables and the ablation had agreed from the start. If you write a sampler that has to give the same chain on
 every machine, look at these places first: a difference of large numbers in an acceptance test, and an optimiser that stops when the objective stops falling.
