@@ -54,7 +54,7 @@ def write_csv(path: Path, rows: list[dict], fields=None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = [dict(r, data_tag=row_tag(path, r)) for r in rows]
     fields = [f for f in (fields or list(rows[0].keys())) if f != "data_tag"] + ["data_tag"]
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         for r in rows:
@@ -131,7 +131,7 @@ def part_main(args):
         out = RES / f"main_results_x{scale}.csv"
         keep = []
         if args.datasets and out.exists():           # re-run of some image banks: keep the others
-            with open(out) as f:
+            with open(out, newline="", encoding="utf-8") as f:
                 keep = [r for r in csv.DictReader(f) if r["dataset"] not in datasets]
         rows = []
         for deg in ("ideal", "bicubic"):
@@ -147,7 +147,7 @@ def part_summary(args):
     """Merge results/main_results_x*.csv into main_results.csv and main_summary.csv."""
     rows = []
     for path in sorted(RES.glob("main_results_x*.csv")):
-        with open(path) as f:
+        with open(path, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 r["scale"] = int(r["scale"])
                 for k in ("psnr", "ssim", "seconds"):
@@ -437,9 +437,32 @@ def part_prior(args):
             write_csv(RES / "prior_vs_bank_size.csv", rows)
 
 
+def part_noise_bank(args) -> None:
+    """Noise removal with the learned bank as it is and with the tight frame next to it, for all four models."""
+    from dwt_hdpcpp.denoise import denoise
+    images = [(f"{ds}/{n}", Y) for ds in ("Set5", "Set14") for n, Y in benchmark(ds)]
+    rows = []
+    for scale in (2, 3):
+        for deg in ("ideal", "bicubic"):
+            model = bundled(scale, deg)
+            for label, a, sr in (("poisson a=0.25", 0.25, 0.0), ("poisson a=1", 1.0, 0.0), ("poisson a=4, sr=3", 4.0, 3.0)):
+                got = {}
+                for i, (name, Yfull) in enumerate(images):
+                    X, Y = lr_hr(Yfull, scale, deg)
+                    Xn = compound_poisson_noise(X, a, 0.0, sr, np.random.default_rng(1000 + i))
+                    for method, out in (("bicubic", baseline_upscale(Xn, scale, "bicubic")), ("no denoising", model.upscale(Xn)),
+                                        ("learned bank", model.upscale(denoise(Xn, model.bank, scale, a, sr, tight=False))),
+                                        ("tight bank", model.upscale(denoise(Xn, model.bank, scale, a, sr)))):
+                        got.setdefault(method, []).append(score(Y, out, scale))
+                rows += [dict(scale=scale, degradation=deg, setting=label, method=m, psnr=float(np.mean([p for p, _ in v])),
+                              ssim=float(np.mean([q for _, q in v]))) for m, v in got.items()]
+                print(f"  x{scale} {deg} {label}: " + ", ".join(f"{r['method']} {r['psnr']:.2f}" for r in rows[-4:]), flush=True)
+    write_csv(RES / "noise_bank.csv", rows)
+
+
 PARTS = {"main": part_main, "summary": part_summary, "selfval": part_selfval, "prior": part_prior,
          "testimages": part_testimages, "ablation": part_ablation, "gallery": part_gallery, "budget": part_budget,
-         "noise": part_noise}
+         "noise": part_noise, "noisebank": part_noise_bank}
 
 
 def main() -> int:

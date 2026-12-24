@@ -20,3 +20,11 @@ octave-workspace
 # OS
 .DS_Store
 Thumbs.db
+
+# python reproduce.py
+reproduced/
+
+# outputs of examples/
+example_output/
+example_scores.csv
+example_model.npz

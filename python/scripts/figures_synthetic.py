@@ -24,7 +24,9 @@ from matplotlib.ticker import FuncFormatter, NullFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
+sys.path.insert(0, str(ROOT / "python" / "scripts"))
 
+import _style  # noqa: E402
 from dwt_hdpcpp.baselines import upscale as baseline  # noqa: E402
 from dwt_hdpcpp.degradation import degrade  # noqa: E402
 from dwt_hdpcpp.filters import FilterSpec, daub8_start  # noqa: E402
@@ -49,7 +51,7 @@ STYLE = {
     "axes.spines.top": False, "axes.spines.right": False, "axes.titlelocation": "left", "lines.linewidth": 1.6,
     "mathtext.fontset": "dejavusans",
 }
-plt.rcParams.update(STYLE)
+_style.use(STYLE)
 
 FAMILY = {"lines": "line mosaic", "grid": "grid mosaic", "leaves": "dead leaves", "boolean": "Boolean discs",
           "shot": "shot noise", "cluster": "cluster noise", "gauss-lines": "Gaussian twin of lines",

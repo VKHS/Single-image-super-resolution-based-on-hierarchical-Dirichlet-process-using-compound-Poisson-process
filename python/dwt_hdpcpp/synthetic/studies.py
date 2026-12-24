@@ -31,7 +31,7 @@ from scipy import stats
 
 from .. import native
 from ..baselines import upscale as baseline_upscale
-from ..datasets import REPO_ROOT, benchmark, gallery as t91_gallery, lr_hr
+from ..datasets import benchmark, gallery as t91_gallery, lr_hr
 from ..degradation import degrade, quantize
 from ..denoise import denoise, denoise_vst
 from ..dwt import wzp
@@ -40,6 +40,7 @@ from ..filters import FilterSpec, daub8_start
 from ..hdpcpp import HDPCPP, HDPCPPConfig, NodeStats, path_from_segments
 from ..metrics import psnr, ssim
 from ..model import Model, ModelConfig
+from ..paths import MODELS
 from ..poisson import compound as cp
 from ..poisson import renewal
 from ..poisson.studies import DURATIONS, hsmm_data, segmentation_scores, synthetic_config
@@ -50,7 +51,6 @@ from .fields import Field, twin
 from .tags import REAL, REAL_NOISE, SYNTHETIC
 
 SEED = 20261224
-MODELS = REPO_ROOT / "models"
 
 
 def _n(size: float, full: int, least: int = 2) -> int:

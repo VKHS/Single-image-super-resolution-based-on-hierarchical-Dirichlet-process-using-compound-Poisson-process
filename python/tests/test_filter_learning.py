@@ -1,9 +1,10 @@
 import numpy as np
 
 from dwt_hdpcpp.dwt import wzp
-from dwt_hdpcpp.filter_learning import FilterLearningConfig, learn_filter, lm_fit, pooled_lm, wzp_and_jacobian
+from dwt_hdpcpp.filter_learning import FilterLearningConfig, learn_filter, lm_fit, polish, pooled_lm, wzp_and_jacobian
 from dwt_hdpcpp.filters import FilterSpec, daub8_start
 from dwt_hdpcpp.metrics import psnr
+from dwt_hdpcpp.theory.risk import least_squares_filter, pair_statistics
 
 
 def test_jacobian_matches_finite_differences():
@@ -31,6 +32,31 @@ def test_lm_recovers_a_known_filter():
     c, sse, cov = lm_fit(X, Y, spec, daub8_start(spec), n_iter=10)
     assert np.allclose(spec.normalised(c), a_true, atol=1e-6)
     assert cov.shape == (spec.free.size, spec.free.size)
+
+
+def test_the_fit_does_not_hang_on_the_last_digit(small_gallery):
+    """The best coefficients of a pair to 12 digits: from the images, from their statistics, and from another start.
+
+    A test "is the error smaller?" alone leaves 1e-8 to 1e-6, and another processor finds other digits
+    (docs/04, Sect. 4.4)."""
+    for scale, deg in ((2, "ideal"), (2, "bicubic"), (3, "ideal")):
+        spec = FilterSpec.for_scale(scale)
+        c0 = daub8_start(spec)
+        a1 = spec.normalised(c0)
+        a1[spec.free] += 0.01 * np.cos(np.arange(spec.free.size))
+        for X, Y in small_gallery(scale, deg, n=2, size=96):
+            fits = [spec.normalised(lm_fit(X, Y, spec, c, 10)[0]) for c in (c0, spec.from_normalised(a1))]
+            fits.append(least_squares_filter(pair_statistics(X, Y, spec), spec)[0])
+            assert np.abs(fits[1] - fits[0]).max() < 1e-12 and np.abs(fits[2] - fits[0]).max() < 1e-12
+
+
+def test_polish_leaves_what_has_not_converged():
+    a = np.array([1.0, 2.0])
+    H = np.diag([4.0, 2.0])
+    solution = a + 1e-6
+    assert np.abs(polish(a, lambda q: (H, H @ (solution - q))) - solution).max() < 1e-15        # small steps are taken
+    assert np.array_equal(polish(a, lambda q: (H, H @ (a + 0.1 - q))), a)                       # a large one is not
+    assert np.array_equal(polish(a, lambda q: (np.diag([4.0, 0.0]), np.array([1e-7, 0.0]))), a)    # nor without curvature
 
 
 def test_learn_filter_improves_on_the_start(small_gallery):

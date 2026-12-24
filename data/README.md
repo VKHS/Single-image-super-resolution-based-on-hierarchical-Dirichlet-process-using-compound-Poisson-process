@@ -43,8 +43,9 @@ luma; tag `real`) and two charts (`zoneplate`, `siemens`; tag `synthetic`). Colo
 ## Image banks of the article (`external/`, fetched)
 
 The training image bank and the four benchmark image banks of Tables 1–2 are not redistributed
-here. `python python/scripts/fetch_data.py` copies them from public GitHub mirrors (partial, sparse
-git checkout: only the HR images are downloaded) into `data/external/` (ignored by git):
+here. `dwt-hdpcpp fetch` (or `python python/scripts/fetch_data.py`) copies the HR images, 185 MB, from fixed commits of two public GitHub repositories
+into `data/external/` (ignored by git). Every one of the 310 files is
+checked against the size and the SHA-256 in [`image_banks.csv`](../python/dwt_hdpcpp/image_banks.csv); `dwt-hdpcpp fetch --check` checks the files on disk:
 
 | Folder | Images | Source | Use |
 |---|---|---|---|

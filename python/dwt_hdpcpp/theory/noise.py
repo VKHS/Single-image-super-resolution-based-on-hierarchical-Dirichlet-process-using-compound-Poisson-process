@@ -28,6 +28,7 @@ from scipy.optimize import nnls
 from scipy.stats import chi2
 
 BLOCK, HIGH = 4, 5                                 # block side; noise coefficients i + j >= HIGH
+NO_NOISE = (1e-3, 1e-2, 1e-5)                      # a, sigma^2 and b, all below these: an image without noise
 
 
 @dataclass
@@ -68,7 +69,11 @@ def _winsorised_mean(c2: float) -> float:
 
 def estimate_noise(X: np.ndarray, quadratic: bool = False, q: float = 0.5, c2: float = 4.0,
                    iters: int = 60) -> NoiseEstimate:
-    """(a, sigma^2[, b]) of the noise of one image; needs neither the clean image nor a flat field."""
+    """(a, sigma^2[, b]) of the noise of one image; needs neither the clean image nor a flat field.
+
+    On an image without noise the iteration runs towards zero and stops at a value that rounding decides about, such as
+    a = 1e-5.  Estimates below ``NO_NOISE``, less than the rounding of an image to grey levels, are returned as 0.
+    """
     m, act, W, df = block_statistics(X)
     m = np.maximum(m, 0.0)
     Z = np.stack([np.ones_like(m), m] + ([m * m] if quadratic else []), axis=1)
@@ -91,8 +96,10 @@ def estimate_noise(X: np.ndarray, quadratic: bool = False, q: float = 0.5, c2: f
         th = new
         if done:
             break
-    return NoiseEstimate(float(th[1]), float(th[0]), float(th[2]) if quadratic else 0.0, int(keep.sum()),
-                         float(keep.mean()))
+    a, sigma2, b = float(th[1]), float(th[0]), float(th[2]) if quadratic else 0.0
+    if a < NO_NOISE[0] and sigma2 < NO_NOISE[1] and b < NO_NOISE[2]:       # less than the rounding to grey levels
+        a = sigma2 = b = 0.0
+    return NoiseEstimate(a, sigma2, b, int(keep.sum()), float(keep.mean()))
 
 
 def cramer_rao(means: np.ndarray, a: float, sigma2: float, b: float = 0.0, quadratic: bool = False) -> np.ndarray:

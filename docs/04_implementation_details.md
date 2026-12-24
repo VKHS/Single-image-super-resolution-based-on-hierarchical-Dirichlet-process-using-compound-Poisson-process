@@ -99,9 +99,11 @@ measured in the ablation study.
     interpolation baseline, the minimum-mean-square linear reconstruction under a stationary image
     model.
 14. **Noise removal inside the up-scaling** uses the variance-stabilising transform of the
-    compound-Poisson model, the two-state shrinkage of Eq. (2) on the learned two-level
-    decomposition, and subtracts only the removed part, so it does not depend on perfect
-    reconstruction.
+    compound-Poisson model and the two-state shrinkage of Eq. (2) on a two-level decomposition, and
+    subtracts the synthesis of the removed part. The decomposition uses the tight frame closest to the
+    learned bank ([Proposition 20](11_mathematics.md#1120-the-tight-frame-next-to-the-learned-bank)):
+    the learned bank itself is made to amplify, and would subtract the noise more than once
+    (`tight=False` in `denoise` and `denoise_vst` gives the behaviour of releases 1.0 and 1.1).
 15. **Post-filter** is optional and off by default: on clean images σ = 0.25 leaves the PSNR unchanged and every larger σ lowers it
     ([Sect. 5.9](05_experiments_and_ablation.md#59-compound-poisson-noise-and-the-post-filter)).
 
@@ -140,10 +142,25 @@ measured in the ablation study.
   `denoise.denoise_vst` runs the same denoiser with any variance-stabilising transform and, for noise
   correlated across pixels, with the sub-band noise power of its covariance
   (`denoise.subband_noise_power`).
-* CRT counts are exact for the first 2000 customers of a restaurant and Poisson beyond.
+* CRT counts are exact for the first 2000 customers of a restaurant and Poisson beyond. The mean of the Poisson part is a difference of two digamma
+  functions; the MATLAB code takes them from the asymptotic series, because `psi` of GNU Octave adds $`1/k`$ up to its argument, and that can be $`10^{14}`$.
 * Beta and Dirichlet variates are drawn through log-gamma variates, so concentrations of any size, down to
   $`10^{-300}`$, neither underflow nor need a floor. The sweep never draws the number of skipped self-transitions, which has
   no upper scale: their tables are a Poisson variable given a beta variable ([Theorem 11](11_mathematics.md#1111-an-exact-sweep)).
+* These tables can be as many as $`10^{200}`$ when all other states have a tiny weight, and then no decision may hang on rounding. The generator of
+  [Marsaglia and Tsang (2000)](https://doi.org/10.1145/358407.358414) for the shape $`a`$ accepts $`d v`$, $`d = a - 1/3`$, $`v = (1 + x/\sqrt{9d})^3`$, if
+  $`\log u < \tfrac12 x^2 + d - dv + d\log v`$. The right side is of order $`d^{-1/2}`$ but the difference of numbers of size $`d`$, so its rounding error is about $`10^{-16} d`$: from
+  $`d \approx 10^{12}`$ on, rounding takes part in the decision, and another processor or another mathematical library draws another chain. The C kernel computes
+  $`\tfrac12 x^2 + d\,(\log(1+t) - t)`$ with $`t = v - 1`$ and, for $`|t| \lt 10^{-3}`$, the series of $`\log(1+t) - t`$; the error is then $`10^{-16}`$ for any $`d`$. The Poisson
+  generator ([Hörmann, 1993](https://doi.org/10.1016/0167-6687(93)90997-4)) compares with the logarithm of the probability; for large counts the kernel takes it in the deviance form that R uses in `dpois` (C. Loader, 2000).
+  The Python and MATLAB samplers use the usual generators up to $`10^9`$; beyond, they take the proposal of Marsaglia and Tsang without the test, which would reject one in $`36a`$, and for Poisson variates the
+  normal limit with its correction for skewness.
+* The best coefficients of a training pair come from Levenberg–Marquardt, which takes a step if the squared error falls. Close to the minimum the error falls by
+  less than its own rounding error, so rounding decided about the last steps, and the coefficients differed by $`10^{-8}`$ (engine `python`) to $`5 \cdot 10^{-7}`$ (engine `native`)
+  from processor to processor. For a filter that is nothing. But the second phase of the training draws 48 million labels given this filter, and a change of the filter
+  by $`10^{-9}`$ moves one of them now and then; from there on it is another chain. The fit now ends with Gauss–Newton steps without that test (`filter_learning.polish`, `hc_polish.m`). The gradient
+  has no such limit: each step is about 100 times smaller than the one before, and all processors, and both engines, find the same coefficients to 14 digits. The expected
+  number of labels that rounding moves in a training falls from between 0.02 and 1 to $`3 \cdot 10^{-7}`$.
 * The C kernel `dwt_hdpcpp/native/hdpcpp_kernel.c` is the same sweep, compiled on first use with the system's C compiler
   into `~/.cache/dwt_hdpcpp` (or `$DWT_HDPCPP_CACHE`); nothing else in the package needs a compiler. Its messages agree with
   Python to 1e-11 and its draws pass the same tests ([E3](12_synthetic_data.md#126-e3--the-sampler-against-exact-answers)).

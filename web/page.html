@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlarge a picture with a learned wavelet: HDP-CPP super-resolution in the browser</title>
+<meta name="description" content="Single-image super-resolution with one learned wavelet filter and a Bayesian mixture of linear predictors. Runs in the browser; the picture is not uploaded.">
+<style>
+/* A neutral grey surround, as in a viewing booth: the eye judges the picture, not the page. Blue and red are the two
+   hidden states of the model: blue passes, red stops. */
+:root {
+  --paper: #f3f4f4; --ink: #16181a; --soft: #50555a; --line: #c3c7ca; --stage: #85888a; --on-stage: #ffffff;
+  --pass: #1c5fc9; --stop: #c2352b; --field: #ffffff;
+  --text: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", serif;
+  --tool: "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Roboto, "Noto Sans", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #202224; --ink: #eceded; --soft: #b3b8bc; --line: #464b4f; --stage: #55585a; --pass: #7fb0ff; --stop: #ff8d80; --field: #2b2e30; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.55 var(--text); }
+a { color: var(--pass); text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--pass); outline-offset: 2px; }
+.width { max-width: 71rem; margin: 0 auto; padding: 0 1.25rem; }
+header .width { padding-top: 2.25rem; padding-bottom: 1.5rem; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); line-height: 1.08; letter-spacing: -0.015em; font-weight: 700; margin: 0 0 0.75rem; max-width: 22ch; }
+header p { margin: 0; max-width: 66ch; }
+h2 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 0.6rem; }
+
+.stage { background: var(--stage); color: var(--on-stage); padding: 1.25rem 0 1.5rem; font-family: var(--tool); font-size: 1rem; }
+.tools { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: end; margin-bottom: 1.1rem; }
+.tools fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.tools legend, .tools .name { padding: 0; margin-bottom: 0.35rem; font-size: 0.95rem; display: block; }
+.row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sample { width: 3.5rem; height: 3.5rem; padding: 0; border: 3px solid transparent; background: none; cursor: pointer; }
+.sample img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sample[aria-pressed="true"] { border-color: #fff; }
+.stage button.plain, .stage select, .file, .choice span {
+  font: inherit; color: var(--ink); background: var(--field); border: 1px solid transparent; padding: 0.45rem 0.8rem; min-height: 2.6rem; cursor: pointer; display: inline-flex; align-items: center; }
+.file { position: relative; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.file:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
+.stage :focus-visible { outline-color: #fff; }
+.choice { display: flex; }
+.choice input { position: absolute; opacity: 0; }
+.choice span { background: transparent; color: #fff; border-color: #fff; margin-left: -1px; }
+.choice input:checked + span { background: var(--field); color: var(--ink); }
+.choice input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+
+.bench { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+.picture { flex: none; max-width: 100%; }
+.pair { position: relative; touch-action: pan-y; cursor: ew-resize; width: max-content; user-select: none; }
+.pair canvas { display: block; image-rendering: pixelated; }
+.pair canvas + canvas { position: absolute; inset: 0; }
+.bar { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px #0007; pointer-events: none; }
+.bar::after { content: ""; position: absolute; top: 50%; left: 50%; width: 1.9rem; height: 1.9rem; transform: translate(-50%, -50%); background: #fff; border-radius: 50%; box-shadow: 0 0 0 1px #0007; }
+.tag { position: absolute; bottom: 0; background: #000a; padding: 0.15rem 0.6rem; pointer-events: none; }
+#tagl { left: 0; } #tagr { right: 0; }
+#frame { position: absolute; border: 1px solid #fff; box-shadow: 0 0 0 1px #0007; pointer-events: none; }
+#slider { display: block; margin: 0.8rem 0 0; accent-color: #fff; }
+.loupes { display: flex; flex-wrap: wrap; gap: 1rem; flex: 0 1 auto; max-width: 100%; }
+.loupes figure { margin: 0; width: min(13rem, 26vw); }
+.loupes canvas { display: block; width: 100%; image-rendering: pixelated; }
+.loupes figcaption { padding-top: 0.3rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.loupes b { font-weight: 600; display: block; }
+@media (min-width: 62rem) { .loupes { flex-direction: column; } .loupes figure { display: flex; gap: 0.9rem; width: 23rem; } .loupes canvas { width: 13rem; } .loupes figcaption { padding: 0; } }
+#status { min-height: 1.6em; margin: 0.6rem 0 0; }
+progress { width: 12rem; height: 0.6rem; accent-color: #fff; vertical-align: middle; margin-right: 0.6rem; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr)); gap: 2rem 3rem; padding-top: 2.25rem; padding-bottom: 1rem; }
+.notes p { margin: 0 0 0.8rem; }
+.notes svg { width: 100%; height: auto; display: block; font: 13px var(--tool); fill: var(--ink); }
+.gain { display: grid; grid-template-columns: 8.5rem 1fr 2.6rem; gap: 0.6rem; align-items: center; font: 1rem/1.7 var(--tool); font-variant-numeric: tabular-nums; }
+.gain i { display: block; height: 0.7rem; background: var(--line); position: relative; }
+.gain i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--g); background: var(--pass); }
+pre { background: var(--field); border: 1px solid var(--line); padding: 0.75rem 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.95rem/1.5 ui-monospace, "SF Mono", Consolas, "DejaVu Sans Mono", monospace; margin: 0 0 0.8rem; }
+footer .width { padding-top: 1rem; padding-bottom: 2.5rem; color: var(--soft); font-size: 1rem; }
+footer .width { border-top: 1px solid var(--line); }
+.drop { outline: 4px solid var(--pass); outline-offset: -4px; }
+</style>
+</head>
+<body>
+<header><div class="width">
+  <h1>Enlarge a picture with a learned wavelet</h1>
+  <p>Pick a sample or one of your photos. The page makes it small, enlarges it again with bicubic interpolation and with
+  HDP-CPP, and measures both against the original. Everything happens on this computer; your picture is not uploaded.</p>
+</div></header>
+
+<main>
+<section class="stage" aria-label="Comparison"><div class="width">
+  <div class="tools">
+    <fieldset><legend>Picture</legend><div class="row" id="samples"></div></fieldset>
+    <label class="file">Choose a photo<input type="file" id="file" accept="image/*"></label>
+    <fieldset><legend>Factor</legend><div class="choice" id="factor">
+      <label><input type="radio" name="factor" value="2" checked><span>×2</span></label>
+      <label><input type="radio" name="factor" value="3"><span>×3</span></label></div></fieldset>
+    <fieldset><legend>Task</legend><div class="choice" id="task">
+      <label><input type="radio" name="task" value="compare" checked><span>Shrink, enlarge, compare</span></label>
+      <label><input type="radio" name="task" value="enlarge"><span>Enlarge only</span></label></div></fieldset>
+    <label><span class="name">Left side</span><select id="left">
+      <option value="bicubic">Bicubic</option><option value="small">Small picture</option><option value="original">Original</option></select></label>
+  </div>
+  <div class="bench" id="bench">
+    <div class="picture">
+      <div class="pair" id="pair"><canvas id="right"></canvas><canvas id="leftc"></canvas><div id="frame"></div><div class="bar" id="bar"></div>
+        <span class="tag" id="tagl"></span><span class="tag" id="tagr">HDP-CPP</span></div>
+      <input type="range" id="slider" min="0" max="1000" value="500" aria-label="Position of the divider between the two pictures">
+    </div>
+    <div class="loupes" id="loupes" aria-label="The framed part of the picture, enlarged"></div>
+  </div>
+  <p id="status" role="status"></p>
+  <button class="plain" id="save" disabled>Save the enlarged picture</button>
+</div></section>
+
+<div class="width notes">
+  <section>
+    <h2>One filter, learned from 28 photographs</h2>
+    <svg id="plot" viewBox="0 0 340 215" role="img" aria-label="Frequency response of the Daubechies filter and of the learned filter"></svg>
+    <p>A Gibbs sampler moves the frequency response of a Daubechies wavelet until enlarged training pictures look like their
+    originals. The learned filter strengthens the frequencies below the cut-off, which the shrinking has weakened.</p>
+  </section>
+  <section>
+    <h2>Details that the picture confirms</h2>
+    <div id="gains"></div>
+    <p>A mixture of up to 32 linear predictors proposes the missing details. The model first tries it one scale lower, inside
+    your picture, where the answer is known. The bars show how much of each proposal passed this test and is used.</p>
+  </section>
+  <section>
+    <h2>What to expect</h2>
+    <p>Cleaner edges than with bicubic interpolation: on average {{x2}} dB better at ×2 and {{x3}} dB at ×3 on the test sets
+    Set5, Set14, B100 and Urban100. Texture that the small picture has lost stays lost; the model does not invent any.</p>
+    <p>On your own files, without a size limit:</p>
+    <pre>pip install git+https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process
+dwt-hdpcpp upscale photo.jpg</pre>
+  </section>
+</div>
+</main>
+<footer><div class="width">
+  <p><a href="https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process">Code,
+  mathematics, experiments and data on GitHub</a>, MIT licence. Article: A. Khalili Sadaghiani,
+  <a href="https://doi.org/10.1142/S0219467826500270">Single-image super-resolution based on hierarchical Dirichlet process using compound
+  Poisson process</a>, International Journal of Image and Graphics. Coffee and cat: scikit-image sample images (CC0); handwriting: public
+  domain; Poisson lines: drawn by a program of the repository.</p>
+</div></footer>
+
+<script id="engine">
+/*ENGINE*/
+</script>
+<script>
+"use strict";
+const MODELS = /*MODELS*/;
+const SAMPLES = /*SAMPLES*/;
+const $ = id => document.getElementById(id), H = HDPCPP, decoded = {};
+const LIMIT = 1.2e6;                                              // pixels of the small picture
+
+/* ---------------------------------------------------------------- workers: the engine again, from a blob */
+class Pool {
+  constructor() {
+    this.size = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 2)));
+    const code = document.getElementById("engine").textContent + `
+      let model, image;
+      onmessage = e => {
+        const { id, what, m, X, C, r0, r1 } = e.data;
+        if (what === "set") { if (m) model = HDPCPP.decode(m); if (X) image = X; return postMessage({ id }); }
+        const a = what === "rows" ? HDPCPP.predictRows(image, model, r0, r1) : HDPCPP.trueDetails(X, C, model);
+        postMessage({ id, a }, [a.buffer]);
+      };`;
+    const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+    this.workers = Array.from({ length: this.size }, () => new Worker(url));
+    this.waiting = new Map();
+    this.next = 0;
+    for (const w of this.workers) w.onmessage = e => { const f = this.waiting.get(e.data.id); this.waiting.delete(e.data.id); f(e.data.a); };
+  }
+  ask(w, message) {
+    const id = ++this.next;
+    return new Promise(f => { this.waiting.set(id, f); this.workers[w].postMessage({ id, ...message }); });
+  }
+  all(message) { return Promise.all(this.workers.map((_, w) => this.ask(w, message))); }
+  /* The detail bands of the image C, a few rows per task. */
+  async predict(C, nb, tick) {
+    await this.all({ what: "set", X: C });
+    const out = new Float64Array(C.r * C.c * nb), step = Math.max(1, Math.ceil(C.r / (this.size * 6))), n = C.r * C.c;
+    let next = 0;
+    await Promise.all(this.workers.map(async (_, w) => {
+      while (next < C.r) {
+        const r0 = next, r1 = Math.min(C.r, next += step), a = await this.ask(w, { what: "rows", r0, r1 }), m = (r1 - r0) * C.c;
+        for (let b = 0; b < nb; b++) out.set(a.subarray(b * m, (b + 1) * m), b * n + r0 * C.c);
+        tick((r1 - r0) / C.r);
+      }
+    }));
+    return out;
+  }
+  stop() { this.workers.forEach(w => w.terminate()); }
+}
+
+/* ---------------------------------------------------------------- one picture */
+let pool = null, run = 0, shown = null, source = null;
+
+async function upscale(X, model, raw, tick) {
+  const s = model.scale, Xp = H.pad(X, s), C = H.coarse(Xp, model.bank[0], s);
+  await pool.all({ what: "set", m: raw });
+  const [T, Pc] = await Promise.all([pool.ask(0, { what: "relation", X: Xp, C }), pool.predict(C, model.nb, t => tick(0.2 * t))]);
+  const rho = H.gains(Pc, T, model.nb), P = await pool.predict(Xp, model.nb, t => tick(0.8 * t));
+  return { image: H.crop(H.synthesise(Xp, P, rho, model), s * X.r, s * X.c), rho };
+}
+
+function pixels(img, w, h) {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.fillStyle = "#fff"; g.fillRect(0, 0, w, h);
+  g.imageSmoothingQuality = "high";
+  g.drawImage(img, 0, 0, w, h);
+  return g.getImageData(0, 0, w, h).data;
+}
+
+async function compute() {
+  if (!source) return;
+  const me = ++run, s = +document.querySelector("[name=factor]:checked").value, compare = document.querySelector("[name=task]:checked").value === "compare";
+  const raw = MODELS["x" + s], model = decoded[s] || (decoded[s] = H.decode(raw));
+  if (pool) pool.stop();
+  pool = new Pool();
+  $("left").querySelector("[value=original]").disabled = !compare;
+  if (!compare && $("left").value === "original") $("left").value = "bicubic";
+  let w = source.naturalWidth, h = source.naturalHeight, note = "";
+  const most = LIMIT * (compare ? s * s : 1);
+  if (w * h > most) {
+    const f = Math.sqrt(most / (w * h));
+    note = ` The photo has ${w} × ${h} pixels; this page works on ${Math.round(w * f)} × ${Math.round(h * f)}, the command line on all of them.`;
+    w = Math.round(w * f); h = Math.round(h * f);
+  }
+  if (compare) { w -= w % s; h -= h % s; }
+  if (Math.min(w, h) < 16 * s) return say("This picture is too small. It needs at least " + 16 * s + " pixels on each side.");
+  let done = 0;
+  const tick = t => { done += t; if (me === run) say(`<progress max="1" value="${done.toFixed(3)}"></progress>Enlarging, ${Math.round(100 * done)} %`); };
+  tick(0);
+  await new Promise(f => setTimeout(f, 20));
+  const start = performance.now(), full = H.fromRGBA(pixels(source, w, h), h, w), hr = compare ? H.round8(full[0]) : null;
+  const small = compare ? [H.round8(H.resize(hr, 1 / s)), H.resize(full[1], 1 / s), H.resize(full[2], 1 / s)] : full;
+  const { image, rho } = await upscale(small[0], model, raw, tick);
+  if (me !== run) return;
+  const seconds = (performance.now() - start) / 1000, [bic, u, v] = small.map(b => H.resize(b, s)), R = s * small[0].r, C = s * small[0].c;
+  const near = small.map(b => { const o = H.image(R, C); for (let i = 0; i < R; i++) for (let j = 0; j < C; j++) o.d[i * C + j] = b.d[((i / s) | 0) * b.c + ((j / s) | 0)]; return o; });
+  shown = {
+    r: R, c: C, s, compare, rho,
+    right: H.toRGBA(image, u, v),
+    left: { bicubic: H.toRGBA(bic, u, v), small: H.toRGBA(...near), original: compare ? H.toRGBA(...full) : null },
+    psnr: compare ? { bicubic: H.psnr(hr, H.round8(bic), s), right: H.psnr(hr, H.round8(image), s) } : null,
+  };
+  shown.spot = busiest(shown.right, shown.left.bicubic, R, C);
+  draw();
+  say(`${small[0].c} × ${small[0].r} to ${C} × ${R} pixels in ${seconds < 1 ? seconds.toFixed(2) : seconds.toFixed(1)} s with ${pool.size} ${pool.size > 1 ? "threads" : "thread"}.` + note);
+  $("save").disabled = false;
+}
+
+const say = html => { $("status").innerHTML = html; };
+
+/* ---------------------------------------------------------------- drawing */
+function put(canvas, rgba) {
+  canvas.width = shown.c; canvas.height = shown.r;
+  canvas.getContext("2d").putImageData(new ImageData(rgba, shown.c, shown.r), 0, 0);
+}
+function draw() {
+  if (!shown) return;
+  const left = $("left").value;
+  put($("right"), shown.right);
+  put($("leftc"), shown.left[left]);
+  $("tagl").textContent = { bicubic: "Bicubic", small: "Small picture", original: "Original" }[left];
+  size();
+  loupes();
+  const names = shown.s === 2 ? ["vertical edges", "horizontal edges", "diagonal"] : shown.rho.map((_, i) => "band " + Math.floor((i + 1) / 3) + ", " + (i + 1) % 3);
+  $("gains").innerHTML = shown.rho.map((g, i) => `<div class="gain"><span>${names[i]}</span><i style="--g:${(100 * g).toFixed(1)}%"></i><span>${g.toFixed(2)}</span></div>`).join("");
+  plot(MODELS["x" + shown.s]);
+}
+function size() {
+  if (!shown) return;
+  const beside = matchMedia("(min-width: 62rem)").matches ? 390 : 0, room = $("bench").clientWidth - beside, tall = Math.max(420, window.innerHeight * 0.8);
+  const w = Math.min(room, tall * shown.c / shown.r, shown.c * Math.max(1, Math.floor(640 / shown.c)));
+  for (const c of [$("right"), $("leftc")]) { c.style.width = w + "px"; c.style.height = w * shown.r / shown.c + "px"; }
+  $("slider").style.width = w + "px";
+  split();
+  frame();
+}
+/* The part under the loupes: LOUPE x LOUPE pixels around `spot`; at first the place where the two pictures differ most. */
+const LOUPE = 40;
+function busiest(a, b, r, c) {
+  let best = -1, at = [r / 2, c / 2];
+  for (let i = 0; i + LOUPE <= r; i += 10) for (let j = 0; j + LOUPE <= c; j += 10) {
+    let e = 0;
+    for (let y = i; y < i + LOUPE; y += 2) for (let x = j; x < j + LOUPE; x += 2) e += (a[4 * (y * c + x) + 1] - b[4 * (y * c + x) + 1]) ** 2;
+    if (e > best) { best = e; at = [i + LOUPE / 2, j + LOUPE / 2]; }
+  }
+  return at;
+}
+function corner() {
+  const n = Math.min(LOUPE, shown.r, shown.c), at = (v, m) => Math.round(Math.min(m - n, Math.max(0, v - n / 2)));
+  return [at(shown.spot[0], shown.r), at(shown.spot[1], shown.c), n];
+}
+function frame() {
+  const [i, j, n] = corner(), k = $("right").clientWidth / shown.c, f = $("frame").style;
+  f.left = j * k + "px"; f.top = i * k + "px"; f.width = f.height = n * k + "px";
+}
+function loupes() {
+  const [i0, j0, n] = corner(), q = shown.psnr, gain = q ? q.right - q.bicubic : 0;
+  const list = [["Bicubic", shown.left.bicubic, q ? q.bicubic.toFixed(2) + " dB" : ""],
+    ["HDP-CPP", shown.right, q ? `${q.right.toFixed(2)} dB, ${gain >= 0 ? "+" : "−"}${Math.abs(gain).toFixed(2)}` : ""],
+    shown.compare ? ["Original", shown.left.original, ""] : ["Small picture", shown.left.small, ""]];
+  const box = $("loupes");
+  if (box.children.length !== 3) box.innerHTML = "<figure><canvas></canvas><figcaption></figcaption></figure>".repeat(3);
+  list.forEach(([name, a, text], k) => {
+    const [canvas, caption] = box.children[k].children, out = new Uint8ClampedArray(4 * n * n);
+    for (let i = 0; i < n; i++) out.set(a.subarray(4 * ((i0 + i) * shown.c + j0), 4 * ((i0 + i) * shown.c + j0 + n)), 4 * i * n);
+    canvas.width = canvas.height = n;
+    canvas.getContext("2d").putImageData(new ImageData(out, n, n), 0, 0);
+    caption.innerHTML = `<b>${name}</b>${text}`;
+  });
+  frame();
+}
+function split() {
+  const x = $("slider").value / 10;
+  $("leftc").style.clipPath = `inset(0 ${100 - x}% 0 0)`;
+  $("bar").style.left = x + "%";
+}
+function plot(m) {
+  const s = m.scale, W = 340, T = 10, L = 34, B = 178, N = 120;
+  const mag = f => Array.from({ length: N + 1 }, (_, i) => { const w = Math.PI * i / N; let a = 0, b = 0; f.forEach((h, n) => { a += h * Math.cos(w * n); b += h * Math.sin(w * n); }); return Math.hypot(a, b) / Math.sqrt(s); });
+  const start = mag(m.start), learned = mag(m.bank[0]), max = 1.04 * Math.max(...learned, 1);
+  const x = i => L + (W - L - 6) * i / N, y = v => B - (B - T) * v / max, path = v => v.map((q, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(q).toFixed(1)).join("");
+  const grid = [0, 0.5, 1].map(v => `<line x1="${L}" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join("");
+  const cut = x(N / s);
+  $("plot").innerHTML = grid + `<line x1="${cut}" x2="${cut}" y1="${T}" y2="${B}" stroke="var(--soft)" stroke-dasharray="2 4"/>
+    <text x="${cut}" y="${B + 16}" text-anchor="middle">π/${s}</text><text x="${L}" y="${B + 16}">0</text><text x="${W - 6}" y="${B + 16}" text-anchor="end">π</text>
+    <text x="${(L + W) / 2}" y="${B + 33}" text-anchor="middle">frequency</text>
+    <path d="${path(start)}" fill="none" stroke="var(--stop)" stroke-width="2" stroke-dasharray="6 4"/><path d="${path(learned)}" fill="none" stroke="var(--pass)" stroke-width="2.5"/>
+    <line x1="${W - 112}" x2="${W - 90}" y1="${T + 9}" y2="${T + 9}" stroke="var(--stop)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W - 84}" y="${T + 13}">Daubechies</text>
+    <line x1="${W - 112}" x2="${W - 90}" y1="${T + 27}" y2="${T + 27}" stroke="var(--pass)" stroke-width="2.5"/><text x="${W - 84}" y="${T + 31}">learned</text>`;
+}
+
+/* ---------------------------------------------------------------- choosing a picture */
+function load(src, button) {
+  const img = new Image();
+  img.onload = () => {
+    source = img;
+    document.querySelectorAll(".sample").forEach(b => b.setAttribute("aria-pressed", b === button));
+    compute().catch(e => say("The computation stopped: " + e.message));
+  };
+  img.onerror = () => say("This file is not a picture that the browser can open. Try a PNG, JPEG or WebP file.");
+  img.src = src;
+}
+function open(file) { if (file) load(URL.createObjectURL(file), null); }
+SAMPLES.forEach((q, i) => {
+  const b = document.createElement("button");
+  b.className = "sample"; b.type = "button"; b.title = q.name; b.setAttribute("aria-label", q.name);
+  b.innerHTML = `<img alt="" src="${q.src}">`;
+  b.onclick = () => load(q.src, b);
+  $("samples").append(b);
+  if (!i) load(q.src, b);
+});
+$("file").onchange = e => open(e.target.files[0]);
+document.querySelectorAll("[name=factor], [name=task]").forEach(e => e.addEventListener("change", () => compute().catch(x => say("The computation stopped: " + x.message))));
+$("left").onchange = draw;
+$("slider").oninput = split;
+window.addEventListener("resize", size);
+$("pair").addEventListener("pointerdown", e => { $("pair").setPointerCapture(e.pointerId); move(e); });
+$("pair").addEventListener("pointermove", move);
+/* Dragging moves the divider; the loupes follow the pointer. */
+function move(e) {
+  if (!shown) return;
+  const b = $("right").getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+  if (e.buttons) { $("slider").value = 1000 * x; split(); }
+  shown.spot = [y * shown.r, x * shown.c];
+  loupes();
+}
+for (const type of ["dragover", "dragleave", "drop"]) document.addEventListener(type, e => {
+  e.preventDefault();
+  document.body.classList.toggle("drop", type === "dragover");
+  if (type === "drop") open([...e.dataTransfer.files].find(f => f.type.startsWith("image/")));
+});
+$("save").onclick = () => $("right").toBlob(b => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = `enlarged_x${shown.s}.png`; a.click();
+});
+</script>
+</body>
+</html>

@@ -17,13 +17,13 @@ from pathlib import Path
 
 import numpy as np
 
-from ..datasets import DATA, make_pair
+from ..datasets import make_pair
 from ..degradation import quantize
 from ..imageio_utils import load_gray
+from ..paths import SYNTHETIC_IMAGES as ROOT
 from .fields import CHARTS, Field, mean_covariogram, twin
 from .tags import SYNTHETIC, read_csv, write_csv, write_png
 
-ROOT = DATA / "synthetic"
 SEED = 20261223
 GENERATOR = "dwt_hdpcpp.synthetic.fields"
 LICENSE = "MIT (this repository)"

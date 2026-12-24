@@ -28,6 +28,7 @@ the method gets a theorem with its proof, a function in
 | [P17](#1117-the-noise-of-one-image) | blind noise estimate and its bound | noise removal | `noise.estimate_noise` | E9 |
 | [T18](#1118-the-truncation-of-the-dirichlet-process) | distance between the weak limit and the Dirichlet process | the 12 atoms | `prior.truncation` | E3 |
 | [T19](#1119-self-validation-across-scales) | when self-validation is right, what a blur does to it, two corrections | gains ρ of the detail bands | `scales.gains`, `Model.calibrate` | E11 |
+| [P20](#1120-the-tight-frame-next-to-the-learned-bank) | the tight frame closest to a filter bank | noise removal | `dwt.tight_bank` | [Sect. 5.9](05_experiments_and_ablation.md#59-compound-poisson-noise-and-the-post-filter) |
 
 *Notation.* $`\mathrm{Ga}(a, b)`$ has rate $`b`$; $`(x)^{(n)} = x(x+1)\cdots(x+n-1)`$; $`\kappa_m`$ is the
 $`m`$-th cumulant; $`d_{TV}`$ the total variation distance; $`[z^s]\,G`$ the coefficient of $`z^s`$ in $`G(z)`$;
@@ -245,8 +246,8 @@ remarks make the theorem practical.
    for exponential marks, Gauss–Hermite quadrature for Gaussian marks and for the read noise. Its inverse is
    unbiased at every count, the construction of Mäkitalo and Foi (2013) for a whole family of laws.
 3. **It corrects the variance, not the PSNR.** The term removed is $`O(1/x)`$: it matters where a pixel has a few events, and there the
-   variance of EMCCD noise at $`x = 5`$ rises from 0.860 to 0.979. The denoiser forgives such errors: in E2 the PSNR changes by −0.12 to
-   +0.28 dB. The generalised Anscombe transform stays the default of the method.
+   variance of EMCCD noise at $`x = 5`$ rises from 0.860 to 0.979. The denoiser forgives such errors: in E2 the PSNR changes by −0.01 to
+   +0.33 dB, most in very dark images. The generalised Anscombe transform stays the default of the method.
 
 ---
 
@@ -583,7 +584,7 @@ $`\sum_j\nabla\mathrm{SSE}_j = 0`$ and $`\sum_jn_j\nabla\mathrm{SSE}_j/\mathrm{S
 the weight of pair $`i`$ grows without bound, and so does the likelihood at $`\hat a_i`$. For $`H_j = 0`$ the factor $`\mathrm{SSE}_j(a)`$ is the same for all $`a`$. ∎
 
 Part (a) compresses a pair of any size to 1361 numbers (×2). It changes nothing in the result — the highest-PSNR filter
-and its Laplace covariance agree with the image-domain Levenberg–Marquardt fit to 1e-12 — but the pooled filter of the 28
+and its Laplace covariance agree with the image-domain Levenberg–Marquardt fit to 1e-13 — but the pooled filter of the 28
 T91 pairs takes 0.05 s. `FilterLearningConfig(engine="native")` uses it together with the C sampler.
 
 Part (b) is the sandwich formula of White (1982) and Murata, Yoshizawa and Amari (1994). $`V`$ contains fourth moments, so two
@@ -636,7 +637,8 @@ chain rule and add. ∎
 
 (a) says that the law of the marks does not matter; (b) that blocks can be *selected* by the energy of their other coefficients
 without biasing $`w_k^2`$, which removes the blocks with edges; and (a) again that whatever structure is left can only raise the
-estimate. `noise.estimate_noise` iterates the selection and a robust fit; `Model.upscale(X, noise="auto")` uses it.
+estimate. `noise.estimate_noise` iterates the selection and a robust fit; `Model.upscale(X, noise="auto")` uses it. On an image without
+noise the iteration runs towards zero; an estimate with $`a < 0.001`$ and $`\sigma < 0.1`$ grey levels, less than the rounding of an image, is returned as zero, and the image stays as it is.
 Fitting a variance function to one image goes back at least to Foi et al. (2008).
 
 ---
@@ -728,7 +730,52 @@ Parts (d) and (e) turn the theorem into two corrections of the method, one for e
 
 [E11](12_synthetic_data.md#1214-e11--self-validation-across-scales) checks all parts on synthetic fields and measures the corrections on the four image banks.
 
-## 11.20 What the theory explains
+## 11.20 The tight frame next to the learned bank
+
+The learned filter is not orthonormal, and should not be: it amplifies what the down-sampling has weakened. For the noise removal this is
+a fault. The denoiser of Sect. 2.11 subtracts the synthesis of the coefficients it has removed, and with a bank that amplifies it subtracts the noise
+more than once.
+
+Let $`f_0, \dots, f_{s-1}`$ be the filters of a bank with stride $`s`$ on the integers, $`F_b(\omega)`$ their responses, and $`A`$ the analysis operator.
+At every frequency the bank is described by the $`s \times s`$ matrix
+
+```math
+M(\omega) = \frac{1}{\sqrt s}\,\Big(F_b\big(\omega + \tfrac{2\pi k}{s}\big)\Big)_{b,k = 0..s-1} ,
+```
+
+and $`A^{\mathsf T}\!A`$ acts on the vector $`\big(X(\omega + \tfrac{2\pi k}{s})\big)_k`$ of the spectrum of a signal through $`M(\omega)^*M(\omega)`$, up to a complex conjugation. The bank is a tight frame,
+$`A^{\mathsf T}\!A = I`$, exactly when all $`M(\omega)`$ are unitary.
+
+**Proposition 20.** *(a) For $`s = 2`$ and the mirror pair $`g[n] = (-1)^n h[L-1-n]`$ with $`L`$ even, $`M^*M = P(\omega)\,I`$ with*
+$`P(\omega) = \tfrac12\big(|H(\omega)|^2 + |H(\omega+\pi)|^2\big)`$: *whatever $`h`$ is, no alias is left, and synthesis after analysis is a filter with the response $`P`$.*
+
+*(b) Let all $`M(\omega)`$ be invertible. The filters with the matrices $`M(M^*M)^{-1/2}`$ are a tight frame, and no tight frame $`(q_b)`$ is closer:
+they minimise $`\sum_b \lVert f_b - q_b\rVert^2`$. For the pair of (a) they are $`H/\sqrt P`$ and $`G/\sqrt P`$, again a mirror pair, and symmetric if $`h`$ is.*
+
+*(c) A denoiser that finds the noise $`n`$ in the coefficients exactly and subtracts its synthesis returns $`x + (I - A^{\mathsf T}\!A)\,n`$: the clean signal for a tight frame,
+and more noise than it was given at frequencies where $`A^{\mathsf T}\!A`$ is larger than 2.*
+
+*Proof.* (a) From $`g[n] = (-1)^n h[L-1-n]`$ follows $`G(\omega) = (-1)^{L-1} e^{-i\omega(L-1)}\,\overline{H(\omega+\pi)}`$, so
+$`|G(\omega)| = |H(\omega+\pi)|`$ and $`\overline{G(\omega)}\,G(\omega+\pi) = (-1)^{L-1}\,\overline{H(\omega)}\,H(\omega+\pi)`$. For even $`L`$ the sum
+$`\overline{H(\omega)}\,H(\omega+\pi) + \overline{G(\omega)}\,G(\omega+\pi)`$ is zero: the off-diagonal entries of $`M^*M`$ vanish, and both diagonal entries are $`P(\omega)`$.
+(b) $`U = M(M^*M)^{-1/2}`$ is unitary. By Parseval's theorem $`\sum_b\lVert f_b - q_b\rVert^2 = \tfrac{s}{2\pi}\int_0^{2\pi/s}\lVert M(\omega) - Q(\omega)\rVert_F^2\,d\omega`$, and at every frequency
+$`\lVert M - Q\rVert_F^2 = \lVert M\rVert_F^2 + s - 2\,\mathrm{Re}\,\mathrm{tr}(Q^*M)`$. With the singular values $`\sigma_k`$ of $`M`$, $`\mathrm{Re}\,\mathrm{tr}(Q^*M) \le \sum_k \sigma_k`$ for
+every unitary $`Q`$, with equality for $`Q = U`$. In (a) $`(M^*M)^{-1/2} = P^{-1/2} I`$; $`P`$ has the period $`\pi`$, so $`H/\sqrt P`$ and $`G/\sqrt P`$ still satisfy the relation of a mirror pair, and
+$`1/\sqrt P`$ is real and even, the response of a symmetric filter. (c) The coefficients of the noise are $`An`$; the output is $`x + n - A^{\mathsf T}\!A\,n`$. ∎
+
+A separable two-dimensional transform multiplies the gains of the two directions. For the trained models $`A^{\mathsf T}\!A`$ lies between these bounds:
+
+| Model | in one direction | in two |
+|---|---|---|
+| ×2, ideal | 0.45 to 1.16 | up to 1.34 |
+| ×2, bicubic | 1.00 to 1.80 | up to 3.24 |
+| ×3, ideal | 0.18 to 1.22 | up to 1.49 |
+| ×3, bicubic | 0.86 to 3.22 | up to 10.4 |
+
+With the models of bicubic images the noise removal of releases 1.0 and 1.1 therefore overshot: at ×3 it left more noise than there was. With the tight frame it works for
+all models, and for the ideal ones it is better than before ([Sect. 5.9](05_experiments_and_ablation.md#59-compound-poisson-noise-and-the-post-filter)). The up-scaling itself keeps the learned bank.
+
+## 11.21 What the theory explains
 
 | Observation in the experiments | Explanation |
 |---|---|
@@ -742,6 +789,7 @@ Parts (d) and (e) turn the theorem into two corrections of the method, one for e
 | It still keeps too much detail in soft images, and too little in all images after bicubic down-sampling | Theorem 19 (c) to (e) |
 | Two noise models with the same dispersion gain the same (Sect. 10.13) | Theorem 6: the marks enter only at the order $`1/x`$ |
 | Eq. (2)'s two states fit wavelet coefficients | Theorem 7 |
+| Noise removal with the bank of a bicubic model adds noise | Proposition 20 (c) |
 
 ## References
 

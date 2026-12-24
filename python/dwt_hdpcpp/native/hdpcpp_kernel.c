@@ -60,6 +60,19 @@ static double normal(rng_t *r) {
     return u * q;
 }
 
+/* Accept or reject must not hang on rounding, or two machines draw different chains.  The parameters below can be as large
+ * as 1e200 (tables of a state with a tiny weight), and the usual formulas then subtract huge numbers that are nearly equal.
+ * These two keep their relative precision: log(1 + t) - t and (1 + e) log(1 + e) - e. */
+static double log1p_minus(double t) {
+    if (fabs(t) > 1e-3) return log1p(t) - t;
+    return -t * t * (1.0 / 2 - t * (1.0 / 3 - t * (1.0 / 4 - t * (1.0 / 5 - t * (1.0 / 6 - t / 7)))));
+}
+
+static double deviance(double e) {
+    if (fabs(e) > 1e-3) return (1.0 + e) * log1p(e) - e;
+    return e * e * (1.0 / 2 - e * (1.0 / 6 - e * (1.0 / 12 - e * (1.0 / 20 - e * (1.0 / 30 - e / 42)))));
+}
+
 static double log_gamma_rv(rng_t *r, double a) {            /* log of a Gamma(a, 1) variate */
     double boost = 0.0;
     if (a < 1.0) { boost = log(unif(r)) / a; a += 1.0; }
@@ -68,8 +81,8 @@ static double log_gamma_rv(rng_t *r, double a) {            /* log of a Gamma(a,
         double x, v;
         do { x = normal(r); v = 1.0 + c * x; } while (v <= 0.0);
         v = v * v * v;
-        const double lu = log(unif(r));
-        if (lu < 0.5 * x * x + d - d * v + d * log(v)) return log(d * v) + boost;
+        const double lu = log(unif(r)), y = c * x, t = y * (3.0 + y * (3.0 + y));    /* t = v - 1 */
+        if (lu < 0.5 * x * x + d * log1p_minus(t)) return log(d * v) + boost;
     }
 }
 
@@ -83,6 +96,12 @@ static double beta_rv(rng_t *r, double a, double b) {
 static double neg_log_beta(rng_t *r, double a, double b) {    /* -log w, w ~ Beta(a, b) */
     const double x = log_gamma_rv(r, a > 1e-290 ? a : 1e-290), y = log_gamma_rv(r, b);
     return x > y ? log1p(exp(y - x)) : (y - x) + log1p(exp(x - y));
+}
+
+static double poisson_logpmf(double k, double mu, double log_mu) {    /* for large k with the deviance (Loader, 2000) */
+    if (k < 1000.0) return -mu + k * log_mu - lgamma(k + 1.0);
+    const double i = 1.0 / k, i2 = i * i;
+    return -mu * deviance((k - mu) / mu) - 0.5 * (LOG2PI + log(k)) - i * (1.0 / 12 - i2 * (1.0 / 360 - i2 / 1260));
 }
 
 static double poisson_rv(rng_t *r, double mu) {
@@ -101,7 +120,7 @@ static double poisson_rv(rng_t *r, double mu) {
         const double k = floor((2.0 * a / us + b) * U + mu + 0.43);
         if (us >= 0.07 && V <= vr) return k;
         if (k < 0.0 || (us < 0.013 && V > us)) continue;
-        if (log(V) + log(inva) - log(a / (us * us) + b) <= -mu + k * lm - lgamma(k + 1.0)) return k;
+        if (log(V) + log(inva) - log(a / (us * us) + b) <= poisson_logpmf(k, mu, lm)) return k;
     }
 }
 
@@ -326,7 +345,8 @@ static void weights_exact(const cfg_t *c, state_t *s, work_t *w, rng_t *g, int n
     if (c->resample) {
         double tot = 0.0, second = 0.0;
         for (int k = 0; k < K; k++) { tot += mk[k]; second += crt_rv(g, mk[k], *s->gamma / K); }
-        *s->gamma = gamma_rv(g, c->a_ga + second) / (c->b_ga + neg_log_beta(g, *s->gamma, tot));
+        const double x = gamma_rv(g, c->a_ga + second);      /* one draw per statement: C leaves the order of two calls */
+        *s->gamma = x / (c->b_ga + neg_log_beta(g, *s->gamma, tot));      /* in one expression open, and compilers differ */
         *s->alpha = gamma_rv(g, c->a_al + tables) / (c->b_al + rate);
     }
     for (int k = 0; k < K; k++) conc[k] = *s->gamma / K + mk[k];

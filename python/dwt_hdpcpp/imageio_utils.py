@@ -10,14 +10,28 @@ from __future__ import annotations
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 from .degradation import quantize, rgb_to_y, rgb_to_ycbcr, ycbcr_to_rgb
 from .resize import imresize
 
 
+def open_image(path) -> Image.Image:
+    """An image file, turned upright if a camera stored its orientation as a flag."""
+    return ImageOps.exif_transpose(Image.open(path))
+
+
+def is_gray(path) -> bool:
+    """True for single-channel files and for colour files whose channels are equal."""
+    im = open_image(path)
+    if im.mode in ("L", "I", "I;16", "F", "1", "LA"):
+        return True
+    a = np.asarray(im.convert("RGB"))
+    return bool((a[..., 0] == a[..., 1]).all() and (a[..., 0] == a[..., 2]).all())
+
+
 def load_rgb(path) -> np.ndarray:
-    im = Image.open(path)
+    im = open_image(path)
     if im.mode in ("L", "I", "I;16", "F", "1"):
         g = np.asarray(im.convert("L"), dtype=np.float64)
         return np.stack([g, g, g], axis=-1)
@@ -30,7 +44,7 @@ def load_y(path) -> np.ndarray:
     Colour images: BT.601 luma of MATLAB ``rgb2ycbcr``, rounded to 8 bits.  Single-channel images
     are scored on their raw intensity, as the evaluation code of the super-resolution literature does.
     """
-    im = Image.open(path)
+    im = open_image(path)
     if im.mode in ("L", "I", "I;16", "F", "1"):
         return np.asarray(im.convert("L"), dtype=np.float64)
     return quantize(rgb_to_y(load_rgb(path)))

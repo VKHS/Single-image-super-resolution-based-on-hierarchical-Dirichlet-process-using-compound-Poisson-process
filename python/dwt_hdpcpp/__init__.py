@@ -13,6 +13,8 @@ Reference implementation of the HDP-CPP method:
   compound-Poisson noise is removed in the learned wavelet domain.
 """
 
+__version__ = "1.2.0"
+
 from .baselines import upscale as baseline_upscale
 from .degradation import (bicubic_degrade, compound_poisson_noise, degrade, ideal_degrade, ideal_upsample,
                           modcrop, quantize, rgb_to_y)
@@ -20,17 +22,16 @@ from .dwt import dwt2, filter_bank, idwt2, wavedec2, waverec2, wzp
 from .filter_learning import FilterLearningConfig, learn_filter, lm_fit
 from .filters import FilterSpec, daub8_start, two_state_seed
 from .hdpcpp import HDPCPP, HDPCPPConfig
-from .imageio_utils import load_y, save_gray, upscale_color
+from .imageio_utils import load_rgb, load_y, save_gray, save_rgb, upscale_color
 from .interscale import InterscaleConfig, train_interscale
 from .metrics import psnr, ssim
 from .model import Model, ModelConfig
-
-__version__ = "1.1.0"
+from .segmentation import Segmentation, segment
 
 __all__ = [
     "Model", "ModelConfig", "FilterSpec", "FilterLearningConfig", "HDPCPP", "HDPCPPConfig",
     "InterscaleConfig", "learn_filter", "lm_fit", "train_interscale", "daub8_start", "two_state_seed",
     "dwt2", "idwt2", "wavedec2", "waverec2", "wzp", "filter_bank", "degrade", "ideal_degrade",
     "bicubic_degrade", "ideal_upsample", "compound_poisson_noise", "modcrop", "quantize", "rgb_to_y",
-    "psnr", "ssim", "load_y", "save_gray", "upscale_color", "baseline_upscale",
+    "segment", "Segmentation", "psnr", "ssim", "load_rgb", "load_y", "save_gray", "save_rgb", "upscale_color", "baseline_upscale",
 ]

@@ -70,7 +70,7 @@ end
 G = load(fullfile(gd, 'golden_lm.mat'));
 spec = hc_filter_spec(2);
 [c, E] = hc_lm_fit(G.X, G.Y, spec, hc_daub8_start(spec), 6);
-hc_assert_close('LM highest-PSNR filter', c(:)', G.c, 1e-7);
+hc_assert_close('LM highest-PSNR filter', c(:)', G.c, 1e-11);
 hc_assert_close('LM squared error (relative)', E / G.E, 1, 1e-9);
 % ---- chapter 11: folding, exact risk, sufficient statistics
 G = load(fullfile(gd, 'golden_risk.mat'));
@@ -94,9 +94,9 @@ for s = [2 3]
     hc_assert_close(sprintf('statistics B x%d (relative)', s), st.B / st.yy, G.(k('B')) / G.(k('yy')), 1e-12);
     hc_assert_close(sprintf('statistics Q x%d (relative)', s), st.Q / st.yy, G.(k('Q')) / G.(k('yy')), 1e-12);
     [~, E, cov, a] = hc_ls_filter(st, spec);
-    hc_assert_close(sprintf('least-squares filter x%d', s), a', G.(k('a')), 1e-8);
+    hc_assert_close(sprintf('least-squares filter x%d', s), a', G.(k('a')), 1e-11);
     hc_assert_close(sprintf('its squared error x%d (relative)', s), E / G.(k('E')), 1, 1e-10);
-    hc_assert_close(sprintf('its Laplace covariance x%d (relative)', s), cov / max(cov(:)), G.(k('cov')) / max(cov(:)), 1e-7);
+    hc_assert_close(sprintf('its Laplace covariance x%d (relative)', s), cov / max(cov(:)), G.(k('cov')) / max(cov(:)), 1e-10);
 end
 % ---- chapter 11: matched transform, blind noise estimate
 G = load(fullfile(gd, 'golden_noise.mat'));
@@ -111,6 +111,15 @@ for q = 1:4
 end
 e = hc_estimate_noise(G.noisy);
 hc_assert_close('blind noise estimate (a, sigma^2)', [e.a, e.sigma2], [G.a_hat, G.sigma2_hat], 1e-5);
+% ---- the tight frame next to a learned bank and the noise removal with it
+G = load(fullfile(gd, 'golden_denoise.mat'));
+for name = {'bicubic_x2', 'ideal_x3'}
+    model = hc_load_model(fullfile(fileparts(fileparts(here)), 'models', ['hdpcpp_' name{1} '.mat']));
+    T = hc_tight_bank(model.bank, model.scale);
+    hc_assert_close([name{1} ' tight bank'], cat(1, T{:}), G.([name{1} '_tight']), 1e-12);
+    X = hc_denoise(G.([name{1} '_noisy']), model.bank, model.scale, 1.3, 2.0);
+    hc_assert_close([name{1} ' noise removal'], X, G.([name{1} '_clean']), 1e-8);
+end
 % ---- complete pipeline with the bundled models
 files = dir(fullfile(gd, 'golden_pipeline_*.mat'));
 root = fileparts(here);

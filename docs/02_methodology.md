@@ -203,7 +203,8 @@ $`\mathbf c`$, so its Jacobian is exact,
 Maximising the PSNR is minimising $`\lVert Y_j - \hat Y_j\rVert_F^2`$ over the free normalised
 coefficients (DC and alias zeros held). Levenberg–Marquardt with Marquardt scaling
 $`\mathrm{diag}(J^{\mathsf T}J)`$ ($`\lambda_0 = 10^{-3}`$, ×4 after a rejected step, ÷3 after an
-accepted one, 8 iterations) starts from the current posterior filter. The Gauss–Newton (Laplace)
+accepted one, 8 iterations) starts from the current posterior filter and ends with a few plain Gauss–Newton
+steps, which fix the last digits ([Sect. 4.4](04_implementation_details.md#44-numerics)). The Gauss–Newton (Laplace)
 approximation gives the reliability of every coefficient,
 
 ```math
@@ -217,7 +218,7 @@ little about the coefficient there. With these weights the average of the pairs 
 filter with the highest mean PSNR over the bank (Theorem 15 d,
 [Sect. 11.15](11_mathematics.md#1115-sufficient-statistics-and-the-learning-curve)).
 
-*Code:* `filter_learning.wzp_and_jacobian`, `lm_fit` · MATLAB `hc_wzp_jacobian`, `hc_lm_fit`.
+*Code:* `filter_learning.wzp_and_jacobian`, `lm_fit`, `polish` · MATLAB `hc_wzp_jacobian`, `hc_lm_fit`, `hc_polish`.
 
 ## 2.6 The HDP-CPP: clusters placed by a compound Poisson process
 
@@ -524,8 +525,10 @@ $`\mathcal N(0, 1)`$; (2) every detail sub-band of the two-level learned decompo
 two-state model of Eq. (2) — red (small) and blue (large) coefficients with variances
 $`s_\mathrm{red}^2 + s_n^2`$ and $`s_\mathrm{blue}^2 + s_n^2`$, $`s_n^2`$ the noise variance carried to the band
 by the filters — by EM, and shrunk to the posterior mean
-$`\mathbb E[w \mid c] = \sum_S P(S \mid c)\, s_S^2/(s_S^2 + s_n^2)\, c`$; only the removed part is synthesised and
-subtracted, so the step does not rely on perfect reconstruction; (3) the closed-form approximation of
+$`\mathbb E[w \mid c] = \sum_S P(S \mid c)\, s_S^2/(s_S^2 + s_n^2)\, c`$; the removed part is synthesised and
+subtracted. The learned bank is not a tight frame, because it amplifies what the down-sampling has weakened, so this step uses the
+tight frame closest to it (`dwt.tight_bank`, [Proposition 20](11_mathematics.md#1120-the-tight-frame-next-to-the-learned-bank)): with the
+learned bank itself the noise would be subtracted up to 3.2 (×2) or 10 times (×3); (3) the closed-form approximation of
 the exact unbiased inverse of the transform (Mäkitalo and Foi, 2013), held at zero for
 $`D \le f(0) = 2\sqrt{3/8}`$: no mean $`x \ge 0`$ has a smaller expected transform, and below that point
 the closed form turns negative and then grows without bound as $`D \to 0`$, which turned denoised dark
@@ -546,8 +549,8 @@ pixels) on the output; $`\sigma = 0`$ (off) for clean inputs, where every $`\sig
 ([Sect. 5.9](05_experiments_and_ablation.md#59-compound-poisson-noise-and-the-post-filter)).
 
 *Code:* `degradation.compound_poisson_noise`, `cpp_dispersion`, `denoise.gat`, `inverse_gat`,
-`two_state_shrink`, `denoise`, `post_filter` · MATLAB `hc_gat`, `hc_inverse_gat`,
-`hc_two_state_shrink`, `hc_denoise`, `hc_post_filter`.
+`two_state_shrink`, `denoise`, `post_filter`, `dwt.tight_bank` · MATLAB `hc_gat`, `hc_inverse_gat`,
+`hc_two_state_shrink`, `hc_denoise`, `hc_post_filter`, `hc_tight_bank`.
 
 ## 2.12 Complexity
 

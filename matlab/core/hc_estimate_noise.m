@@ -28,5 +28,6 @@ for it = 1:60
     th = new;
     if done, break; end
 end
+if th(2) < 1e-3 && th(1) < 1e-2, th = [0; 0]; end        % less than the rounding to grey levels: no noise
 e = struct('a', th(2), 'sigma2', th(1), 'sigma_r', sqrt(th(1)), 'share', mean(keep));
 end

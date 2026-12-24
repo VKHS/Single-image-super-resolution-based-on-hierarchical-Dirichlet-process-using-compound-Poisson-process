@@ -1,17 +1,21 @@
 # 9. Tests and smoke tests
 
 ```bash
-python -m pytest python/tests -q          # Python: unit, sampler-correctness and smoke tests
+python -m pytest                          # Python: unit, sampler-correctness and smoke tests, tools, examples, documents
+python reproduce.py                       # recompute published results and compare them (chapter 13)
 ```
 
 ```matlab
 >> cd matlab; setup_paths; run_all_tests  % MATLAB / Octave: parity with Python and smoke test
 ```
 
-The Python suite — 182 tests, about two minutes on one core — runs with the files of the repository alone (the
-redistributable images of `data/test_images` and the bundled models). Two groups of tests are skipped where something is missing:
-those of the C kernel of the sampler, which is compiled during the tests, without a C compiler, and seven experiments on real images
-without the fetched image banks.
+The Python suite — 245 tests, about three minutes on one core — runs with the files of the repository alone (the
+redistributable images of `data/test_images` and the bundled models). Three groups of tests are skipped where something is missing:
+those of the C kernel of the sampler, which is compiled during the tests, without a C compiler; those of the browser demo without Node.js; and seven experiments on
+real images without the fetched image banks.
+
+[`tests.yml`](../.github/workflows/tests.yml) runs the suite and the quick level of `reproduce.py` for every push and every pull request: on Linux with the pinned, the oldest and the
+newest packages, on Linux for ARM, on macOS and on Windows; the MATLAB tests in GNU Octave; the installed package from its command line; and the Docker image.
 
 ## 9.1 Python
 
@@ -42,6 +46,7 @@ without the fetched image banks.
 | | `test_crt_mean_and_large_counts` | CRT counts: exact mean, Poisson tail for 10⁹ customers |
 | `test_filter_learning.py` | `test_jacobian_matches_finite_differences` | exact Jacobian of the reconstruction |
 | | `test_lm_recovers_a_known_filter` | Levenberg–Marquardt recovers a known filter to 10⁻⁶ |
+| | `test_the_fit_does_not_hang_on_the_last_digit`, `test_polish_leaves_what_has_not_converged` | the coefficients of a pair from the images, from their statistics and from another start agree to 10⁻¹²; a fit that has not converged stays |
 | | `test_learn_filter_improves_on_the_start` | sequential HDP-CPP learning beats the Daub-8 start by more than 0.1 dB and stays within 0.15 dB of pooled least squares; DC and symmetry held |
 | | `test_x3_filter_learning` | ×3: DC = √3 and the alias zero at 2π/3 held |
 | `test_interscale_and_denoise.py` | `test_least_squares_targets_reproduce_a_synthesised_residual` | conjugate-gradient sub-band targets reproduce a residual (×3, where analysis alone is off by more than 10×) |
@@ -60,6 +65,9 @@ without the fetched image banks.
 | | `test_t7_…`, `test_t8_…`, `test_t9_…` | zero coefficients, variance and kurtosis of Haar coefficients; constant blocks of a line mosaic; covariance of the prior; marginal step law, closest geometric law |
 | | `test_t10_t11_sampler_reproduces_the_exact_posterior` | three step laws: Python and C sampler against the posterior summed over all paths |
 | | `test_t11_geweke_test_of_the_python_sweep`, `test_t11_independent_runs_keep_the_prior_law` | the sweep leaves the posterior invariant; the update of release 1.0 fails the second test |
+| | `test_native_chain_is_the_same_on_every_system` | the state of the C chain after 400 sweeps, five models, against stored values: no dependence on compiler, processor or operating system |
+| | `test_native_chain_does_not_hang_on_the_last_digit` | the C sampler with an artificial error in the last digit of every `log`, `exp`, `log1p` and `lgamma` next to the sampler as it is: 40,000 sweeps, three step laws, the same segments and states, α and γ to 1e-6 |
+| | `test_very_large_gamma_and_poisson_variates` | mean and variance for parameters of 10⁹ and 10³⁰, finite values at 10²⁰⁰ |
 | | `test_native_kernel_messages_match_python` | duration tables and messages of the C kernel, 1e-11 |
 | | `test_t12_price_and_detection_probability` | exact Bayes factors against the closed-form detection probability |
 | | `test_t13_…` | bicubic, Lanczos and linear interpolation are diagonal up to folding (leakage below 1e-13); the degradations in the DCT domain |
@@ -67,6 +75,7 @@ without the fetched image banks.
 | | `test_t15_…` | sufficient statistics give the image-domain error (1e-10), the Levenberg–Marquardt filter and its covariance; learning rate of a Gaussian field; the filters of lowest pooled error and of highest mean PSNR as averages of the single-pair filters, and the pair that decides alone |
 | | `test_t16_…`, `test_p17_…` | on a Gaussian field the detail path cannot win; blind noise estimate near the Cramér–Rao bound |
 | | `test_t18_…`, `test_t19_…` | ratio of the laws with K atoms and with the Dirichlet process: by hand for three labels, mean 1, first-order distance; error change by the gain of a band; scale-free, blurred and Gaussian fields through self-validation |
+| | `test_p20_…` | the tight frame closest to a learned bank (×2, ×3): frame bounds 1, the symmetries of the filters stay, other tight frames are farther away; noise removal with a model of bicubic images, which release 1.1 made worse |
 | `test_synthetic_data.py` | `test_every_data_result_model_and_figure_file_has_a_tag`, `test_result_tables_carry_the_tag_column` | **the data tags**: no file without a tag, every row of every table tagged as the registry says |
 | | `test_synthetic_images_are_named_and_tagged`, `test_a_copied_file_keeps_its_tag` | names, PNG text entries, manifest |
 | | `test_the_images_are_reproduced_from_the_manifest` | regenerated images have the stored SHA-256 |
@@ -78,11 +87,20 @@ without the fetched image banks.
 | | `test_noisy_input_is_denoised` | the noise removal inside the up-scaling raises the PSNR by more than 1 dB |
 | | `test_bundled_models_beat_bicubic` | every bundled model beats bicubic by more than 0.2 dB on a held-out test image |
 | | `test_command_line` | `upscale`, `evaluate`, `info` |
+| `test_tools.py` | `test_registry_of_the_image_banks`, `test_fetch_refuses_a_file_with_another_content` | 310 files with size and SHA-256; a changed or damaged file is refused |
+| | `test_compare_…`, `test_published_scores_of_the_test_images`, `test_banks_by_name_and_by_folder`, `test_method_from_a_file` | the benchmark tool gives the published numbers, takes a function, a file, a bank or a folder |
+| | `test_upscale_command_…`, `test_commands_report_errors_without_a_traceback`, `test_info_and_benchmark_commands`, `test_training_from_a_folder_of_images`, `test_bundled_models` | the command line: names of the output, colour, messages for wrong input, training on your own images |
+| `test_segmentation.py` | seven tests | `segment` finds known changes, does not depend on scale and shift, agrees between Python and C, finds the drop of the Nile in 1899, finds nothing in a constant signal, refuses wrong input |
+| `test_reproduce.py` | `test_every_published_result_has_a_step` | **no result without a recipe**: every table, model and figure is made by a step of `reproduce.py` |
+| | `test_steps_are_consistent`, `test_pinned_versions`, `test_one_step_from_the_command_line`, `test_reports_of_several_machines` | scripts exist, needed steps run first; `requirements-lock.txt` pins all packages; a step runs and writes its report; one table from the reports of two machines |
+| | `test_comparison_of_tables`, `…_of_numbers_inside_a_cell`, `…_of_models_and_images` | what counts as identical, equal and different |
+| `test_browser_demo.py` | five tests | the JavaScript of the [demo](demo/index.html) gives the image of the Python package (the same grey level in more than 99.9 % of the pixels, ×2 and ×3), the page holds the current models |
+| `test_examples.py` | six tests | every script of [`examples/`](../examples) and the [notebook](../notebooks/quickstart.ipynb) runs and finds what its text says: gains over bicubic, the drop of the Nile |
 
 ## 9.2 MATLAB / Octave
 
 | File | What it checks |
 |---|---|
-| `tests/test_parity.m` | every deterministic stage against the Python golden vectors (`matlab/tests/golden`): filters, all 2D-DWT bands, wavelet zero padding, least-squares targets, degradations, `imresize`, PSNR, SSIM, patches, HDP-CPP duration tables and messages (Poisson, geometric and negative-binomial steps), Levenberg–Marquardt, the sufficient statistics and exact risk of [chapter 11](11_mathematics.md), matched transforms, blind noise estimate, the corrected gains, and the complete up-scaling with each bundled model (sub-bands, ρ, LL path, output) — 176 checks |
-| `tests/smoke_test.m` | messages against the sum over all 81 segmentations; the sampler against the exact posterior; a small model trained in MATLAB improves on the Daub-8 start; denoising raises the PSNR |
+| `tests/test_parity.m` | every deterministic stage against the Python golden vectors (`matlab/tests/golden`): filters, all 2D-DWT bands, wavelet zero padding, least-squares targets, degradations, `imresize`, PSNR, SSIM, patches, HDP-CPP duration tables and messages (Poisson, geometric and negative-binomial steps), Levenberg–Marquardt, the sufficient statistics and exact risk of [chapter 11](11_mathematics.md), matched transforms, blind noise estimate, the tight frame and the noise removal with it, the corrected gains, and the complete up-scaling with each bundled model (sub-bands, ρ, LL path, output) — 180 checks |
+| `tests/smoke_test.m` | messages against the sum over all 81 segmentations; the sampler against the exact posterior; the number of tables of 10¹⁴ customers; no noise found in an image without noise; a small model trained in MATLAB improves on the Daub-8 start; denoising raises the PSNR |
 | `tests/run_all_tests.m` | runs both |

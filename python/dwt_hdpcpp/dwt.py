@@ -186,6 +186,38 @@ def filter_bank(h, scale: int) -> list[np.ndarray]:
     return modulated_bank(h, scale)
 
 
+@lru_cache(maxsize=64)
+def _tight_cached(filters: tuple, scale: int, size: int, tol: float) -> tuple:
+    bank = np.array([np.frombuffer(f, dtype=np.float64) for f in filters])
+    L, n = bank.shape[1], scale * size
+    F = np.fft.fft(np.pad(bank, ((0, 0), (0, n - L))), axis=1)                              # (bands, n) responses
+    M = F.reshape(len(bank), scale, size).transpose(2, 0, 1)                               # M[w, b, k] = F_b(w + 2 pi k / s)
+    U, sv, V = np.linalg.svd(M, full_matrices=False)
+    if sv.min() <= 1e-4 * sv.max():
+        raise ValueError("the bank loses a frequency: no tight frame is close to it")
+    T = np.sqrt(scale) * (U @ V)                                                           # the polar factor of M / sqrt(s)
+    f = np.real(np.fft.ifft(T.transpose(1, 2, 0).reshape(len(bank), n), axis=1))
+    f = np.roll(f, (n - L) // 2, axis=1)                                                   # the old filter starts at (n - L) / 2
+    size_ = np.abs(f).max(axis=0)
+    R = (n - L) // 2 - int(np.flatnonzero(size_ > tol * size_.max())[0])
+    return tuple(f[:, (n - L) // 2 - R:(n - L) // 2 + L + R])
+
+
+def tight_bank(bank, scale: int, size: int = 2048, tol: float = 1e-6) -> list[np.ndarray]:
+    """The tight frame closest to a filter bank with ``scale`` filters (docs/11, Proposition 20).
+
+    Synthesis after analysis is the identity for a tight frame.  For the learned bank it is not: the up-scaling
+    filter restores what the down-sampling has weakened, so A^T A has gains up to 1.8 (x2) and 3.2 (x3).  A denoiser
+    that subtracts the synthesis of the coefficients it removed would then subtract the noise more than once.
+
+    At every frequency the responses F_b(w + 2 pi k / s) / sqrt(s) form an s x s matrix; the bank is a tight frame when
+    all of them are unitary, and the closest unitary matrix is the polar factor.  For s = 2 this divides both filters
+    by sqrt(P), P(w) = (|H(w)|^2 + |H(w + pi)|^2) / 2.  The new filters keep the centre and the symmetries of the old
+    ones and are longer; they are cut where they fall below ``tol`` times their largest value.
+    """
+    return [f.copy() for f in _tight_cached(tuple(np.ascontiguousarray(f, dtype=np.float64).tobytes() for f in bank), scale, size, tol)]
+
+
 def band_name(key, scale: int) -> str:
     if scale == 2 and key in BAND_NAMES_X2:
         return BAND_NAMES_X2[key]

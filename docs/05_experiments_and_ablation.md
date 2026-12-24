@@ -44,7 +44,7 @@ PSNR (dB) / SSIM, mean over the image bank; best PSNR in bold.
 <!-- BEGIN:main_x2_bicubic -->
 | Image bank | bicubic | Lanczos-3 | ideal (DCT) | Daub-8 start | HDP-CPP, LL path | **HDP-CPP** |
 |---|---|---|---|---|---|---|
-| Set5 | 33.65 / 0.9296 | 34.28 / 0.9357 | 34.51 / 0.9352 | 34.55 / 0.9395 | 35.21 / 0.9429 | **35.60** / 0.9476 |
+| Set5 | 33.65 / 0.9296 | 34.29 / 0.9357 | 34.51 / 0.9352 | 34.55 / 0.9395 | 35.21 / 0.9429 | **35.60** / 0.9476 |
 | Set14 | 30.23 / 0.8684 | 30.68 / 0.8784 | 30.81 / 0.8776 | 30.93 / 0.8861 | 31.40 / 0.8959 | **31.71** / 0.8992 |
 | B100 | 29.55 / 0.8429 | 29.91 / 0.8543 | 29.99 / 0.8538 | 30.17 / 0.8638 | 30.55 / 0.8769 | **30.75** / 0.8797 |
 | U100 | 26.87 / 0.8399 | 27.25 / 0.8496 | 27.33 / 0.8439 | 27.50 / 0.8589 | 27.91 / 0.8667 | **28.21** / 0.8738 |
@@ -409,21 +409,43 @@ a" = events worth a grey levels each (variance a·x); "cpp" adds Gaussian marks
 <!-- BEGIN:noise -->
 | Noise (LR image) | LR PSNR | bicubic | HDP-CPP, no denoising | HDP-CPP + post-filter 0.7 | HDP-CPP + CPP denoising | HDP-CPP + CPP denoising + post-filter 0.5 |
 |---|---|---|---|---|---|---|
-| poisson a=0.25 | 33.62 | 29.73 / 0.807 | 29.77 / 0.793 | 30.09 / 0.826 | 30.57 / 0.838 | 30.53 / 0.843 |
-| poisson a=1 | 27.60 | 27.00 / 0.671 | 26.34 / 0.633 | 27.71 / 0.709 | 28.39 / 0.753 | 28.46 / 0.764 |
-| poisson a=4 | 21.58 | 22.68 / 0.462 | 21.56 / 0.414 | 23.70 / 0.510 | 25.36 / 0.611 | 25.56 / 0.629 |
-| cpp a=1, sD=0.5, sr=2 | 26.51 | 26.33 / 0.636 | 25.56 / 0.595 | 27.10 / 0.678 | 27.90 / 0.732 | 27.99 / 0.744 |
+| poisson a=0.25 | 33.62 | 29.73 / 0.807 | 29.77 / 0.793 | 30.09 / 0.826 | 30.58 / 0.840 | 30.50 / 0.844 |
+| poisson a=1 | 27.60 | 27.00 / 0.671 | 26.34 / 0.633 | 27.71 / 0.709 | 28.52 / 0.768 | 28.51 / 0.775 |
+| poisson a=4 | 21.58 | 22.68 / 0.462 | 21.56 / 0.414 | 23.70 / 0.510 | 25.89 / 0.666 | 25.92 / 0.673 |
+| cpp a=1, sD=0.5, sr=2 | 26.51 | 26.33 / 0.636 | 25.56 / 0.595 | 27.10 / 0.678 | 28.07 / 0.752 | 28.07 / 0.759 |
 <!-- END:noise -->
 
 Up-scaling a noisy image without denoising enlarges the noise with the image: HDP-CPP then falls
 below bicubic interpolation from a = 1 on. The compound-Poisson denoising inside the up-scaling
-(generalised Anscombe transform, two-state shrinkage of the learned two-level decomposition)
-reverses this: +0.84 to +2.68 dB over bicubic interpolation of the noisy image, +0.80 to
-+3.81 dB over HDP-CPP without denoising, and higher SSIM in every setting; the gain grows with the
-noise. (Measured with the inverse transform held at zero below $`f(0)`$; before this correction,
-[Sect. 10.13](10_poisson_family.md#1013-noise-models-of-the-poisson-family-in-the-up-scaling), the
-denoised results at a = 0.25 and a = 1 were 0.06–0.08 dB lower.) A Gaussian post-filter alone recovers part of the loss (+0.36 to +1.02 dB over bicubic), and
-after denoising a post-filter of σ = 0.5 adds 0.07–0.20 dB from a = 1 on.
+(generalised Anscombe transform, two-state shrinkage of a two-level decomposition)
+reverses this: +0.85 to +3.20 dB over bicubic interpolation of the noisy image, +0.81 to
++4.33 dB over HDP-CPP without denoising, and higher SSIM in every setting; the gain grows with the
+noise. A Gaussian post-filter alone recovers part of the loss (+0.36 to +1.02 dB over bicubic);
+after denoising a post-filter of σ = 0.5 changes the PSNR by −0.08 to +0.04 dB and raises the SSIM a little.
+
+**The filter bank of the noise removal.** The learned filters amplify the frequencies that the down-sampling has weakened. A denoiser that decomposes the image with them subtracts
+the noise more than once ([Proposition 20](11_mathematics.md#1120-the-tight-frame-next-to-the-learned-bank)); releases 1.0 and 1.1 did so. The noise removal now uses the
+tight frame closest to the learned bank. PSNR (dB) on Set5 + Set14 for the four models (`run_experiments.py noisebank`):
+
+<!-- BEGIN:noise_bank -->
+| Model | Noise | bicubic | HDP-CPP, no denoising | bank as learned (release 1.1) | tight frame | difference |
+|---|---|---|---|---|---|---|
+| ×2, ideal | poisson a = 0.25 | 29.73 | 29.77 | 30.57 | **30.58** | +0.01 |
+| ×2, ideal | poisson a = 1 | 27.00 | 26.34 | 28.39 | **28.52** | +0.13 |
+| ×2, ideal | poisson a = 4, σ_r = 3 | 22.61 | 21.48 | 25.31 | **25.84** | +0.53 |
+| ×2, bicubic | poisson a = 0.25 | 29.46 | 28.55 | 28.85 | **30.12** | +1.27 |
+| ×2, bicubic | poisson a = 1 | 26.85 | 24.38 | 24.77 | **28.01** | +3.24 |
+| ×2, bicubic | poisson a = 4, σ_r = 3 | 22.55 | 19.11 | 19.35 | **25.55** | +6.20 |
+| ×3, ideal | poisson a = 0.25 | 27.52 | 27.62 | **27.98** | 27.97 | -0.01 |
+| ×3, ideal | poisson a = 1 | 25.61 | 25.15 | 26.44 | **26.48** | +0.04 |
+| ×3, ideal | poisson a = 4, σ_r = 3 | 21.95 | 20.97 | 24.03 | **24.35** | +0.32 |
+| ×3, bicubic | poisson a = 0.25 | 27.33 | 26.92 | 26.87 | **27.63** | +0.77 |
+| ×3, bicubic | poisson a = 1 | 25.48 | 23.76 | 23.50 | **25.96** | +2.46 |
+| ×3, bicubic | poisson a = 4, σ_r = 3 | 21.89 | 19.06 | 18.40 | **23.94** | +5.54 |
+<!-- END:noise_bank -->
+
+With the models for the ideal degradation the old noise removal worked and the new one gains up to 0.53 dB where the noise is strong. With the models for bicubic LR images the old one
+gained 0.2 to 0.4 dB at ×2 and lost at ×3, where it made a noisy image worse; the new one gains 0.8 to 6.2 dB over it and beats bicubic interpolation in every row.
 
 Gaussian post-filter of standard deviation σ (HR pixels) on the output, without denoising, mean
 PSNR (dB) on Set5 + Set14:

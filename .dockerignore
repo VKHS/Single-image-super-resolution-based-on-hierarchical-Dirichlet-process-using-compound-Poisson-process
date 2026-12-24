@@ -1,0 +1,10 @@
+.git
+.github
+reproduced
+data/external
+results/cache
+build
+dist
+**/__pycache__
+**/*.egg-info
+**/.pytest_cache

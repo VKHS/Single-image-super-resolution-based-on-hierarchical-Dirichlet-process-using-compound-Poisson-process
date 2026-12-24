@@ -353,8 +353,8 @@ above 1/2 within one bin of a true one.
 |  | NB steps, r learned | **0.0457** ± 0.0027 | 0.847 | +2.09 | 13.2 | 12.8 |
 |  | geometric steps (HDP-HMM) | 0.0617 ± 0.0028 | 0.845 | +8.55 | 13.2 |  |
 | geometric | Poisson steps (HDP-CPP) | 0.0932 ± 0.0048 | 0.803 | +16.11 | 13.7 |  |
-|  | NB steps, r = 4 | **0.0530** ± 0.0037 | 0.826 | +2.48 | 13.7 |  |
-|  | NB steps, r learned | 0.0535 ± 0.0037 | 0.823 | +1.58 | 13.7 | 11.8 |
+|  | NB steps, r = 4 | **0.0529** ± 0.0037 | 0.826 | +2.48 | 13.7 |  |
+|  | NB steps, r learned | 0.0535 ± 0.0037 | 0.823 | +1.60 | 13.7 | 11.8 |
 |  | geometric steps (HDP-HMM) | 0.0638 ± 0.0045 | 0.836 | +7.31 | 13.7 |  |
 <!-- END:poisson_durations_synthetic -->
 
@@ -363,7 +363,7 @@ segment-count errors are positive), and the Poisson step most when the segments 
 width: on geometric steps it finds 16.1 segments too many and its Brier score (0.093) is 1.5 to 1.8
 times that of the other three laws. On Poisson steps the Poisson prior beats the geometric one
 (0.045 against 0.059) but not the negative-binomial ones (0.039 with r = 4, 0.038 with r learned).
-The negative-binomial step with a learned shape is the best or within 0.0005 of the best for all
+The negative-binomial step with a learned shape is the best or within 0.0006 of the best for all
 three truths, over-segments least (+1.6 to +2.1 segments) and has the lowest Brier score on 38 of the
 60 Poisson data sets. Its learned shapes move in the expected direction — 15.4 on Poisson steps,
 12.8 on NB(4) steps, 11.8 on geometric steps, against 18.3 for the mean of the uniform prior on the
@@ -414,29 +414,29 @@ PSNR / SSIM against the clean HR image; `run_poisson.py noise`):
 <!-- BEGIN:poisson_noise -->
 | Noise on the LR image (Set5 + Set14, ×2) | LR PSNR | bicubic | HDP-CPP, no denoising | HDP-CPP + Poisson GAT (a = 1) | HDP-CPP + matched transform | matched transform |
 |---|---|---|---|---|---|---|
-| Poisson | 27.60 | 27.00 / 0.671 | 26.34 / 0.633 | **28.39** / 0.753 | **28.39** / 0.753 | GAT a = 1 |
-| Poisson–Gaussian, σr = 4 | 27.02 | 26.64 / 0.650 | 25.93 / 0.609 | 28.00 / 0.729 | **28.13** / 0.742 | GAT a = 1, σr = 4 |
-| EMCCD: compound Poisson–exponential, g = 1 | 24.60 | 25.02 / 0.573 | 24.09 / 0.527 | 25.93 / 0.618 | **26.97** / 0.691 | GAT a = 2 |
-| mixed Poisson (gamma), L = 50 | 21.87 | 22.97 / 0.499 | 21.88 / 0.455 | 23.25 / 0.511 | **25.45** / 0.625 | NB VST L = 50 |
-| afterpulsing: Hawkes / Borel clusters, n = 0.3 | 24.51 | 24.95 / 0.569 | 24.01 / 0.523 | 25.84 / 0.613 | **26.93** / 0.687 | GAT a = 2.04 |
-| filtered shot noise, a = 4, Gaussian h of σ = 0.7 px | 29.28 | 27.19 / 0.734 | 27.28 / 0.733 | 27.33 / 0.743 | **28.04** / 0.778 | GAT a = 0.67 |
+| Poisson | 27.60 | 27.00 / 0.671 | 26.34 / 0.633 | **28.52** / 0.768 | **28.52** / 0.768 | GAT a = 1 |
+| Poisson–Gaussian, σr = 4 | 27.02 | 26.64 / 0.650 | 25.93 / 0.609 | 28.17 / 0.745 | **28.28** / 0.760 | GAT a = 1, σr = 4 |
+| EMCCD: compound Poisson–exponential, g = 1 | 24.60 | 25.02 / 0.573 | 24.09 / 0.527 | 26.14 / 0.629 | **27.24** / 0.721 | GAT a = 2 |
+| mixed Poisson (gamma), L = 50 | 21.87 | 22.97 / 0.499 | 21.88 / 0.455 | 23.41 / 0.518 | **25.95** / 0.670 | NB VST L = 50 |
+| afterpulsing: Hawkes / Borel clusters, n = 0.3 | 24.51 | 24.95 / 0.569 | 24.01 / 0.523 | 26.05 / 0.624 | **27.22** / 0.719 | GAT a = 2.04 |
+| filtered shot noise, a = 4, Gaussian h of σ = 0.7 px | 29.28 | 27.19 / 0.734 | 27.28 / 0.733 | 27.23 / 0.743 | **28.11** / 0.785 | GAT a = 0.67 |
 <!-- END:poisson_noise -->
 
 <!-- BEGIN:poisson_noise_white -->
-Filtered shot noise with the matched variance but the white-noise sub-band power: 27.50 dB / 0.751, against 28.04 dB with the sub-band power of its covariance and 27.28 dB without denoising.
+Filtered shot noise with the matched variance but the white-noise sub-band power: 27.49 dB / 0.753, against 28.11 dB with the sub-band power of its covariance and 27.28 dB without denoising.
 <!-- END:poisson_noise_white -->
 
 The Poisson row reproduces [Sect. 5.9](05_experiments_and_ablation.md#59-compound-poisson-noise-and-the-post-filter)
 (same seeds). For the five models whose pixels are independent, the matched transform beats the
-Poisson assumption wherever the two differ — by 0.13 dB with read noise, 1.03 dB for the EMCCD gain,
-2.20 dB for the mixed Poisson law and 1.09 dB for afterpulsing — and raises the PSNR of the up-scaling
-by 2.04–3.57 dB over no denoising and by 1.39–2.48 dB over bicubic interpolation of the noisy image.
+Poisson assumption wherever the two differ — by 0.11 dB with read noise, 1.11 dB for the EMCCD gain,
+2.54 dB for the mixed Poisson law and 1.18 dB for afterpulsing — and raises the PSNR of the up-scaling
+by 2.18–4.07 dB over no denoising and by 1.52–2.97 dB over bicubic interpolation of the noisy image.
 The compound laws need only their dispersion: the EMCCD model (exponential marks) and the afterpulsing
 model (Borel marks) have different mark laws, nearly the same dispersion (2 and 2.04), and gain the
-same (2.88 and 2.92 dB). The quadratic variance of the mixed law needs its own transform: the Poisson
-GAT recovers 1.37 dB of the 3.57 dB. The filtered shot noise is correlated across pixels: with the
-matched variance but the white-noise sub-band power the denoiser gains 0.22 dB, with the sub-band
-power of the covariance given by Campbell's theorem 0.76 dB, and the Poisson GAT 0.05 dB.
+same (3.16 and 3.22 dB). The quadratic variance of the mixed law needs its own transform: the Poisson
+GAT recovers 1.53 dB of the 4.07 dB. The filtered shot noise is correlated across pixels: with the
+matched variance but the white-noise sub-band power the denoiser gains 0.21 dB, with the sub-band
+power of the covariance given by Campbell's theorem 0.83 dB, and the Poisson GAT loses 0.05 dB.
 
 ![Noise study](figures/poisson/p09_noise_study.png)
 
@@ -447,7 +447,9 @@ the earlier implementation returned large values for them — isolated bright pi
 The inverse is now held at zero for $`D \le 2\sqrt{3/8}`$ (no mean $`x \ge 0`$ has a smaller expected transform),
 in Python and MATLAB. The measurements of [Sect. 5.9](05_experiments_and_ablation.md#59-compound-poisson-noise-and-the-post-filter)
 were repeated: the denoised results rise by 0.06–0.08 dB at a = 0.25 and a = 1, those at a = 4 and of
-the compound setting do not change at two decimals, and the post-filter study is unchanged.
+the compound setting do not change at two decimals, and the post-filter study is unchanged. (Release 1.2 changed the
+filter bank of the noise removal as well, [Sect. 5.9](05_experiments_and_ablation.md#59-compound-poisson-noise-and-the-post-filter);
+the numbers of this section are those of the new bank.)
 
 ## 10.14 Every check
 

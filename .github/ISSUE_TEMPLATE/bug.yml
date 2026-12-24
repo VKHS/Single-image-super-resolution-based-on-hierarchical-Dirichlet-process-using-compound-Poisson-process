@@ -1,0 +1,16 @@
+name: Something does not work
+description: An error message, a wrong result, a page that cannot be understood
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: The command or the lines of code, and the complete message. If a picture is needed to see it, attach it.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "The output of: python -m dwt_hdpcpp --version, python --version, and your operating system"

@@ -22,8 +22,10 @@ low pass filter" (abstract, Sect. 3).
 
    fitted by EM; the posterior mean
    E[w | c] = sum_S P(S | c) s_S^2 / (s_S^2 + s_n^2) c removes the noise.
-   Only the removed part is synthesised and subtracted, so the operation does
-   not depend on the learned filter bank being a perfect-reconstruction bank.
+   The removed part is synthesised and subtracted.  The learned bank is not a
+   tight frame - synthesis after analysis has the gain P(w), up to 1.8 for the
+   models of bicubic LR images - so the decomposition uses the tight frame next
+   to it (``dwt.tight_bank``), which subtracts the noise once and not P times.
 3. **Inverse transform** - the closed-form approximation of the exact unbiased
    inverse (Makitalo and Foi, IEEE TIP 2013).
 4. **Post-filter** - a Gaussian low-pass of standard deviation ``sigma`` (HR
@@ -36,7 +38,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.ndimage import gaussian_filter
 
-from .dwt import wavedec2, waverec2
+from .dwt import tight_bank, wavedec2, waverec2
 
 SQRT32 = float(np.sqrt(1.5))
 
@@ -86,12 +88,12 @@ def two_state_shrink(c: np.ndarray, sn2: float) -> np.ndarray:
     return (rb * s2b / vb + (1 - rb) * s2r / vr) * c
 
 
-def denoise(X: np.ndarray, bank, scale: int, a: float, sigma_r: float = 0.0, levels: int = 2) -> np.ndarray:
+def denoise(X: np.ndarray, bank, scale: int, a: float, sigma_r: float = 0.0, levels: int = 2, tight: bool = True) -> np.ndarray:
     """Remove compound-Poisson noise from an LR image with the learned bank."""
-    return denoise_vst(X, bank, scale, lambda y: gat(y, a, sigma_r), lambda D: inverse_gat(D, a, sigma_r), levels)
+    return denoise_vst(X, bank, scale, lambda y: gat(y, a, sigma_r), lambda D: inverse_gat(D, a, sigma_r), levels, tight=tight)
 
 
-def denoise_law(X: np.ndarray, bank, scale: int, law, levels: int = 2) -> np.ndarray:
+def denoise_law(X: np.ndarray, bank, scale: int, law, levels: int = 2, tight: bool = True) -> np.ndarray:
     """Remove the noise of a compound Poisson law (``theory.stabilise.CompoundNoise``).
 
     The offset of the transform is matched to the third moment of the marks and the inverse is exact
@@ -99,7 +101,7 @@ def denoise_law(X: np.ndarray, bank, scale: int, law, levels: int = 2) -> np.nda
     """
     from .theory.stabilise import MatchedVST
     t = MatchedVST(law, xmax=1.25 * max(float(np.max(X)), 4.0 * law.ratios[0]))
-    return denoise_vst(X, bank, scale, t.forward, t.inverse, levels)
+    return denoise_vst(X, bank, scale, t.forward, t.inverse, levels, tight=tight)
 
 
 _POWER_CACHE: dict = {}
@@ -130,7 +132,7 @@ def subband_noise_power(bank, scale: int, levels: int, kernel: np.ndarray, size:
 
 
 def denoise_vst(X: np.ndarray, bank, scale: int, forward, inverse, levels: int = 2,
-                noise_kernel: np.ndarray | None = None) -> np.ndarray:
+                noise_kernel: np.ndarray | None = None, tight: bool = True) -> np.ndarray:
     """Denoising with any variance-stabilising transform ``forward`` and its unbiased ``inverse``.
 
     ``denoise`` is the case of the generalised Anscombe transform; the noise
@@ -138,8 +140,11 @@ def denoise_vst(X: np.ndarray, bank, scale: int, forward, inverse, levels: int =
     their own transform (``poisson.imaging``).  ``noise_kernel`` h declares noise
     that is correlated across pixels, (h * w) / ||h|| after the transform: the
     noise power of every sub-band is then that of this covariance
-    (``subband_noise_power``) instead of the white-noise power.
+    (``subband_noise_power``) instead of the white-noise power.  ``tight=False``
+    decomposes with the bank as it is, as releases 1.0 and 1.1 did.
     """
+    if tight:
+        bank = tight_bank(bank, scale)
     X = np.asarray(X, dtype=np.float64)
     R0, C0 = X.shape
     q = scale ** levels

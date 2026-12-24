@@ -23,8 +23,18 @@ for it = 1:n_iter
     [H, g] = normal_equations(st, a);
     if max(abs(d)) < 1e-13, break; end
 end
+if n_iter > 0
+    a(fr) = hc_polish(a(fr), @(q) free_equations(st, a, fr, q));
+    H = normal_equations(st, a);
+end
 cov = hc_laplace_covariance(H(fr, fr), E / max(st.pixels - numel(fr), 1), st.yy);
 c = spec.Dinv * (a * sqrt(spec.scale));
+end
+
+function [H, g] = free_equations(st, a, fr, q)
+a(fr) = q;
+[H, g] = normal_equations(st, a);
+H = H(fr, fr); g = g(fr);
 end
 
 function E = sse(st, a)

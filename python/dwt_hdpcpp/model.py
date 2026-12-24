@@ -32,6 +32,7 @@ from .filter_learning import FilterLearningConfig, learn_filter
 from .filters import FilterSpec, daub8_start
 from .interscale import (InterscaleConfig, InterscaleModel, coarse_of, collect_training_data,
                          fit_detail_targets, train_interscale)
+from .paths import MODELS
 
 
 @dataclass
@@ -167,6 +168,8 @@ class Model:
             from .theory.noise import estimate_noise
             e = estimate_noise(X)
             self.last_noise = {"a": e.a, "sigma_r": e.sigma_r}
+            if e.a <= 0.0 and e.sigma_r <= 0.0:                  # no noise found: the image stays as it is
+                return X
             if e.a <= 0.0:                                      # read noise only: a small dispersion, large offset
                 e.a = 1e-3 * max(e.sigma_r, 1e-3)
             return denoise(X, self.bank, self.scale, e.a, e.sigma_r)
@@ -250,6 +253,12 @@ class Model:
         ism = InterscaleModel.from_arrays(d) if "is_pi0" in d.files else None
         return cls(spec, d["c"], ism, float(d["post_sigma"]), bool(int(d["self_validation"])),
                    json.loads(str(d["meta"])), float(d["gain_factor"]) if "gain_factor" in d.files else None)
+
+    @classmethod
+    def bundled(cls, scale: int = 2, degradation: str = "bicubic", train: str = "T91") -> "Model":
+        """A trained model of the repository: ×2 or ×3, for LR images made by ``bicubic`` down-sampling (the usual
+        case) or by the ``ideal`` low-pass of the article; ``train``: ``T91`` or ``synthetic`` images."""
+        return cls.load(MODELS / f"hdpcpp_{'syn_' if train == 'synthetic' else ''}{degradation}_x{scale}.npz")
 
     def summary(self) -> dict:
         out = {"scale": self.scale, "taps": self.spec.length,

@@ -26,8 +26,8 @@ authors:
 repository-code: "https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process"
 url: "https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process"
 license: MIT
-version: "1.1.0"
-date-released: "2026-12-23"
+version: "1.2.0"
+date-released: "2026-12-24"
 keywords:
   - single-image super-resolution
   - discrete wavelet transform

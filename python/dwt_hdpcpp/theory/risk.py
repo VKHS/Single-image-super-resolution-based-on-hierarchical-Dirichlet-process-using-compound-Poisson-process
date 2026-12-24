@@ -36,7 +36,7 @@ import numpy as np
 from scipy.fft import dct, dctn, idct
 from scipy.optimize import minimize
 
-from ..filter_learning import laplace_covariance
+from ..filter_learning import laplace_covariance, polish
 from ..filters import FilterSpec, daub8_start
 from ..resize import KERNELS
 
@@ -426,6 +426,13 @@ def least_squares_filter(st: PairStatistics, spec: FilterSpec, a0: np.ndarray | 
             break
         if done:
             break
+
+    def normal_equations(af):
+        nonlocal JTJ
+        JTJ, g = st.gauss_newton(_fixed_amplitude(spec, af))
+        return JTJ[np.ix_(free, free)], g[free]
+
+    a = _fixed_amplitude(spec, polish(a[free], normal_equations))
     sigma2 = E / max(st.pixels - free.size, 1.0)
     return a, E, laplace_covariance(JTJ[np.ix_(free, free)], sigma2, st.yy)
 

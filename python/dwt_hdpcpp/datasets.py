@@ -6,8 +6,9 @@
   Each HR image is the BT.601 luma (rounded), cropped to a multiple of s^2;
   its LR partner is the degraded image rounded to 8 bits.
 * Benchmarks - Set5, Set14, BSD100 (B100) and Urban100 (U100) HR images.  They are
-  not redistributed in this repository; ``python/scripts/fetch_data.py`` copies
-  them (and T91) from public GitHub mirrors into ``data/external/``.
+  not redistributed in this repository; ``python -m dwt_hdpcpp fetch`` copies
+  them (and T91) from fixed commits of two public repositories into
+  ``data/external/`` and checks every file (see ``fetch``).
 * ``data/test_images`` - redistributable images (CC0 / public domain) used by
   the walkthrough, the figures and the tests.
 """
@@ -21,11 +22,8 @@ import numpy as np
 
 from .degradation import degrade, modcrop, quantize, rgb_to_y
 from .imageio_utils import load_gray, load_y
+from .paths import DATA, EXTERNAL, REPO_ROOT, TEST_IMAGES
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-DATA = REPO_ROOT / "data"
-EXTERNAL = DATA / "external"
-TEST_IMAGES = DATA / "test_images"
 BENCHMARKS = ("Set5", "Set14", "B100", "U100")
 BENCH_DIRS = {"Set5": "Set5", "Set14": "Set14", "B100": "BSD100", "U100": "Urban100"}
 
@@ -39,7 +37,7 @@ def t91_files(root: Path | None = None) -> list[Path]:
     files = sorted((p for p in root.glob("*") if p.suffix.lower() in (".bmp", ".png")),
                    key=lambda p: (re.sub(r"\d+", "", p.stem), natural_key(p.stem)))
     if not files:
-        raise FileNotFoundError(f"no T91 images in {root}; run python/scripts/fetch_data.py")
+        raise FileNotFoundError(f"no T91 images in {root}; run: python -m dwt_hdpcpp fetch T91")
     return files
 
 
@@ -61,12 +59,32 @@ def gallery(scale: int, degradation: str = "ideal", J: int = 28, root: Path | No
     return [make_pair(load_y(f), scale, degradation) for f in files]
 
 
+def folder_gallery(folder, scale: int, degradation: str = "bicubic", J: int = 28, crop: int = 320) -> list:
+    """LR-HR pairs from a folder of your own high-resolution images: at most J of them, evenly spaced by name,
+    each cut to its central ``crop`` x ``crop`` pixels."""
+    from .evaluation import image_files
+    if not Path(folder).is_dir():
+        raise FileNotFoundError(f"{folder} is not a folder")
+    files = image_files(folder)
+    if not files:
+        raise FileNotFoundError(f"no images in {folder}")
+    out = []
+    for i in np.unique(np.round(np.linspace(0, len(files) - 1, min(J, len(files)))).astype(int)):
+        Y = load_y(files[i])
+        r, c = max((Y.shape[0] - crop) // 2, 0), max((Y.shape[1] - crop) // 2, 0)
+        Y = Y[r:r + crop, c:c + crop]
+        if min(Y.shape) < 16 * scale:
+            raise ValueError(f"{files[i].name} is too small for training ({Y.shape[0]} x {Y.shape[1]} pixels)")
+        out.append(make_pair(Y, scale, degradation))
+    return out
+
+
 def benchmark_files(name: str, root: Path | None = None) -> list[Path]:
     root = EXTERNAL / "benchmarks" if root is None else Path(root)
     d = root / BENCH_DIRS.get(name, name)
     files = sorted(d.glob("*.png"), key=lambda p: natural_key(p.name))
     if not files:
-        raise FileNotFoundError(f"benchmark {name} not found in {d}; run python/scripts/fetch_data.py")
+        raise FileNotFoundError(f"image bank {name} not found in {d}; run: python -m dwt_hdpcpp fetch {name}")
     return files
 
 
@@ -90,5 +108,5 @@ def lr_hr(Y: np.ndarray, scale: int, degradation: str = "ideal") -> tuple[np.nda
     return degrade(Y, scale, degradation), Y
 
 
-__all__ = ["gallery", "gallery_files", "benchmark", "benchmark_files", "example_image", "lr_hr",
-           "make_pair", "BENCHMARKS", "TEST_SET", "quantize", "rgb_to_y"]
+__all__ = ["gallery", "gallery_files", "folder_gallery", "benchmark", "benchmark_files", "example_image", "lr_hr",
+           "make_pair", "BENCHMARKS", "TEST_SET", "DATA", "EXTERNAL", "REPO_ROOT", "TEST_IMAGES", "quantize", "rgb_to_y"]

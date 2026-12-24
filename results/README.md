@@ -7,6 +7,8 @@ degradation rounded to 8 bits; outputs rounded to 8 bits; PSNR and SSIM on the l
 $`s`$-pixel border excluded; `seconds` = wall-clock time of one up-scaling on one CPU thread
 (training excluded).
 
+`python reproduce.py --level full` computes all of them again and compares ([chapter 13](../docs/13_reproducibility.md)).
+
 The last column of every table, `data_tag`, says what a row was measured on: `real`, `synthetic`, `real+synthetic-noise` or, for a mean over
 several, `mixed` ([data/TAGS.csv](../data/TAGS.csv), [Sect. 12.1](../docs/12_synthetic_data.md#121-the-tags)).
 
@@ -21,6 +23,7 @@ several, `mixed` ([data/TAGS.csv](../data/TAGS.csv), [Sect. 12.1](../docs/12_syn
 | `gibbs_budget.csv` | `budget` | 10 … 8000 sweeps per pair, 3 seeds: PSNR of the LL path, coefficients, posterior s.d., boundary probabilities |
 | `prior_vs_bank_size.csv` | `prior` | prior of the filter (pooled least squares, HDP-CPP, HDP-HMM) × image-bank size J = 1 … 28, 3 seeds: PSNR of the LL path, coefficients |
 | `noise_results.csv`, `noise.csv` | `noise` | compound-Poisson noise on the LR image (four settings) × five pipelines |
+| `noise_bank.csv` | `noisebank` | noise removal with the learned bank and with its closest tight frame: four models × three noise settings, Set5 + Set14, mean per setting |
 | `post_filter.csv` | `noise` | Gaussian post-filter σ on clean and noisy inputs |
 | `self_validation.csv` | `selfval` | per image and band: ρ of relation 2 → 1, best ρ of relation 1 → 0, gain with and without self-validation |
 

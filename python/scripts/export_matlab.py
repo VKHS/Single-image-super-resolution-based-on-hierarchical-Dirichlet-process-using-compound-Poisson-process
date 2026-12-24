@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import io
 import sys
 from pathlib import Path
 
@@ -19,8 +20,8 @@ sys.path.insert(0, str(ROOT / "python"))
 
 from dwt_hdpcpp import Model, dwt  # noqa: E402
 from dwt_hdpcpp.datasets import example_image, lr_hr  # noqa: E402
-from dwt_hdpcpp.degradation import bicubic_degrade, degrade, ideal_degrade, ideal_upsample  # noqa: E402
-from dwt_hdpcpp.denoise import post_filter  # noqa: E402
+from dwt_hdpcpp.degradation import bicubic_degrade, compound_poisson_noise, degrade, ideal_degrade, ideal_upsample  # noqa: E402
+from dwt_hdpcpp.denoise import denoise, post_filter  # noqa: E402
 from dwt_hdpcpp.filter_learning import lm_fit  # noqa: E402
 from dwt_hdpcpp.filters import FilterSpec, daub8_start, modulated_bank, two_state_seed  # noqa: E402
 from dwt_hdpcpp.hdpcpp import HDPCPP, HDPCPPConfig, NodeStats  # noqa: E402
@@ -33,12 +34,20 @@ from dwt_hdpcpp.theory import exact, noise, risk, stabilise  # noqa: E402
 GOLD = ROOT / "matlab" / "tests" / "golden"
 
 
+def save(path: Path, content: dict, **options) -> None:
+    """``savemat`` with a constant header text in place of the date, so that the same content gives the same file."""
+    f = io.BytesIO()
+    savemat(f, content, **options)
+    text = b"MATLAB 5.0 MAT-file, written by python/scripts/export_matlab.py"
+    path.write_bytes(text.ljust(116) + f.getvalue()[116:])
+
+
 def export_models() -> list[Path]:
     out = []
     for p in sorted((ROOT / "models").glob("hdpcpp_*_x*.npz")):
         d = dict(np.load(p, allow_pickle=False))
         d["meta"] = str(d["meta"])
-        savemat(p.with_suffix(".mat"), d, do_compression=True)
+        save(p.with_suffix(".mat"), d, do_compression=True)
         out.append(p.with_suffix(".mat"))
     return out
 
@@ -57,7 +66,7 @@ def golden() -> None:
         g[f"seed{s}"] = two_state_seed(spec) + 1
         g[f"free{s}"] = spec.free + 1
         g[f"bank{s}"] = np.stack(modulated_bank(spec.half_to_full(c), s))
-    savemat(GOLD / "golden_filters.mat", g)
+    save(GOLD / "golden_filters.mat", g)
     # dwt, wzp, least-squares targets
     g = {}
     for s in (2, 3):
@@ -73,7 +82,7 @@ def golden() -> None:
         T = fit_detail_targets(R, bank, s, 20)
         g[f"R{s}"] = R
         g[f"T{s}"] = np.stack([T[k] for k in dwt.detail_keys(s)])
-    savemat(GOLD / "golden_dwt.mat", g)
+    save(GOLD / "golden_dwt.mat", g)
     # degradations and metrics
     Y = example_image("camera")[100:172, 200:290]
     g = {"Y": Y, "ideal2": ideal_degrade(Y, 2), "ideal3": ideal_degrade(Y, 3),
@@ -82,7 +91,7 @@ def golden() -> None:
          "resize_lanczos3": imresize(Y[:20, :30], 2.0, "lanczos3")}
     Z = Y + rng.normal(0, 8, Y.shape)
     g.update({"Z": Z, "psnr": psnr(Y, Z, 2), "ssim": ssim(Y, Z, 2), "patches": patches(Y[:9, :11], 5)})
-    savemat(GOLD / "golden_degradation.mat", g)
+    save(GOLD / "golden_degradation.mat", g)
     # HDP-CPP messages for a fixed state
     for dur in ("poisson", "geometric", "negbin"):
         m = HDPCPP(HDPCPPConfig(K=4, duration=dur), np.random.default_rng(3))
@@ -97,12 +106,12 @@ def golden() -> None:
             g["r"] = s_.r
         _, logp, logS, Bstar, B = m.backward(ell)
         g.update({"logp": logp, "logS": logS, "Bstar": Bstar, "B": B})
-        savemat(GOLD / f"golden_hdpcpp_{dur}.mat", g)
+        save(GOLD / f"golden_hdpcpp_{dur}.mat", g)
     # LM fit of one pair
     spec = FilterSpec.for_scale(2)
     X, Y2 = lr_hr(example_image("coffee")[50:114, 100:180], 2, "bicubic")
     c, E, cov = lm_fit(X, Y2, spec, daub8_start(spec), 6)
-    savemat(GOLD / "golden_lm.mat", {"X": X, "Y": Y2, "c": c, "E": E, "cov": cov})
+    save(GOLD / "golden_lm.mat", {"X": X, "Y": Y2, "c": c, "E": E, "cov": cov})
     # full pipeline with the bundled models
     for path in sorted((ROOT / "models").glob("hdpcpp_*_x*.npz")):
         model = Model.load(path)
@@ -112,17 +121,28 @@ def golden() -> None:
         rho = model.last_rho
         ll = model.upscale(Xl, details=False)
         det = model.interscale.predict(Xl)
-        savemat(GOLD / f"golden_pipeline_{path.stem}.mat",
+        save(GOLD / f"golden_pipeline_{path.stem}.mat",
                 {"X": Xl, "Y": Yh, "full": full, "ll": ll, "rho": rho,
                  "det": np.stack([det[k] for k in dwt.detail_keys(s)])})
     # gains corrected with a third scale, on an image that is blurred at full resolution
     model = Model.load(ROOT / "models" / "hdpcpp_ideal_x2.npz")
     Xl = degrade(post_filter(example_image("astronaut")[100:196, 140:252], 1.0), 2, "ideal")
-    savemat(GOLD / "golden_three_scales.mat", {"X": Xl, "two": model.validated_gains(Xl), "three": model.validated_gains(Xl, "three-scales"),
+    save(GOLD / "golden_three_scales.mat", {"X": Xl, "two": model.validated_gains(Xl), "three": model.validated_gains(Xl, "three-scales"),
                                                "calibrated": model.validated_gains(Xl, "calibrated"), "full": model.upscale(Xl, gains="three-scales")})
     pairs = [lr_hr(example_image(n)[100:164, 100:180], 2, "ideal") for n in ("coffee", "chelsea")]
-    savemat(GOLD / "golden_calibration.mat", {"X1": pairs[0][0], "Y1": pairs[0][1], "X2": pairs[1][0], "Y2": pairs[1][1],
+    save(GOLD / "golden_calibration.mat", {"X1": pairs[0][0], "Y1": pairs[0][1], "X2": pairs[1][0], "Y2": pairs[1][1],
                                               "factor": Model.load(ROOT / "models" / "hdpcpp_ideal_x2.npz").calibrate(pairs)})
+
+
+def golden_denoise() -> None:
+    """The tight frame next to a learned bank, and the noise removal with it."""
+    g = {}
+    for name in ("bicubic_x2", "ideal_x3"):
+        m = Model.load(ROOT / "models" / f"hdpcpp_{name}.npz")
+        noisy = compound_poisson_noise(example_image("coffee")[60:123, 90:161], 1.3, 0.0, 2.0, np.random.default_rng(12))
+        g.update({f"{name}_tight": np.array(dwt.tight_bank(m.bank, m.scale)), f"{name}_noisy": noisy,
+                  f"{name}_clean": denoise(noisy, m.bank, m.scale, 1.3, 2.0)})
+    save(GOLD / "golden_denoise.mat", g)
 
 
 def golden_theory() -> None:
@@ -149,7 +169,7 @@ def golden_theory() -> None:
         a, E, cov = risk.least_squares_filter(st, spec)
         g.update({f"X{s}": X, f"Y{s}": Y, f"B{s}": st.B, f"Q{s}": st.Q.reshape(spec.M ** 2, spec.M ** 2, order="F"),
                   f"yy{s}": st.yy, f"a{s}": a, f"E{s}": E, f"cov{s}": cov})
-    savemat(GOLD / "golden_risk.mat", g)
+    save(GOLD / "golden_risk.mat", g)
     # compound noise laws: offset, transform, exact expectation, inverse
     g = {}
     x, y = np.array([0.3, 1.0, 4.0, 25.0, 180.0]), np.array([0.0, 0.7, 3.0, 30.0, 210.0])
@@ -166,12 +186,12 @@ def golden_theory() -> None:
     noisy = stabilise.CompoundNoise("exponential", {"g": 1.0}, 3.0).sample(img, rng)
     e = noise.estimate_noise(noisy)
     g.update({"noisy": noisy, "a_hat": e.a, "sigma2_hat": e.sigma2, "share": e.share})
-    savemat(GOLD / "golden_noise.mat", g)
+    save(GOLD / "golden_noise.mat", g)
     # the exact posterior of a short path: reference for the MATLAB sampler
     cfg = HDPCPPConfig(K=3, m0=0.0, k0=0.2, a0=2.5, b0=0.2)
     y = np.array([0.0, 0.1, -0.1, 0.9, 0.7, 0.8, 0.05])[None, :] + 0.35 * rng.standard_normal((2, 7))
     r = exact.posterior(cfg, NodeStats.from_data(y), 30, 16)
-    savemat(GOLD / "golden_exact_posterior.mat", {"y": y, "boundary": r["boundary"], "mean": r["mean"], "alpha": r["alpha"],
+    save(GOLD / "golden_exact_posterior.mat", {"y": y, "boundary": r["boundary"], "mean": r["mean"], "alpha": r["alpha"],
                                                   "gamma": r["gamma"], "segments": r["segments"]})
 
 
@@ -179,6 +199,7 @@ def main() -> int:
     for p in export_models():
         print("exported", p.relative_to(ROOT))
     golden()
+    golden_denoise()
     golden_theory()
     print("golden vectors ->", GOLD.relative_to(ROOT))
     return 0

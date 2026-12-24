@@ -1,6 +1,7 @@
 """Markdown tables from results/*.csv and paper_results/*.csv, written between markers.
 
-    python python/scripts/make_tables.py
+    python python/scripts/make_tables.py            # write them
+    python python/scripts/make_tables.py --check    # exit status 1 if a table in a document is not the one of the results
 
 Every table is placed between ``<!-- BEGIN:name -->`` and ``<!-- END:name -->`` in README.md and in
 the documents of docs/; the numbers are never typed by hand.
@@ -8,13 +9,16 @@ the documents of docs/; the numbers are never typed by hand.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / "python" / "scripts")]
 RES = ROOT / "results"
 PAPER = ROOT / "paper_results"
 TARGETS = [ROOT / "README.md"] + sorted((ROOT / "docs").glob("*.md"))
@@ -28,7 +32,7 @@ SETS = ["Set5", "Set14", "B100", "U100"]
 def read(path: Path) -> list[dict]:
     if not path.exists():
         return []
-    with open(path) as f:
+    with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
         for k, v in list(r.items()):
@@ -49,6 +53,11 @@ def tables() -> dict[str, str]:
     T = {}
     summ = read(RES / "main_summary.csv")
     if summ:
+        images = {}
+        for r in read(RES / "main_results.csv"):
+            images.setdefault((r["dataset"], r["scale"], r["degradation"], r["method"]), []).append([r["psnr"], r["ssim"], r["seconds"]])
+        for r in summ:                               # means of the images: the summary has six digits, and rounding twice can move the last one
+            r["psnr"], r["ssim"], r["seconds"] = np.mean(images[r["dataset"], r["scale"], r["degradation"], r["method"]], axis=0)
         idx = {(r["dataset"], int(r["scale"]), r["degradation"], r["method"]): r for r in summ}
         for s in (2, 3):
             for deg in ("ideal", "bicubic"):
@@ -75,12 +84,17 @@ def tables() -> dict[str, str]:
                     i = idx.get((ds, s, deg, "ideal"))
                     l_ = idx.get((ds, s, deg, "hdpcpp_ll"))
                     f = idx.get((ds, s, deg, "hdpcpp"))
-                    row += [f"{b['psnr']:.2f}", f"{i['psnr']:.2f}", f"{l_['psnr']:.2f}", f"{f['psnr']:.2f} / {f['ssim']:.3f}",
+                    row += [f"{b['psnr']:.2f}", f"{i['psnr']:.2f}", f"{l_['psnr']:.2f}", f"{f['psnr']:.2f}<br>{f['ssim']:.3f}",
                             f"{f['psnr'] - b['psnr']:+.2f}"]
                 rows.append(row)
         T["main_compact"] = md(["Scale", "Image bank", "*ideal degr.:* bicubic", "ideal (DCT)", "HDP-CPP LL",
                                 "**HDP-CPP**", "gain", "*bicubic degr.:* bicubic", "ideal (DCT)", "HDP-CPP LL",
                                 "**HDP-CPP**", "gain"], rows)
+        v = {m: [idx[(ds, 2, "bicubic", m)]["psnr"] for ds in SETS] for m in ("bicubic", "lanczos3", "hdpcpp")}
+        T["front"] = md(["PSNR (dB), images enlarged ×2", *SETS],
+                        [["bicubic interpolation", *(f"{x:.2f}" for x in v["bicubic"])], ["Lanczos-3", *(f"{x:.2f}" for x in v["lanczos3"])],
+                         ["**HDP-CPP**", *(f"**{x:.2f}**" for x in v["hdpcpp"])],
+                         ["gain over bicubic", *(f"{x - y:+.2f}" for x, y in zip(v["hdpcpp"], v["bicubic"]))]])
         rows = []
         for s in (2, 3):
             for ds in SETS:
@@ -199,6 +213,15 @@ def tables() -> dict[str, str]:
             rows.append([st, f"{idx[(st, meths[0])]['lr_psnr']:.2f}"] +
                         [f"{idx[(st, m)]['psnr']:.2f} / {idx[(st, m)]['ssim']:.3f}" for m in meths])
         T["noise"] = md(["Noise (LR image)", "LR PSNR"] + meths, rows)
+    nb = read(RES / "noise_bank.csv")
+    if nb:
+        idx = {(r["scale"], r["degradation"], r["setting"], r["method"]): float(r["psnr"]) for r in nb}
+        rows = []
+        for s, d, n in dict.fromkeys((r["scale"], r["degradation"], r["setting"]) for r in nb):
+            v = [idx[s, d, n, m] for m in ("bicubic", "no denoising", "learned bank", "tight bank")]
+            rows.append([f"×{int(s)}, {d}", n.replace("sr=", "σ_r = ").replace("a=", "a = ")] + [f"**{x:.2f}**" if x == max(v) else f"{x:.2f}" for x in v]
+                        + [f"{v[3] - v[2]:+.2f}"])
+        T["noise_bank"] = md(["Model", "Noise", "bicubic", "HDP-CPP, no denoising", "bank as learned (release 1.1)", "tight frame", "difference"], rows)
     post = read(RES / "post_filter.csv")
     if post:
         sig = sorted(set(r["sigma"] for r in post))
@@ -338,23 +361,50 @@ def poisson_tables() -> dict[str, str]:
     return T
 
 
-def inject(tabs: dict[str, str]) -> None:
+def step_tables() -> dict[str, str]:
+    """The steps of reproduce.py: what each makes, and from which files the tables and figures of the chapters come."""
+    import reproduce
+    T, sums = {}, []
+    for level in reproduce.LEVELS:
+        T[f"steps_{level}"] = md(["Step", "What it computes", "Files", "Image banks", "Minutes"],
+                                 [[f"`{s.name}`", s.what, "<br>".join(f"`{m.removeprefix('results/')}`" for m in s.makes), ", ".join(s.needs), f"{s.minutes:.1f}"]
+                                  for s in reproduce.STEPS if s.level == level])
+        done = [s for s in reproduce.STEPS if reproduce.LEVELS.index(s.level) <= reproduce.LEVELS.index(level)]
+        files = {f for s in done for f in reproduce.published(s)}
+        sums.append([f"`{level}`", str(len(done)), str(len(files)), ", ".join(sorted({b for s in done for b in s.needs}, key=reproduce.BANKS.index)) or "nothing",
+                     f"{sum(s.minutes for s in done):.0f}"])
+    T["levels"] = md(["Level", "Steps", "Files compared", "Fetches", "Minutes of computing"], sums)
+    return T
+
+
+def inject(tabs: dict[str, str], check: bool = False) -> int:
+    """Write the tables between their markers; returns the number of documents that changed (or, with ``check``, would)."""
+    changed = 0
     for path in TARGETS:
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         new = text
         for name, table in tabs.items():
             pat = re.compile(rf"(<!-- BEGIN:{re.escape(name)} -->)\n?.*?\n?(<!-- END:{re.escape(name)} -->)", re.S)
             new = pat.sub(lambda m: m.group(1) + "\n" + table + "\n" + m.group(2), new)
         if new != text:
-            path.write_text(new)
-            print("updated", path.relative_to(ROOT))
+            changed += 1
+            if not check:
+                with open(path, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(new)
+            print("differs:" if check else "updated", path.relative_to(ROOT))
+    return changed
 
 
 def main() -> int:
-    tabs = tables()
-    print("tables:", ", ".join(sorted(tabs)))
-    inject(tabs)
-    return 0
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="write nothing, compare the documents with the results")
+    args = ap.parse_args()
+    tabs = tables() | step_tables()
+    print(f"{len(tabs)} tables:", ", ".join(sorted(tabs)))
+    changed = inject(tabs, args.check)
+    if args.check:
+        print("the tables of README.md and docs/ agree with the results" if not changed else f"{changed} documents differ")
+    return 1 if args.check and changed else 0
 
 
 if __name__ == "__main__":

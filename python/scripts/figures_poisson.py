@@ -23,7 +23,9 @@ from scipy import stats  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
+sys.path.insert(0, str(ROOT / "python" / "scripts"))
 
+import _style  # noqa: E402
 from dwt_hdpcpp import Model  # noqa: E402
 from dwt_hdpcpp.baselines import upscale as baseline_upscale  # noqa: E402
 from dwt_hdpcpp.datasets import example_image, lr_hr  # noqa: E402
@@ -43,7 +45,7 @@ BLUE, RED, INK, MUTED, GRID = "#257de0", "#ec4647", "#191919", "#666666", "#e6e6
 FAM = {"poisson": C[0], "negbin": C[2], "geometric": C[1]}
 FAM_LABEL = {"poisson": "1 + Poisson(λ)  (HDP-CPP)", "negbin": "1 + NB(r = 4)", "geometric": "geometric  (HDP-HMM)"}
 
-plt.rcParams.update({
+_style.use({
     "figure.dpi": 110, "savefig.dpi": 150, "font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9,
     "axes.edgecolor": "#999999", "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.spines.top": False,
@@ -85,7 +87,7 @@ def image(ax, img, title=None, vmin=None, vmax=None, cmap="gray"):
 def read_csv(path: Path) -> list[dict]:
     if not path.exists():
         return []
-    with open(path) as f:
+    with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
         for k, v in list(r.items()):
@@ -241,9 +243,9 @@ def fig_p02():
     ax.set_yticks([0, 1, 2, 3])
     ax.set_yticklabels(["thinned", "union", "λ2", "λ1"])
     ax.set_xlim(0, T)
-    ax.set_ylim(-0.6, 5.2)
+    ax.set_ylim(-0.6, 7.6)
     ax.set_xlabel("t")
-    ax.legend(loc="upper center", ncol=2, fontsize=7, borderaxespad=0.1)
+    ax.legend(loc="upper left", fontsize=7, borderaxespad=0.1)
     ax.grid(False)
     panel(ax, "g", "superposition and thinning")
     ax = fig.add_subplot(gs[1, 3])
@@ -312,7 +314,7 @@ def fig_p03():
                 lab = "Tweedie series"
             ax.plot(xx, dens, color=INK, lw=1.2, label=lab)
             ax.set_xlabel("y")
-            atom_line = f"\nP(Y = 0) {np.mean(y == 0):.4f} (e^−λ = {atom:.4f})"
+            atom_line = f"\nP(Y = 0) {np.mean(y == 0):.4f}\n(e^−λ = {atom:.4f})"
         ax.set_ylabel("probability" if name in ("degenerate", "geometric", "logarithmic", "rademacher") else "density")
         ax.legend(loc="upper right", fontsize=7)
         k = cp.cumulants(lam, mk)
@@ -350,7 +352,7 @@ def fig_p03():
     ax.set_ylabel("|φ_Y(u)|")
     ax.plot([], [], color=INK, label="exp(λ(φ_D(u) − 1))")
     ax.plot([], [], "o", color=INK, ms=3, label="empirical, 20k draws")
-    ax.legend(loc="lower left", bbox_to_anchor=(0.25, 0.5))
+    ax.legend(loc="upper left", bbox_to_anchor=(0.13, 1.0))
     panel(ax, "h", "characteristic functions")
     fig.tight_layout()
     save(fig, "p03_compound_families.png")
@@ -584,7 +586,8 @@ def fig_p07():
     axs[3].set_xlim(4, 30)
     axs[3].set_xlabel(f"segments on {T} bins")
     axs[3].set_ylabel("probability (exact law)")
-    axs[3].legend(fontsize=7, loc="center left")
+    axs[3].set_ylim(top=0.33)
+    axs[3].legend(fontsize=7, loc="upper center")
     panel(axs[3], "d", "number of segments")
     fig.tight_layout()
     save(fig, "p07_renewal_steps.png")
@@ -669,8 +672,8 @@ def fig_p09():
     ax.barh(x + 0.18, gm, height=0.34, color=C[5], label="matched transform")
     ax.barh(x - 0.18, gp, height=0.34, color=C[3], label="Poisson GAT (a = 1)")
     for xi, a_, b_ in zip(x, gm, gp):
-        ax.text(a_, xi + 0.18, f" {a_:+.2f}", va="center", fontsize=7)
-        ax.text(b_, xi - 0.18, f" {b_:+.2f}", va="center", fontsize=7)
+        for v, dy in ((a_, 0.18), (b_, -0.18)):
+            ax.text(max(v, 0.0), xi + dy, f" {v:+.2f}".replace("-", "−"), va="center", fontsize=7)
     ax.axvline(0, color=INK, lw=0.8)
     ax.set_yticks(x)
     ax.set_yticklabels([short[nm.key].split("\n")[0] for nm in models], fontsize=8)
@@ -703,6 +706,7 @@ def fig_p10():
     fil = read_csv(RES / "durations_filter.csv")
     keys = [k for k, _l, _o in studies.DURATIONS]
     labs = {k: lab for k, lab, _o in studies.DURATIONS}
+    short = {"poisson": "Poisson", "negbin4": "NB, r = 4", "negbin_learned": "NB, r learned", "geometric": "geometric"}
     kc = {"poisson": C[0], "negbin4": C[2], "negbin_learned": C[6], "geometric": C[1]}
     fig = plt.figure(figsize=(15, 7.6))
     gs = fig.add_gridspec(2, 3)
@@ -759,14 +763,14 @@ def fig_p10():
                 b = np.array([[float(v) for v in str(r["boundary_prob"]).split()] for r in rows])
                 p = np.array([r["psnr"] for r in rows])
                 ax.plot(np.arange(1, b.shape[1] + 1) + (j - 1.5) * 0.08, b.mean(axis=0), "o-", color=kc[k], ms=4,
-                        lw=1.1, label=f"{labs[k]}: {p.mean():.4f} dB")
+                        lw=1.1, label=f"{short[k]}: {p.mean():.4f} dB")
             ax.set_ylim(-0.05, 1.12)
             ax.set_xlabel("free frequency bin t (boundary between t − 1 and t)")
             ax.set_ylabel("posterior P(segment boundary)")
             if deg == "bicubic":
                 ax.legend(fontsize=6.8, loc="lower right")
             else:
-                ax.legend(fontsize=6.8, loc="center left", bbox_to_anchor=(0.1, 0.45))
+                ax.legend(fontsize=6.8, loc="center left", bbox_to_anchor=(0.21, 0.45))
             panel(ax, "def"[col], f"filter learning ×{s}, {deg}: 28 pairs, 3 seeds")
             stamp(ax, REAL, 0.02, 0.93, 7.5, ha="left")
     fig.tight_layout()

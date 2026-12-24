@@ -1,0 +1,49 @@
+scale,degradation,setting,method,psnr,ssim,data_tag
+2,ideal,poisson a=0.25,bicubic,29.7274,0.807173,real+synthetic-noise
+2,ideal,poisson a=0.25,no denoising,29.767,0.793495,real+synthetic-noise
+2,ideal,poisson a=0.25,learned bank,30.5697,0.838292,real+synthetic-noise
+2,ideal,poisson a=0.25,tight bank,30.577,0.84026,real+synthetic-noise
+2,ideal,poisson a=1,bicubic,26.9961,0.671232,real+synthetic-noise
+2,ideal,poisson a=1,no denoising,26.3427,0.633481,real+synthetic-noise
+2,ideal,poisson a=1,learned bank,28.3856,0.753432,real+synthetic-noise
+2,ideal,poisson a=1,tight bank,28.5189,0.768493,real+synthetic-noise
+2,ideal,"poisson a=4, sr=3",bicubic,22.6105,0.457223,real+synthetic-noise
+2,ideal,"poisson a=4, sr=3",no denoising,21.4785,0.408838,real+synthetic-noise
+2,ideal,"poisson a=4, sr=3",learned bank,25.3124,0.60776,real+synthetic-noise
+2,ideal,"poisson a=4, sr=3",tight bank,25.8443,0.664347,real+synthetic-noise
+2,bicubic,poisson a=0.25,bicubic,29.4585,0.800225,real+synthetic-noise
+2,bicubic,poisson a=0.25,no denoising,28.5478,0.730816,real+synthetic-noise
+2,bicubic,poisson a=0.25,learned bank,28.8501,0.772233,real+synthetic-noise
+2,bicubic,poisson a=0.25,tight bank,30.1232,0.824115,real+synthetic-noise
+2,bicubic,poisson a=1,bicubic,26.8489,0.661703,real+synthetic-noise
+2,bicubic,poisson a=1,no denoising,24.3836,0.531021,real+synthetic-noise
+2,bicubic,poisson a=1,learned bank,24.7702,0.536056,real+synthetic-noise
+2,bicubic,poisson a=1,tight bank,28.0074,0.744096,real+synthetic-noise
+2,bicubic,"poisson a=4, sr=3",bicubic,22.5491,0.447,real+synthetic-noise
+2,bicubic,"poisson a=4, sr=3",no denoising,19.1089,0.306177,real+synthetic-noise
+2,bicubic,"poisson a=4, sr=3",learned bank,19.3516,0.19702,real+synthetic-noise
+2,bicubic,"poisson a=4, sr=3",tight bank,25.554,0.645853,real+synthetic-noise
+3,ideal,poisson a=0.25,bicubic,27.5208,0.735619,real+synthetic-noise
+3,ideal,poisson a=0.25,no denoising,27.6158,0.725439,real+synthetic-noise
+3,ideal,poisson a=0.25,learned bank,27.9817,0.752803,real+synthetic-noise
+3,ideal,poisson a=0.25,tight bank,27.97,0.752598,real+synthetic-noise
+3,ideal,poisson a=1,bicubic,25.6081,0.624957,real+synthetic-noise
+3,ideal,poisson a=1,no denoising,25.1497,0.591718,real+synthetic-noise
+3,ideal,poisson a=1,learned bank,26.4355,0.679209,real+synthetic-noise
+3,ideal,poisson a=1,tight bank,26.478,0.685911,real+synthetic-noise
+3,ideal,"poisson a=4, sr=3",bicubic,21.9507,0.436969,real+synthetic-noise
+3,ideal,"poisson a=4, sr=3",no denoising,20.9738,0.3899,real+synthetic-noise
+3,ideal,"poisson a=4, sr=3",learned bank,24.0293,0.557242,real+synthetic-noise
+3,ideal,"poisson a=4, sr=3",tight bank,24.3536,0.596118,real+synthetic-noise
+3,bicubic,poisson a=0.25,bicubic,27.329,0.732433,real+synthetic-noise
+3,bicubic,poisson a=0.25,no denoising,26.922,0.680888,real+synthetic-noise
+3,bicubic,poisson a=0.25,learned bank,26.8656,0.690882,real+synthetic-noise
+3,bicubic,poisson a=0.25,tight bank,27.632,0.734608,real+synthetic-noise
+3,bicubic,poisson a=1,bicubic,25.4759,0.617411,real+synthetic-noise
+3,bicubic,poisson a=1,no denoising,23.763,0.507788,real+synthetic-noise
+3,bicubic,poisson a=1,learned bank,23.5037,0.487251,real+synthetic-noise
+3,bicubic,poisson a=1,tight bank,25.9633,0.65161,real+synthetic-noise
+3,bicubic,"poisson a=4, sr=3",bicubic,21.8932,0.427714,real+synthetic-noise
+3,bicubic,"poisson a=4, sr=3",no denoising,19.0621,0.298983,real+synthetic-noise
+3,bicubic,"poisson a=4, sr=3",learned bank,18.4009,0.204969,real+synthetic-noise
+3,bicubic,"poisson a=4, sr=3",tight bank,23.942,0.561925,real+synthetic-noise

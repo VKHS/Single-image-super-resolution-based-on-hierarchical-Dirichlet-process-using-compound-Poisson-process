@@ -42,7 +42,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     report = {}
     if args.calibrate:
-        report = json.loads((out / "training_report.json").read_text())
+        report = json.loads((out / "training_report.json").read_text(encoding="utf-8"))
     for s in args.scales:
         for deg in args.degradations:
             if args.calibrate:
@@ -84,7 +84,7 @@ def main() -> int:
             report[path.name] = dict(model.summary(), total_seconds=time.perf_counter() - t0,
                                      gallery=[f.name for f in gallery_files(args.gallery)])
             print(f"{path.name}: {report[path.name]['total_seconds']:.1f} s", flush=True)
-    (out / "training_report.json").write_text(json.dumps(report, indent=1))
+    (out / "training_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     return 0
 
 

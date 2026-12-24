@@ -1,0 +1,16 @@
+name: A number is different on my machine
+description: python reproduce.py says DIFFERENT, or a published number does not come out
+labels: [reproducibility]
+body:
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: The content of reproduced/REPORT.md. It names the versions, the system and every file that differs.
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: What did you change?
+      description: Nothing, or the part of the code, the packages or the data that you changed.

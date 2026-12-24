@@ -98,12 +98,18 @@ def fit_detail_targets(R: np.ndarray, bank, scale: int, iters: int = 20) -> dict
 
 def patches(C: np.ndarray, P: int) -> np.ndarray:
     """Mean-removed P x P neighbourhood of every pixel (symmetric border) -> (N, P*P)."""
+    return next(iter_patches(C, P, C.size))
+
+
+def iter_patches(C: np.ndarray, P: int, chunk: int):
+    """The rows of ``patches(C, P)``, ``chunk`` pixels at a time."""
     off = np.arange(P) - P // 2
     Cp = np.pad(np.asarray(C, dtype=np.float64), P, mode="symmetric")
-    R, Cc = C.shape
-    Z = np.stack([Cp[P + dy:P + dy + R, P + dx:P + dx + Cc] for dy in off for dx in off], axis=-1)
-    Z = Z.reshape(-1, P * P)
-    return Z - Z.mean(axis=1, keepdims=True)
+    Cc = C.shape[1]
+    for i0 in range(0, C.size, chunk):
+        r, c = np.divmod(np.arange(i0, min(i0 + chunk, C.size)), Cc)
+        Z = np.stack([Cp[r + P + dy, c + P + dx] for dy in off for dx in off], axis=-1)
+        yield Z - Z.mean(axis=1, keepdims=True)
 
 
 def coarse_of(F: np.ndarray, h, scale: int) -> np.ndarray:
@@ -177,13 +183,11 @@ class InterscaleModel:
 
     def predict(self, C: np.ndarray, chunk: int = 40000) -> dict:
         """Level-0 detail sub-bands (coarse size) of the relation C -> F."""
-        Z = patches(C, self.patch)
-        F, Xr = self.features(Z)
         keys = detail_keys(self.scale)
-        out = np.zeros((Z.shape[0], len(keys)))
+        out = np.zeros((C.size, len(keys)))
         S = len(self.samples)
-        for i0 in range(0, Z.shape[0], chunk):
-            Fc, Xc = F[i0:i0 + chunk], Xr[i0:i0 + chunk]
+        for i0, Z in zip(range(0, C.size, chunk), iter_patches(C, self.patch, chunk)):
+            Fc, Xc = self.features(Z)
             acc = np.zeros((Fc.shape[0], len(keys)))
             for smp in self.samples:
                 lg = gating_loglik(Fc, smp.m, smp.v) + np.log(np.maximum(smp.pi0, 1e-300))[None, :]

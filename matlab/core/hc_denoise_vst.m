@@ -1,7 +1,9 @@
-function X = hc_denoise_vst(X, bank, s, forward, inverse, levels)
+function X = hc_denoise_vst(X, bank, s, forward, inverse, levels, tight)
 %HC_DENOISE_VST Denoising with any variance-stabilising transform and its inverse (function handles).
-%   Two-state shrinkage of a decomposition with the learned bank; see hc_denoise for the usual transform.
-if nargin < 6, levels = 2; end
+%   Two-state shrinkage of a decomposition with the tight frame next to the learned bank (hc_tight_bank);
+%   tight = false: the bank as it is, as in releases 1.0 and 1.1.  See hc_denoise for the usual transform.
+if nargin < 6 || isempty(levels), levels = 2; end
+if nargin < 7 || tight, bank = hc_tight_bank(bank, s); end
 [R0, C0] = size(X);
 q = s ^ levels;
 pr = mod(-R0, q); pc = mod(-C0, q);

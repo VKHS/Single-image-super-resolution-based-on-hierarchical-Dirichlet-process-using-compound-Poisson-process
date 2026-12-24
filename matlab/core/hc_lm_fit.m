@@ -27,9 +27,19 @@ for it = 1:n_iter
     [Yh, Jc] = hc_wzp_jacobian(X, spec, to_c(af));
     J = Jc * G; r = yv - reshape(Yh', [], 1);
 end
+if n_iter > 0
+    af = hc_polish(af, @(q) equations(X, spec, to_c(q), G, yv));
+    [Yh, Jc] = hc_wzp_jacobian(X, spec, to_c(af));
+    J = Jc * G; r = yv - reshape(Yh', [], 1); E = min(E, r' * r);
+end
 sigma2 = E / max(numel(r) - numel(fr), 1);
 cov = hc_laplace_covariance(J' * J, sigma2, sum(yv .^ 2));
 c = to_c(af);
+end
+
+function [H, g] = equations(X, spec, c, G, yv)
+[Yh, Jc] = hc_wzp_jacobian(X, spec, c);
+J = Jc * G; H = J' * J; g = J' * (yv - reshape(Yh', [], 1));
 end
 
 function c = tohalf(spec, af)

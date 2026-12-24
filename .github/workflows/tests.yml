@@ -1,0 +1,100 @@
+# Every push and pull request: the tests, the quick level of reproduce.py, the MATLAB code, the package and the container.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }}, ${{ matrix.packages }} packages, ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}      # GitHub has few of these machines; a job that gets none is no error of the code
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, python: "3.13", packages: pinned }
+          - { os: ubuntu-24.04, python: "3.9", packages: oldest }
+          - { os: ubuntu-24.04, python: "3.14", packages: newest }
+          - { os: ubuntu-24.04-arm, python: "3.13", packages: pinned }
+          - { os: macos-latest, python: "3.13", packages: pinned }
+          - { os: windows-latest, python: "3.13", packages: pinned }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Long file names on Windows (the name of the repository is long)
+        if: runner.os == 'Windows'
+        run: git config --system core.longpaths true
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Packages
+        run: |
+          case "${{ matrix.packages }}" in
+            pinned) python -m pip install -r requirements-lock.txt ;;
+            oldest) python -m pip install numpy==1.21.0 scipy==1.8.0 pillow==9.0.0 matplotlib==3.5.0 pytest==7.0.0 ;;
+            newest) python -m pip install numpy scipy pillow matplotlib pytest ;;
+          esac
+      - name: Tests
+        run: |
+          set -o pipefail
+          python -m pytest -q -ra 2>&1 | tee pytest.log
+      - name: What failed
+        if: failure()
+        run: grep -aE '^(FAILED|ERROR|E  )' pytest.log | head -30 | while IFS= read -r line; do echo "::error title=pytest::$line"; done
+      - name: Recompute and compare (quick level)
+        if: success() || failure()
+        run: python reproduce.py
+      - name: Report
+        if: success() || failure()
+        run: |
+          cat reproduced/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          grep -aE '^\* ' reproduced/REPORT.md | head -3 | while IFS= read -r line; do echo "::notice title=python reproduce.py::$line"; done
+          { grep -aE 'DIFFERENT|missing|FAILED' reproduced/REPORT.md || true; } | head -20 | while IFS= read -r line; do echo "::warning title=python reproduce.py::$line"; done
+
+  matlab:
+    name: MATLAB code in GNU Octave
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends octave
+      - run: octave --no-gui --eval "cd matlab/tests; run_all_tests"
+
+  package:
+    name: pip install and the command line
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install .
+      - name: Up-scale and score outside the checkout
+        run: |
+          cp data/test_images/color/coffee.png "$RUNNER_TEMP/photo.png"
+          cd "$RUNNER_TEMP"
+          dwt-hdpcpp upscale photo.png
+          dwt-hdpcpp evaluate photo.png
+          dwt-hdpcpp benchmark --banks synthetic
+          test -s photo_x2.png
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t hdpcpp .
+      - run: docker run --rm hdpcpp

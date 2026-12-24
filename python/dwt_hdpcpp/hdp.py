@@ -87,13 +87,30 @@ def crt(rng: np.random.Generator, counts: np.ndarray, conc: np.ndarray) -> np.nd
     return m.reshape(shape)
 
 
+LARGE = 1e9     # A state with a tiny weight gets tables by the billion, up to 1e200.  The accept-reject tests of the usual
+#                 generators then subtract huge numbers that are nearly equal, and rounding decides: another processor or
+#                 mathematical library would draw another chain.  Beyond LARGE the two functions below need no such test.
+
+
+def gamma_variate(rng: np.random.Generator, a) -> np.ndarray:
+    """Gamma(a, 1) variates.  Beyond ``LARGE`` the proposal d (1 + z / sqrt(9 d))^3, d = a - 1/3, of Marsaglia and Tsang
+    (2000), which their test accepts in all but one of 36 a cases, is taken as it is."""
+    a = np.asarray(a, dtype=np.float64)
+    big = a > LARGE
+    out = rng.gamma(np.where(big, 1.0, a))
+    if np.any(big):
+        d = np.where(big, a, 1.0) - 1.0 / 3.0
+        out = np.where(big, d * (1.0 + rng.standard_normal(a.shape) / np.sqrt(9.0 * d)) ** 3, out)
+    return out
+
+
 def log_gamma_variate(rng: np.random.Generator, a) -> np.ndarray:
     """Logarithm of a Gamma(a, 1) variate, G(a) = G(a + 1) U^(1/a).
 
     For a shape a << 1 the variate itself underflows (its median is about 2^(-1/a)); its logarithm does not.
     """
     a = np.maximum(np.asarray(a, dtype=np.float64), 1e-290)
-    return np.log(rng.gamma(a + 1.0)) + np.log1p(-rng.random(a.shape)) / a
+    return np.log(gamma_variate(rng, a + 1.0)) + np.log1p(-rng.random(a.shape)) / a
 
 
 def dirichlet_log(rng: np.random.Generator, conc: np.ndarray) -> np.ndarray:
@@ -110,11 +127,14 @@ def neg_log_beta(rng: np.random.Generator, a: float, b: float) -> float:
 
 
 def poisson_variate(rng: np.random.Generator, mu) -> np.ndarray:
-    """Poisson variates of any mean (as floats); the normal limit beyond 1e15, where the relative spread is 3e-8."""
+    """Poisson variates of any mean (as floats); beyond ``LARGE`` the normal limit with the correction for the skewness."""
     mu = np.asarray(mu, dtype=np.float64)
-    big = mu > 1e15
-    out = rng.poisson(np.where(big, 0.0, mu)).astype(np.float64)
-    return np.where(big, np.floor(mu + np.sqrt(mu) * rng.standard_normal(mu.shape)), out) if np.any(big) else out
+    big = mu > LARGE
+    out = np.asarray(rng.poisson(np.where(big, 0.0, mu)), dtype=np.float64)
+    if np.any(big):
+        z = rng.standard_normal(mu.shape)
+        out = np.where(big, np.floor(mu + np.sqrt(mu) * z + (z * z - 1.0) / 6.0 + 0.5), out)
+    return out
 
 
 def sample_alpha(rng: np.random.Generator, alpha: float, n_rest: np.ndarray, m_total: float,

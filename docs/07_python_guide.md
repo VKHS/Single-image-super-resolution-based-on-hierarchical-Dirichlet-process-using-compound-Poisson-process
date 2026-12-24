@@ -2,58 +2,76 @@
 
 ## 7.1 Installation
 
-Python 3.9 or newer with NumPy, SciPy and Pillow; Matplotlib and pytest for the figures and the
-tests.
+Python 3.9 or newer; NumPy, SciPy and Pillow are installed with the package. No GPU and no compiler are needed.
 
 ```bash
-git clone https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process.git
-cd Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process
-python -m pip install -e "python[experiments]"      # or: pip install -r python/requirements.txt
+python -m pip install "git+https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process.git"
 ```
 
-The four bundled models in `models/` are ready to use:
+This gives the command `dwt-hdpcpp` and the package `dwt_hdpcpp` with the trained models, the test images and the synthetic images inside. To work on the code, to run
+the experiments or to reproduce the results, take the repository:
 
-| File | Scale | Degradation of the training pairs |
-|---|---|---|
-| `hdpcpp_ideal_x2.npz` | ×2 | ideal low-pass at π/2, decimation (the article's protocol) |
-| `hdpcpp_ideal_x3.npz` | ×3 | ideal low-pass at π/3, decimation |
-| `hdpcpp_bicubic_x2.npz` | ×2 | MATLAB `imresize(·, 1/2, 'bicubic')` (standard benchmark LR images) |
-| `hdpcpp_bicubic_x3.npz` | ×3 | MATLAB `imresize(·, 1/3, 'bicubic')` |
+```bash
+git clone https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process.git hdpcpp
+cd hdpcpp
+python -m pip install -e ".[experiments]"           # the package from this folder, with Matplotlib and pytest
+python -m pip install -r requirements-lock.txt      # or: exactly the versions of the published run (Python 3.12 or newer)
+```
 
-Use the model whose degradation matches the way your LR image was made: the learned filter
-inverts that degradation. `hdpcpp_syn_*.npz` are the same four models trained on the synthetic gallery of
-`data/synthetic/train` alone ([Sect. 12.13](12_synthetic_data.md#1213-e10--benchmark-and-transfer)).
+With the second line instead of the first the package itself is not installed; the scripts, the tests and `reproduce.py` find it in the folder, and
+`PYTHONPATH=python python -m dwt_hdpcpp` is the command.
 
 With a C compiler (`cc`, `gcc` or `clang`) on the machine the package also builds a small native sampler on first use;
 without one everything runs in Python.
 
+The trained models:
+
+| File in `models/` | Scale | Degradation of the training pairs |
+|---|---|---|
+| `hdpcpp_bicubic_x2.npz` | ×2 | MATLAB `imresize(·, 1/2, 'bicubic')` (standard benchmark LR images) |
+| `hdpcpp_bicubic_x3.npz` | ×3 | MATLAB `imresize(·, 1/3, 'bicubic')` |
+| `hdpcpp_ideal_x2.npz` | ×2 | ideal low-pass at π/2, decimation (the article's protocol) |
+| `hdpcpp_ideal_x3.npz` | ×3 | ideal low-pass at π/3, decimation |
+
+Use the model whose degradation matches the way your LR image was made: the learned filter
+inverts that degradation. For photographs and downloaded pictures that is `bicubic`, the default of the command line. `hdpcpp_syn_*.npz` are the same four models trained on the
+synthetic gallery of `data/synthetic/train` alone ([Sect. 12.13](12_synthetic_data.md#1213-e10--benchmark-and-transfer)).
+
 ## 7.2 Command line
 
 ```bash
-# up-scale (grey output; --color keeps the chroma by bicubic interpolation)
-python -m dwt_hdpcpp upscale input.png output.png --scale 2 --degradation ideal
-python -m dwt_hdpcpp upscale data/test_images/color/coffee.png coffee_x3.png --scale 3 --degradation bicubic --color
+# up-scale; colour images stay in colour (--gray for the luma only)
+dwt-hdpcpp upscale photo.jpg                                    # writes photo_x2.png
+dwt-hdpcpp upscale photo.jpg large.png --scale 3
+dwt-hdpcpp upscale lr.png hr.png --degradation ideal            # LR images made with the article's low-pass
 
-# LL path only, Gaussian post-filter, compound-Poisson noise removal (gain a, read noise)
-python -m dwt_hdpcpp upscale noisy.png out.png --scale 2 --noise-gain 1.0 --read-noise 0 --post-sigma 0.5
-
-# the noise estimated from the image itself
-python -m dwt_hdpcpp upscale noisy.png out.png --scale 2 --blind-noise
+# a noisy picture: the noise estimated from the picture, or given (gain a, read noise), and a Gaussian post-filter
+dwt-hdpcpp upscale noisy.png --blind-noise
+dwt-hdpcpp upscale noisy.png --noise-gain 1.0 --read-noise 2 --post-sigma 0.5
 
 # corrected gains of the details (Theorem 19): for images that may be out of focus; for bicubic LR images
-python -m dwt_hdpcpp upscale input.png output.png --scale 2 --gains three-scales
-python -m dwt_hdpcpp upscale input.png output.png --scale 2 --degradation bicubic --gains calibrated
+dwt-hdpcpp upscale lr.png hr.png --degradation ideal --gains three-scales
+dwt-hdpcpp upscale photo.jpg --gains calibrated
 
-# degrade an HR image, up-scale it, report PSNR / SSIM against the HR image
-python -m dwt_hdpcpp evaluate data/test_images/camera.png --scale 2
+# shrink an image, up-scale it, compare it with the original: PSNR and SSIM of five methods
+dwt-hdpcpp evaluate image.png --scale 2
 
-# train a model on the T91 image bank (after python/scripts/fetch_data.py)
-python -m dwt_hdpcpp train --scale 2 --degradation ideal --gallery 28 --output my_model.npz
-python -m dwt_hdpcpp train --scale 2 --fast            # small budgets, about 20 s
-python -m dwt_hdpcpp train --scale 2 --data synthetic --engine native --output syn.npz   # no download, C sampler
+# score up-scalers on whole image banks; your own is a function(lr, scale) -> hr in a Python file
+dwt-hdpcpp benchmark --banks test_images synthetic
+dwt-hdpcpp benchmark --method mine.py:upscale --banks Set5 Set14 my_folder/ --output scores.csv
 
-python -m dwt_hdpcpp info --scale 3                    # learned coefficients and training metadata
+# train: on your own images, on T91, on the synthetic images
+dwt-hdpcpp train --images my_photos/ --fast                     # small budgets, about 20 s
+dwt-hdpcpp train --scale 2 --degradation ideal --output my_model.npz
+dwt-hdpcpp train --data synthetic --engine native --output syn.npz
+dwt-hdpcpp upscale photo.jpg --model my_model.npz
+
+dwt-hdpcpp fetch                                                # T91, Set5, Set14, B100, U100: 185 MB, checked with SHA-256
+dwt-hdpcpp fetch --check                                        # download nothing, check the files on disk
+dwt-hdpcpp info --scale 3                                       # learned coefficients and training metadata
 ```
+
+`python -m dwt_hdpcpp …` is the same command. `dwt-hdpcpp <command> --help` lists the options.
 
 ## 7.3 Library
 
@@ -61,7 +79,7 @@ python -m dwt_hdpcpp info --scale 3                    # learned coefficients an
 from dwt_hdpcpp import Model, psnr, quantize
 from dwt_hdpcpp.datasets import example_image, lr_hr
 
-model = Model.load("models/hdpcpp_ideal_x2.npz")
+model = Model.bundled(2, "ideal")                       # or Model.load("my_model.npz")
 X, Y = lr_hr(example_image("camera"), 2, "ideal")      # HR luma -> LR (ideal LPF, decimation, 8 bits)
 out = quantize(model.upscale(X))                        # full method
 print(psnr(Y, out, 2), model.last_rho)                  # PSNR with a 2-pixel border excluded; rho per band
@@ -69,13 +87,14 @@ ll = quantize(model.upscale(X, details=False))          # LL path only (learned 
 soft = quantize(model.upscale(X, gains="three-scales")) # gains corrected for a blur (or "calibrated"), Sect. 2.10
 ```
 
-Training from your own LR–HR pairs:
+Training from your own images:
 
 ```python
 from dwt_hdpcpp import Model, ModelConfig
-from dwt_hdpcpp.datasets import gallery
+from dwt_hdpcpp.datasets import folder_gallery, gallery
 
-pairs = gallery(scale=2, degradation="ideal", J=28)     # list of (X, Y) arrays; any list of pairs works
+pairs = folder_gallery("my_photos", scale=2, degradation="bicubic", J=28)    # LR-HR pairs of the images in a folder
+pairs = gallery(scale=2, degradation="ideal", J=28)     # those of T91; any list of (X, Y) arrays works
 cfg = ModelConfig(scale=2, degradation="ideal")         # article budget: 8000 sweeps per pair
 cfg.filter.sweeps_per_pair = 1000                       # a smaller budget (chapter 5, Sect. 5.8)
 model, fl = Model.train(pairs, cfg, verbose=True, return_parts=True)
@@ -92,6 +111,27 @@ law = CompoundNoise("exponential", {"g": 1.0}, sigma=3.0)   # EMCCD gain, read n
 out = model.upscale(Xn, noise=law)                          # transform matched to the marks, exact inverse
 out = model.upscale(Xn, noise="auto")                       # dispersion and read noise estimated from Xn
 print(model.last_noise)                                     # {'a': ..., 'sigma_r': ...}
+```
+
+Change points of any signal, with the sampler of the method ([Sect. 7.4](#74-change-points-of-a-signal)):
+
+```python
+from dwt_hdpcpp import segment
+
+s = segment(y)                                              # y: a sequence of numbers
+print(s.changes(threshold=0.5))                             # [(position, probability), ...]
+print(s.mean, s.sd)                                         # posterior mean and s.d. of the level at every point
+```
+
+Scoring in code:
+
+```python
+from dwt_hdpcpp.evaluation import compare
+
+def mine(lr, scale):                                        # LR image, grey values 0..255 -> image `scale` times larger
+    return np.kron(lr, np.ones((scale, scale)))
+
+print(compare({"mine": mine}, banks=["test_images"], scale=2, degradation="bicubic"))   # next to bicubic, Lanczos, DCT, HDP-CPP
 ```
 
 Questions that need no image ([chapter 11](11_mathematics.md)):
@@ -121,31 +161,18 @@ The pieces can be used alone:
 | `interscale.train_interscale(data, s, cfg, rng)` | inter-scale HDP mixture of Gaussian operators |
 | `dwt.dwt2`, `idwt2`, `wzp`, `wavedec2`, `undecimated` | the s-band 2D-DWT as sparse operators |
 | `degradation.ideal_degrade`, `bicubic_degrade`, `compound_poisson_noise` | image formation |
-| `denoise.denoise(X, bank, s, a, sigma_r)` | compound-Poisson noise removal in the learned wavelet domain |
+| `denoise.denoise(X, bank, s, a, sigma_r)` | compound-Poisson noise removal in the tight wavelet frame closest to the learned bank |
+| `dwt.tight_bank(bank, s)` | that frame ([Proposition 20](11_mathematics.md#1120-the-tight-frame-next-to-the-learned-bank)) |
 | `denoise.denoise_vst(X, bank, s, forward, inverse, noise_kernel=None)` | the same with any variance-stabilising transform; correlated noise through its sub-band power |
 | `hdpcpp.HDPCPPConfig(duration="negbin", nb_shape=r, nb_learn_shape=False)` | negative-binomial steps between the geometric (r = 1) and the Poisson step |
 | `poisson.processes`, `compound`, `mixed`, `shot_noise`, `levy`, `hawkes`, `renewal`, `imaging` | the Poisson family ([chapter 10](10_poisson_family.md)) |
 | `poisson.scenarios.s1_homogeneous(scale)` … `s11_imaging_noise(scale)` | the eleven scenarios: closed-form checks and figure data |
 | `theory.risk`, `stabilise`, `prior`, `detect`, `exact`, `laws`, `noise` | the theorems of [chapter 11](11_mathematics.md) as functions |
 | `synthetic.load(split)`, `gallery(s, degradation)`, `Field(name, params)`, `tag_of(path)` | tagged synthetic images, random fields with known covariance, data tags ([chapter 12](12_synthetic_data.md)) |
+| `segment(y, steps="learned")` | change points of a signal with their probabilities |
+| `evaluation.compare(methods, banks, scale, degradation)` | PSNR, SSIM and seconds of any up-scalers on any images, with the protocol of [chapter 5](05_experiments_and_ablation.md) |
+| `fetch.fetch(banks)` | the image banks with their checksums |
 | `baselines.upscale(X, s, method)` | bicubic, Lanczos-3, ideal (DCT), Daub-8 start, extremal-phase Daub-8 |
-
-## 7.4 Reproducing the repository
-
-```bash
-python python/scripts/fetch_data.py                 # T91 + Set5/Set14/BSD100/Urban100 -> data/external/
-python python/scripts/train_models.py               # the four bundled models (about 19 min on one core)
-python python/scripts/run_experiments.py all        # results/*.csv (about 80 min on one core)
-python python/scripts/make_figures.py               # docs/figures
-python python/scripts/make_diagrams.py              # docs/diagrams (Graphviz)
-python python/scripts/make_tables.py                # the tables of README and docs from results/
-python python/scripts/export_matlab.py              # models/*.mat and MATLAB golden vectors (after run_synthetic.py once more)
-python python/scripts/run_poisson.py all            # results/poisson/*.csv: scenarios and studies (about 20 min)
-python python/scripts/figures_poisson.py            # docs/figures/poisson
-python python/scripts/run_synthetic.py all          # data/synthetic, results/synthetic/*.csv, models/hdpcpp_syn_* (about 2 h on two cores)
-python python/scripts/figures_synthetic.py          # docs/figures/synthetic
-python -m pytest python/tests -q                    # the test suite
-```
 
 The Poisson family ([chapter 10](10_poisson_family.md)):
 
@@ -163,6 +190,64 @@ res = scenarios.s5_compound(0.25)                 # a scenario at a quarter of i
 print(all(c.ok for c in res.checks))
 ```
 
-Every random draw comes from a NumPy `Generator` seeded in the configuration (`ModelConfig.seed`
-= 7), so training is reproducible on one platform. Experiments set one BLAS thread so that the
-reported times are single-thread times.
+## 7.4 Change points of a signal
+
+The HDP-CPP was made for the coefficients of a filter, but nothing in it is about filters: it finds levels that a sequence returns to, how long it stays, and where it jumps.
+`segment` offers it for any sequence of numbers.
+
+```python
+import numpy as np
+from dwt_hdpcpp import segment
+
+rng = np.random.default_rng(0)
+level = np.repeat([0.0, 3.0, 0.0, 5.0], [60, 40, 80, 50])
+y = level + rng.normal(0, 1, level.size)
+
+s = segment(y)                                      # 3000 sweeps, about ten seconds for these 230 values
+for position, probability in s.changes(0.5):
+    print(position, round(probability, 2))          # 60 1.0, 100 1.0, 180 1.0
+print(s.probability[60])                            # 0.95: a change exactly there and not one position beside it
+print(np.median(s.segments), s.mean[50], s.sd[50])  # number of segments; level at position 50 with its uncertainty
+```
+
+| Argument | Meaning |
+|---|---|
+| `steps` | law of the step lengths: `"learned"` (negative binomial, its shape learned), `"poisson"` (the HDP-CPP of the article), `"geometric"` (a hidden Markov model). The learned law is the default because it can take long segments of similar lengths as they are; on the signal above the other two explain some of the noise by short segments |
+| `length` | the expected length of a segment, if you know it (default: a tenth of the signal) |
+| `noise` | the standard deviation of the noise, if you know it (default: from the differences of neighbours) |
+| `levels` | the largest number of different levels |
+| `sweeps`, `burn`, `seed` | the Gibbs sampler; one sweep costs O(T²) for T values, so average or cut signals of more than about a thousand values |
+| `engine` | `"native"` (C), `"python"` (10 to 50 times slower) or `"auto"` |
+
+[`examples/segment_signal.py`](../examples/segment_signal.py) applies it to the yearly flow of the Nile, where it finds the drop of 1899. How the choice of the step law matters is measured in
+[Sect. 10.12](10_poisson_family.md#1012-the-step-law-of-the-segmentation) and [E5](12_synthetic_data.md#128-e5--what-the-steps-can-tell).
+
+## 7.5 Reproducing the results
+
+```bash
+python reproduce.py                                 # recompute and compare; see chapter 13
+python reproduce.py --level full
+```
+
+[Chapter 13](13_reproducibility.md) has the levels, the tolerances and the list of all steps. The single scripts, when you want new results in place of the old ones:
+
+```bash
+dwt-hdpcpp fetch                                    # T91, Set5, Set14, BSD100, Urban100 -> data/external/
+python python/scripts/train_models.py               # the four bundled models
+python python/scripts/run_experiments.py all        # results/*.csv
+python python/scripts/run_poisson.py all            # results/poisson/*.csv: scenarios and studies
+python python/scripts/run_synthetic.py all          # data/synthetic, results/synthetic/*.csv, models/hdpcpp_syn_*
+python python/scripts/make_figures.py               # docs/figures
+python python/scripts/figures_poisson.py            # docs/figures/poisson
+python python/scripts/figures_synthetic.py          # docs/figures/synthetic
+python python/scripts/make_animation.py             # the animation of the README
+python python/scripts/make_diagrams.py              # docs/diagrams (Graphviz)
+python python/scripts/make_tables.py                # the tables of README and docs from results/
+python python/scripts/export_matlab.py              # models/*.mat and MATLAB golden vectors
+python web/build.py                                 # the browser demo with the models inside
+python -m pytest                                    # the test suite
+```
+
+Every random draw comes from a generator that is seeded in the configuration (`ModelConfig.seed` = 7), in C as in Python. The same
+command gives the same model on Linux, macOS and Windows ([Sect. 13.4](13_reproducibility.md#134-where-it-was-checked)). The
+experiments use one thread per process for the linear algebra, so the reported times are single-thread times.

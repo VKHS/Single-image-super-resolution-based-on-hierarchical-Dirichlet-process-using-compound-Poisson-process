@@ -1,0 +1,11 @@
+name: Idea or question
+description: A use of the code, an extension, something in the mathematics that is unclear
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea or question
+      description: If it is about a theorem or an equation, name its number.
+    validations:
+      required: true

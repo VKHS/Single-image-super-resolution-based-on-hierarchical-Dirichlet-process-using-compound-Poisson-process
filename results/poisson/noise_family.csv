@@ -1,476 +1,476 @@
 image,noise,method,psnr,ssim,lr_psnr,seconds,data_tag
-Set5/img_001,poisson,bicubic,28.0946,0.623561,26.7432,0.0660258,real+synthetic-noise
-Set5/img_001,poisson,"HDP-CPP, no denoising",26.8578,0.565311,26.7432,0.541756,real+synthetic-noise
-Set5/img_001,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.8436,0.771142,26.7432,0.52809,real+synthetic-noise
-Set5/img_001,poisson,HDP-CPP + matched denoising,30.8436,0.771142,26.7432,0.482985,real+synthetic-noise
-Set5/img_002,poisson,bicubic,29.8101,0.77485,28.7211,0.0107277,real+synthetic-noise
-Set5/img_002,poisson,"HDP-CPP, no denoising",28.6907,0.721471,28.7211,0.132932,real+synthetic-noise
-Set5/img_002,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",31.5974,0.86194,28.7211,0.145029,real+synthetic-noise
-Set5/img_002,poisson,HDP-CPP + matched denoising,31.5974,0.86194,28.7211,0.149005,real+synthetic-noise
-Set5/img_003,poisson,bicubic,25.5121,0.735881,27.2861,0.00929349,real+synthetic-noise
-Set5/img_003,poisson,"HDP-CPP, no denoising",25.4736,0.709311,27.2861,0.103331,real+synthetic-noise
-Set5/img_003,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.4235,0.77888,27.2861,0.113796,real+synthetic-noise
-Set5/img_003,poisson,HDP-CPP + matched denoising,26.4235,0.77888,27.2861,0.114057,real+synthetic-noise
-Set5/img_004,poisson,bicubic,29.5555,0.687942,29.1354,0.0102094,real+synthetic-noise
-Set5/img_004,poisson,"HDP-CPP, no denoising",28.5541,0.647597,29.1354,0.125012,real+synthetic-noise
-Set5/img_004,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",31.3625,0.756146,29.1354,0.131016,real+synthetic-noise
-Set5/img_004,poisson,HDP-CPP + matched denoising,31.3625,0.756146,29.1354,0.147969,real+synthetic-noise
-Set5/img_005,poisson,bicubic,27.5839,0.70304,27.3607,0.0174822,real+synthetic-noise
-Set5/img_005,poisson,"HDP-CPP, no denoising",26.737,0.653606,27.3607,0.167201,real+synthetic-noise
-Set5/img_005,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.9126,0.795769,27.3607,0.154071,real+synthetic-noise
-Set5/img_005,poisson,HDP-CPP + matched denoising,28.9126,0.795769,27.3607,0.149731,real+synthetic-noise
-Set14/img_001,poisson,bicubic,23.7427,0.603983,27.9573,0.0438578,real+synthetic-noise
-Set14/img_001,poisson,"HDP-CPP, no denoising",23.5965,0.604732,27.9573,0.474732,real+synthetic-noise
-Set14/img_001,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.0948,0.625635,27.9573,0.475771,real+synthetic-noise
-Set14/img_001,poisson,HDP-CPP + matched denoising,24.0948,0.625635,27.9573,0.443724,real+synthetic-noise
-Set14/img_002,poisson,bicubic,25.661,0.63577,27.7347,0.0759318,real+synthetic-noise
-Set14/img_002,poisson,"HDP-CPP, no denoising",25.1701,0.599357,27.7347,0.755984,real+synthetic-noise
-Set14/img_002,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.5158,0.720226,27.7347,0.780134,real+synthetic-noise
-Set14/img_002,poisson,HDP-CPP + matched denoising,26.5158,0.720226,27.7347,0.826939,real+synthetic-noise
-Set14/img_003,poisson,bicubic,24.9383,0.695601,27.5665,0.0486301,real+synthetic-noise
-Set14/img_003,poisson,"HDP-CPP, no denoising",24.7201,0.690667,27.5665,0.49367,real+synthetic-noise
-Set14/img_003,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.3736,0.714395,27.5665,0.496355,real+synthetic-noise
-Set14/img_003,poisson,HDP-CPP + matched denoising,25.3736,0.714395,27.5665,0.486669,real+synthetic-noise
-Set14/img_004,poisson,bicubic,26.2489,0.625516,27.3646,0.0137597,real+synthetic-noise
-Set14/img_004,poisson,"HDP-CPP, no denoising",25.8218,0.612302,27.3646,0.163066,real+synthetic-noise
-Set14/img_004,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.4324,0.67943,27.3646,0.203146,real+synthetic-noise
-Set14/img_004,poisson,HDP-CPP + matched denoising,27.4324,0.67943,27.3646,0.247657,real+synthetic-noise
-Set14/img_005,poisson,bicubic,24.4084,0.733493,26.7999,0.0179301,real+synthetic-noise
-Set14/img_005,poisson,"HDP-CPP, no denoising",24.2768,0.724021,26.7999,0.17419,real+synthetic-noise
-Set14/img_005,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.9189,0.76019,26.7999,0.171145,real+synthetic-noise
-Set14/img_005,poisson,HDP-CPP + matched denoising,24.9189,0.76019,26.7999,0.190938,real+synthetic-noise
-Set14/img_006,poisson,bicubic,29.6565,0.692172,29.2966,0.0144542,real+synthetic-noise
-Set14/img_006,poisson,"HDP-CPP, no denoising",28.6831,0.652189,29.2966,0.162828,real+synthetic-noise
-Set14/img_006,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",31.4003,0.757727,29.2966,0.367765,real+synthetic-noise
-Set14/img_006,poisson,HDP-CPP + matched denoising,31.4003,0.757727,29.2966,0.286861,real+synthetic-noise
-Set14/img_007,poisson,bicubic,27.6461,0.744572,28.6766,0.0977476,real+synthetic-noise
-Set14/img_007,poisson,"HDP-CPP, no denoising",27.1938,0.712376,28.6766,0.965265,real+synthetic-noise
-Set14/img_007,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.3262,0.788256,28.6766,0.798373,real+synthetic-noise
-Set14/img_007,poisson,HDP-CPP + matched denoising,28.3262,0.788256,28.6766,0.835718,real+synthetic-noise
-Set14/img_008,poisson,bicubic,27.0863,0.591591,26.1024,0.0453138,real+synthetic-noise
-Set14/img_008,poisson,"HDP-CPP, no denoising",25.9732,0.52728,26.1024,0.496716,real+synthetic-noise
-Set14/img_008,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.3207,0.750548,26.1024,0.520374,real+synthetic-noise
-Set14/img_008,poisson,HDP-CPP + matched denoising,29.3207,0.750548,26.1024,0.489367,real+synthetic-noise
-Set14/img_009,poisson,bicubic,28.2239,0.622985,27.3605,0.13091,real+synthetic-noise
-Set14/img_009,poisson,"HDP-CPP, no denoising",27.1158,0.564345,27.3605,1.11549,real+synthetic-noise
-Set14/img_009,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.4825,0.761662,27.3605,1.19012,real+synthetic-noise
-Set14/img_009,poisson,HDP-CPP + matched denoising,30.4825,0.761662,27.3605,1.18836,real+synthetic-noise
-Set14/img_010,poisson,bicubic,26.8828,0.693309,28.4717,0.0694229,real+synthetic-noise
-Set14/img_010,poisson,"HDP-CPP, no denoising",26.4647,0.666622,28.4717,0.631031,real+synthetic-noise
-Set14/img_010,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.6388,0.735793,28.4717,0.638967,real+synthetic-noise
-Set14/img_010,poisson,HDP-CPP + matched denoising,27.6388,0.735793,28.4717,0.578143,real+synthetic-noise
-Set14/img_011,poisson,bicubic,28.2013,0.669088,27.859,0.072147,real+synthetic-noise
-Set14/img_011,poisson,"HDP-CPP, no denoising",27.3798,0.604606,27.859,0.683812,real+synthetic-noise
-Set14/img_011,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.9964,0.819499,27.859,0.714747,real+synthetic-noise
-Set14/img_011,poisson,HDP-CPP + matched denoising,29.9964,0.819499,27.859,0.708766,real+synthetic-noise
-Set14/img_012,poisson,bicubic,28.1931,0.615226,27.3632,0.0417474,real+synthetic-noise
-Set14/img_012,poisson,"HDP-CPP, no denoising",27.0819,0.554287,27.3632,0.443031,real+synthetic-noise
-Set14/img_012,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.5583,0.758737,27.3632,0.467496,real+synthetic-noise
-Set14/img_012,poisson,HDP-CPP + matched denoising,30.5583,0.758737,27.3632,0.484371,real+synthetic-noise
-Set14/img_013,poisson,bicubic,24.4715,0.566266,25.5016,0.0598392,real+synthetic-noise
-Set14/img_013,poisson,"HDP-CPP, no denoising",24.3296,0.519424,25.5016,0.587131,real+synthetic-noise
-Set14/img_013,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.942,0.697935,25.5016,0.643355,real+synthetic-noise
-Set14/img_013,poisson,HDP-CPP + matched denoising,25.942,0.697935,25.5016,0.62977,real+synthetic-noise
-Set14/img_014,poisson,bicubic,27.0082,0.738562,27.1082,0.0356636,real+synthetic-noise
-Set14/img_014,poisson,"HDP-CPP, no denoising",26.3916,0.706633,27.1082,0.390458,real+synthetic-noise
-Set14/img_014,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.1864,0.7813,27.1082,0.415232,real+synthetic-noise
-Set14/img_014,poisson,HDP-CPP + matched denoising,28.1864,0.7813,27.1082,0.397428,real+synthetic-noise
-Set5/img_001,poisson_gaussian,bicubic,27.6811,0.60101,26.2759,0.0435902,real+synthetic-noise
-Set5/img_001,poisson_gaussian,"HDP-CPP, no denoising",26.427,0.540104,26.2759,0.479856,real+synthetic-noise
-Set5/img_001,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.3057,0.74112,26.2759,0.508874,real+synthetic-noise
-Set5/img_001,poisson_gaussian,HDP-CPP + matched denoising,30.5741,0.761962,26.2759,0.465053,real+synthetic-noise
-Set5/img_002,poisson_gaussian,bicubic,29.2198,0.744228,28.0206,0.00971331,real+synthetic-noise
-Set5/img_002,poisson_gaussian,"HDP-CPP, no denoising",28.0552,0.685419,28.0206,0.135283,real+synthetic-noise
-Set5/img_002,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.9172,0.827492,28.0206,0.147049,real+synthetic-noise
-Set5/img_002,poisson_gaussian,HDP-CPP + matched denoising,31.1565,0.847684,28.0206,0.138313,real+synthetic-noise
-Set5/img_003,poisson_gaussian,bicubic,25.2809,0.724519,26.7618,0.00750122,real+synthetic-noise
-Set5/img_003,poisson_gaussian,"HDP-CPP, no denoising",25.1432,0.696305,26.7618,0.100617,real+synthetic-noise
-Set5/img_003,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.1399,0.763456,26.7618,0.125108,real+synthetic-noise
-Set5/img_003,poisson_gaussian,HDP-CPP + matched denoising,26.1734,0.771074,26.7618,0.108241,real+synthetic-noise
-Set5/img_004,poisson_gaussian,bicubic,28.9793,0.653009,28.3415,0.00838995,real+synthetic-noise
-Set5/img_004,poisson_gaussian,"HDP-CPP, no denoising",27.9179,0.605273,28.3415,0.142611,real+synthetic-noise
-Set5/img_004,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.6353,0.723258,28.3415,0.164431,real+synthetic-noise
-Set5/img_004,poisson_gaussian,HDP-CPP + matched denoising,31.0149,0.740242,28.3415,0.133751,real+synthetic-noise
-Set5/img_005,poisson_gaussian,bicubic,27.2014,0.676866,26.819,0.00884005,real+synthetic-noise
-Set5/img_005,poisson_gaussian,"HDP-CPP, no denoising",26.2942,0.623198,26.819,0.125935,real+synthetic-noise
-Set5/img_005,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.5254,0.762928,26.819,0.136529,real+synthetic-noise
-Set5/img_005,poisson_gaussian,HDP-CPP + matched denoising,28.6486,0.782482,26.819,0.129426,real+synthetic-noise
-Set14/img_001,poisson_gaussian,bicubic,23.5789,0.591697,27.3328,0.03556,real+synthetic-noise
-Set14/img_001,poisson_gaussian,"HDP-CPP, no denoising",23.3736,0.589681,27.3328,0.415861,real+synthetic-noise
-Set14/img_001,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.9374,0.61394,27.3328,0.43374,real+synthetic-noise
-Set14/img_001,poisson_gaussian,HDP-CPP + matched denoising,23.9611,0.61355,27.3328,0.534756,real+synthetic-noise
-Set14/img_002,poisson_gaussian,bicubic,25.4128,0.615871,27.1489,0.0816158,real+synthetic-noise
-Set14/img_002,poisson_gaussian,"HDP-CPP, no denoising",24.8646,0.577161,27.1489,0.945162,real+synthetic-noise
-Set14/img_002,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.3041,0.69722,27.1489,0.940101,real+synthetic-noise
-Set14/img_002,poisson_gaussian,HDP-CPP + matched denoising,26.3636,0.708859,27.1489,0.805562,real+synthetic-noise
-Set14/img_003,poisson_gaussian,bicubic,24.7228,0.68273,26.9696,0.0440573,real+synthetic-noise
-Set14/img_003,poisson_gaussian,"HDP-CPP, no denoising",24.4307,0.674726,26.9696,0.476746,real+synthetic-noise
-Set14/img_003,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.15,0.701764,26.9696,0.479707,real+synthetic-noise
-Set14/img_003,poisson_gaussian,HDP-CPP + matched denoising,25.1858,0.702081,26.9696,0.473896,real+synthetic-noise
-Set14/img_004,poisson_gaussian,bicubic,25.9847,0.607787,26.8608,0.0124857,real+synthetic-noise
-Set14/img_004,poisson_gaussian,"HDP-CPP, no denoising",25.4866,0.59183,26.8608,0.158212,real+synthetic-noise
-Set14/img_004,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.1577,0.663063,26.8608,0.172479,real+synthetic-noise
-Set14/img_004,poisson_gaussian,HDP-CPP + matched denoising,27.2312,0.665571,26.8608,0.182447,real+synthetic-noise
-Set14/img_005,poisson_gaussian,bicubic,24.2089,0.721483,26.2906,0.00911301,real+synthetic-noise
-Set14/img_005,poisson_gaussian,"HDP-CPP, no denoising",24.0128,0.710055,26.2906,0.140301,real+synthetic-noise
-Set14/img_005,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.717,0.747699,26.2906,0.147063,real+synthetic-noise
-Set14/img_005,poisson_gaussian,HDP-CPP + matched denoising,24.7298,0.749849,26.2906,0.155927,real+synthetic-noise
-Set14/img_006,poisson_gaussian,bicubic,29.0614,0.65718,28.4905,0.00810605,real+synthetic-noise
-Set14/img_006,poisson_gaussian,"HDP-CPP, no denoising",28.0308,0.610049,28.4905,0.119087,real+synthetic-noise
-Set14/img_006,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.7004,0.725746,28.4905,0.123244,real+synthetic-noise
-Set14/img_006,poisson_gaussian,HDP-CPP + matched denoising,31.0517,0.741568,28.4905,0.126735,real+synthetic-noise
-Set14/img_007,poisson_gaussian,bicubic,27.289,0.721295,27.989,0.0271525,real+synthetic-noise
-Set14/img_007,poisson_gaussian,"HDP-CPP, no denoising",26.7374,0.684419,27.989,0.326428,real+synthetic-noise
-Set14/img_007,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.0098,0.764502,27.989,0.389565,real+synthetic-noise
-Set14/img_007,poisson_gaussian,HDP-CPP + matched denoising,28.0398,0.773819,27.989,0.427886,real+synthetic-noise
-Set14/img_008,poisson_gaussian,bicubic,26.7482,0.573553,25.6829,0.0160868,real+synthetic-noise
-Set14/img_008,poisson_gaussian,"HDP-CPP, no denoising",25.6121,0.508383,25.6829,0.200429,real+synthetic-noise
-Set14/img_008,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.9788,0.726228,25.6829,0.245322,real+synthetic-noise
-Set14/img_008,poisson_gaussian,HDP-CPP + matched denoising,29.0791,0.741104,25.6829,0.223792,real+synthetic-noise
-Set14/img_009,poisson_gaussian,bicubic,27.7887,0.601475,26.8209,0.055012,real+synthetic-noise
-Set14/img_009,poisson_gaussian,"HDP-CPP, no denoising",26.6443,0.540777,26.8209,0.540648,real+synthetic-noise
-Set14/img_009,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.0237,0.735628,26.8209,0.561741,real+synthetic-noise
-Set14/img_009,poisson_gaussian,HDP-CPP + matched denoising,30.1657,0.750904,26.8209,0.594913,real+synthetic-noise
-Set14/img_010,poisson_gaussian,bicubic,26.5567,0.669815,27.7858,0.0531506,real+synthetic-noise
-Set14/img_010,poisson_gaussian,"HDP-CPP, no denoising",26.0532,0.638341,27.7858,0.500832,real+synthetic-noise
-Set14/img_010,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.2988,0.710352,27.7858,0.50075,real+synthetic-noise
-Set14/img_010,poisson_gaussian,HDP-CPP + matched denoising,27.3944,0.720995,27.7858,0.52424,real+synthetic-noise
-Set14/img_011,poisson_gaussian,bicubic,27.7661,0.64326,27.2523,0.0922411,real+synthetic-noise
-Set14/img_011,poisson_gaussian,"HDP-CPP, no denoising",26.8751,0.576953,27.2523,0.779411,real+synthetic-noise
-Set14/img_011,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.5724,0.784523,27.2523,0.777686,real+synthetic-noise
-Set14/img_011,poisson_gaussian,HDP-CPP + matched denoising,29.6605,0.806177,27.2523,0.852387,real+synthetic-noise
-Set14/img_012,poisson_gaussian,bicubic,27.7624,0.59212,26.8228,0.0527594,real+synthetic-noise
-Set14/img_012,poisson_gaussian,"HDP-CPP, no denoising",26.6124,0.528811,26.8228,0.534852,real+synthetic-noise
-Set14/img_012,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.0866,0.730681,26.8228,0.569107,real+synthetic-noise
-Set14/img_012,poisson_gaussian,HDP-CPP + matched denoising,30.2743,0.748875,26.8228,0.611042,real+synthetic-noise
-Set14/img_013,poisson_gaussian,bicubic,24.3075,0.553159,25.1438,0.072337,real+synthetic-noise
-Set14/img_013,poisson_gaussian,"HDP-CPP, no denoising",24.117,0.506183,25.1438,0.598238,real+synthetic-noise
-Set14/img_013,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.7246,0.671145,25.1438,0.624073,real+synthetic-noise
-Set14/img_013,poisson_gaussian,HDP-CPP + matched denoising,25.8011,0.693187,25.1438,0.645358,real+synthetic-noise
-Set14/img_014,poisson_gaussian,bicubic,26.6673,0.722362,26.5932,0.0368465,real+synthetic-noise
-Set14/img_014,poisson_gaussian,"HDP-CPP, no denoising",25.9834,0.68801,26.5932,0.405438,real+synthetic-noise
-Set14/img_014,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.8189,0.765373,26.5932,0.555257,real+synthetic-noise
-Set14/img_014,poisson_gaussian,HDP-CPP + matched denoising,27.9109,0.770676,26.5932,0.420858,real+synthetic-noise
-Set5/img_001,emccd,bicubic,25.4133,0.505814,23.746,0.04555,real+synthetic-noise
-Set5/img_001,emccd,"HDP-CPP, no denoising",24.1149,0.445918,23.746,0.46601,real+synthetic-noise
-Set5/img_001,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.9638,0.575631,23.746,0.484726,real+synthetic-noise
-Set5/img_001,emccd,HDP-CPP + matched denoising,29.0237,0.698685,23.746,0.484725,real+synthetic-noise
-Set5/img_002,emccd,bicubic,27.2083,0.665052,25.7741,0.0113155,real+synthetic-noise
-Set5/img_002,emccd,"HDP-CPP, no denoising",25.9362,0.598856,25.7741,0.131766,real+synthetic-noise
-Set5/img_002,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.393,0.723706,25.7741,0.131549,real+synthetic-noise
-Set5/img_002,emccd,HDP-CPP + matched denoising,29.7137,0.808621,25.7741,0.132597,real+synthetic-noise
-Set5/img_003,emccd,bicubic,23.9265,0.661664,24.29,0.00717384,real+synthetic-noise
-Set5/img_003,emccd,"HDP-CPP, no denoising",23.3833,0.629662,24.29,0.103088,real+synthetic-noise
-Set5/img_003,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.4447,0.682143,24.29,0.109648,real+synthetic-noise
-Set5/img_003,emccd,HDP-CPP + matched denoising,24.8723,0.725811,24.29,0.112242,real+synthetic-noise
-Set5/img_004,emccd,bicubic,27.2671,0.5895,26.2169,0.00910574,real+synthetic-noise
-Set5/img_004,emccd,"HDP-CPP, no denoising",26.0952,0.535968,26.2169,0.123658,real+synthetic-noise
-Set5/img_004,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.549,0.64482,26.2169,0.130754,real+synthetic-noise
-Set5/img_004,emccd,HDP-CPP + matched denoising,30.0313,0.708505,26.2169,0.12897,real+synthetic-noise
-Set5/img_005,emccd,bicubic,25.2581,0.596133,24.3174,0.00851064,real+synthetic-noise
-Set5/img_005,emccd,"HDP-CPP, no denoising",24.1456,0.53923,24.3174,0.1216,real+synthetic-noise
-Set5/img_005,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.1595,0.643712,24.3174,0.132015,real+synthetic-noise
-Set5/img_005,emccd,HDP-CPP + matched denoising,27.1863,0.729877,24.3174,0.127729,real+synthetic-noise
-Set14/img_001,emccd,bicubic,22.7705,0.537817,24.9292,0.0347412,real+synthetic-noise
-Set14/img_001,emccd,"HDP-CPP, no denoising",22.3284,0.527425,24.9292,0.393854,real+synthetic-noise
-Set14/img_001,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.061,0.554914,24.9292,0.423312,real+synthetic-noise
-Set14/img_001,emccd,HDP-CPP + matched denoising,23.3879,0.564981,24.9292,0.407782,real+synthetic-noise
-Set14/img_002,emccd,bicubic,24.1751,0.538436,24.7227,0.0726104,real+synthetic-noise
-Set14/img_002,emccd,"HDP-CPP, no denoising",23.3818,0.493933,24.7227,0.735928,real+synthetic-noise
-Set14/img_002,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.9023,0.586305,24.7227,0.788735,real+synthetic-noise
-Set14/img_002,emccd,HDP-CPP + matched denoising,25.6322,0.657522,24.7227,0.764548,real+synthetic-noise
-Set14/img_003,emccd,bicubic,23.6447,0.625905,24.549,0.0454892,real+synthetic-noise
-Set14/img_003,emccd,"HDP-CPP, no denoising",23.0795,0.607943,24.549,0.460833,real+synthetic-noise
-Set14/img_003,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.9507,0.640294,24.549,0.483082,real+synthetic-noise
-Set14/img_003,emccd,HDP-CPP + matched denoising,24.3593,0.653341,24.549,0.48444,real+synthetic-noise
-Set14/img_004,emccd,bicubic,24.469,0.530446,24.3355,0.0131078,real+synthetic-noise
-Set14/img_004,emccd,"HDP-CPP, no denoising",23.654,0.502815,24.3355,0.162381,real+synthetic-noise
-Set14/img_004,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.2774,0.569064,24.3355,0.17484,real+synthetic-noise
-Set14/img_004,emccd,HDP-CPP + matched denoising,26.1941,0.606068,24.3355,0.181005,real+synthetic-noise
-Set14/img_005,emccd,bicubic,23.0632,0.663077,23.7878,0.00958315,real+synthetic-noise
-Set14/img_005,emccd,"HDP-CPP, no denoising",22.5194,0.641892,23.7878,0.144601,real+synthetic-noise
-Set14/img_005,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.4073,0.68071,23.7878,0.162857,real+synthetic-noise
-Set14/img_005,emccd,HDP-CPP + matched denoising,23.7611,0.701491,23.7878,0.211443,real+synthetic-noise
-Set14/img_006,emccd,bicubic,27.3948,0.594579,26.3497,0.00825589,real+synthetic-noise
-Set14/img_006,emccd,"HDP-CPP, no denoising",26.23,0.541454,26.3497,0.121784,real+synthetic-noise
-Set14/img_006,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.7014,0.650296,26.3497,0.124968,real+synthetic-noise
-Set14/img_006,emccd,HDP-CPP + matched denoising,30.1316,0.711193,26.3497,0.125327,real+synthetic-noise
-Set14/img_007,emccd,bicubic,25.8371,0.651398,25.6616,0.0269243,real+synthetic-noise
-Set14/img_007,emccd,"HDP-CPP, no denoising",25.0159,0.606189,25.6616,0.294536,real+synthetic-noise
-Set14/img_007,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.4218,0.681161,25.6616,0.322052,real+synthetic-noise
-Set14/img_007,emccd,HDP-CPP + matched denoising,26.9267,0.728513,25.6616,0.378046,real+synthetic-noise
-Set14/img_008,emccd,bicubic,24.5708,0.4666,23.1225,0.017675,real+synthetic-noise
-Set14/img_008,emccd,"HDP-CPP, no denoising",23.3384,0.402779,23.1225,0.189745,real+synthetic-noise
-Set14/img_008,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.9042,0.53929,23.1225,0.205681,real+synthetic-noise
-Set14/img_008,emccd,HDP-CPP + matched denoising,27.5166,0.673566,23.1225,0.205351,real+synthetic-noise
-Set14/img_009,emccd,bicubic,25.6538,0.501432,24.324,0.0638182,real+synthetic-noise
-Set14/img_009,emccd,"HDP-CPP, no denoising",24.4003,0.439648,24.324,0.571887,real+synthetic-noise
-Set14/img_009,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.0599,0.572079,24.324,0.590555,real+synthetic-noise
-Set14/img_009,emccd,HDP-CPP + matched denoising,28.7463,0.693882,24.324,0.538488,real+synthetic-noise
-Set14/img_010,emccd,bicubic,25.2533,0.605319,25.4517,0.0493846,real+synthetic-noise
-Set14/img_010,emccd,"HDP-CPP, no denoising",24.4745,0.56708,25.4517,0.501531,real+synthetic-noise
-Set14/img_010,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.8354,0.633129,25.4517,0.521493,real+synthetic-noise
-Set14/img_010,emccd,HDP-CPP + matched denoising,26.512,0.678225,25.4517,0.548631,real+synthetic-noise
-Set14/img_011,emccd,bicubic,25.8651,0.541148,24.8377,0.0806661,real+synthetic-noise
-Set14/img_011,emccd,"HDP-CPP, no denoising",24.7615,0.473332,24.8377,0.773762,real+synthetic-noise
-Set14/img_011,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.0646,0.614948,24.8377,0.870956,real+synthetic-noise
-Set14/img_011,emccd,HDP-CPP + matched denoising,28.2272,0.748933,24.8377,0.869623,real+synthetic-noise
-Set14/img_012,emccd,bicubic,25.6664,0.49304,24.363,0.0500825,real+synthetic-noise
-Set14/img_012,emccd,"HDP-CPP, no denoising",24.3979,0.428605,24.363,0.52084,real+synthetic-noise
-Set14/img_012,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.1207,0.569004,24.363,0.599255,real+synthetic-noise
-Set14/img_012,emccd,HDP-CPP + matched denoising,28.8495,0.693683,24.363,0.574844,real+synthetic-noise
-Set14/img_013,emccd,bicubic,23.011,0.472784,22.5484,0.0645142,real+synthetic-noise
-Set14/img_013,emccd,"HDP-CPP, no denoising",22.5007,0.430577,22.5484,0.692769,real+synthetic-noise
-Set14/img_013,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.8996,0.516064,22.5484,0.738397,real+synthetic-noise
-Set14/img_013,emccd,HDP-CPP + matched denoising,24.6883,0.621701,22.5484,0.720792,real+synthetic-noise
-Set14/img_014,emccd,bicubic,24.8593,0.642026,24.073,0.0397613,real+synthetic-noise
-Set14/img_014,emccd,"HDP-CPP, no denoising",23.8923,0.599843,24.073,0.425537,real+synthetic-noise
-Set14/img_014,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.6371,0.669918,24.073,0.495927,real+synthetic-noise
-Set14/img_014,emccd,HDP-CPP + matched denoising,26.5982,0.715762,24.073,0.466978,real+synthetic-noise
-Set5/img_001,negbin,bicubic,22.5331,0.41507,20.4413,0.0513525,real+synthetic-noise
-Set5/img_001,negbin,"HDP-CPP, no denoising",21.2341,0.363719,20.4413,0.525902,real+synthetic-noise
-Set5/img_001,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",22.8322,0.423168,20.4413,0.528977,real+synthetic-noise
-Set5/img_001,negbin,HDP-CPP + matched denoising,26.7006,0.59924,20.4413,0.704271,real+synthetic-noise
-Set5/img_002,negbin,bicubic,25.4427,0.615296,23.8442,0.0121062,real+synthetic-noise
-Set5/img_002,negbin,"HDP-CPP, no denoising",24.1091,0.548263,23.8442,0.145642,real+synthetic-noise
-Set5/img_002,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.0994,0.645825,23.8442,0.152406,real+synthetic-noise
-Set5/img_002,negbin,HDP-CPP + matched denoising,28.2997,0.768754,23.8442,0.306766,real+synthetic-noise
-Set5/img_003,negbin,bicubic,21.9414,0.587079,21.3132,0.0082736,real+synthetic-noise
-Set5/img_003,negbin,"HDP-CPP, no denoising",21.0177,0.553636,21.3132,0.112227,real+synthetic-noise
-Set5/img_003,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",21.908,0.586741,21.3132,0.133028,real+synthetic-noise
-Set5/img_003,negbin,HDP-CPP + matched denoising,23.1322,0.655762,21.3132,0.359813,real+synthetic-noise
-Set5/img_004,negbin,bicubic,25.4318,0.553918,23.9953,0.0168512,real+synthetic-noise
-Set5/img_004,negbin,"HDP-CPP, no denoising",24.2033,0.503443,23.9953,0.184146,real+synthetic-noise
-Set5/img_004,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.2226,0.585362,23.9953,0.200333,real+synthetic-noise
-Set5/img_004,negbin,HDP-CPP + matched denoising,28.684,0.672972,23.9953,0.367825,real+synthetic-noise
-Set5/img_005,negbin,bicubic,22.6447,0.513976,21.2894,0.0134027,real+synthetic-noise
-Set5/img_005,negbin,"HDP-CPP, no denoising",21.4223,0.461907,21.2894,0.160196,real+synthetic-noise
-Set5/img_005,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",22.8434,0.524579,21.2894,0.148826,real+synthetic-noise
-Set5/img_005,negbin,HDP-CPP + matched denoising,25.2489,0.653847,21.2894,0.355073,real+synthetic-noise
-Set14/img_001,negbin,bicubic,21.7577,0.483834,22.7383,0.0374283,real+synthetic-noise
-Set14/img_001,negbin,"HDP-CPP, no denoising",21.0768,0.467796,22.7383,0.418272,real+synthetic-noise
-Set14/img_001,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",21.8509,0.491645,22.7383,0.438872,real+synthetic-noise
-Set14/img_001,negbin,HDP-CPP + matched denoising,22.7609,0.519421,22.7383,0.638488,real+synthetic-noise
-Set14/img_002,negbin,bicubic,22.5933,0.467618,22.284,0.073084,real+synthetic-noise
-Set14/img_002,negbin,"HDP-CPP, no denoising",21.6008,0.421824,22.284,0.800449,real+synthetic-noise
-Set14/img_002,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",22.9033,0.484314,22.284,0.895287,real+synthetic-noise
-Set14/img_002,negbin,HDP-CPP + matched denoising,24.6988,0.601542,22.284,1.14682,real+synthetic-noise
-Set14/img_003,negbin,bicubic,22.0921,0.562119,21.7558,0.0558293,real+synthetic-noise
-Set14/img_003,negbin,"HDP-CPP, no denoising",21.2779,0.538544,21.7558,0.569422,real+synthetic-noise
-Set14/img_003,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",22.1093,0.565872,21.7558,0.631314,real+synthetic-noise
-Set14/img_003,negbin,HDP-CPP + matched denoising,23.2572,0.598305,21.7558,0.828889,real+synthetic-noise
-Set14/img_004,negbin,bicubic,22.4721,0.441426,21.6576,0.0174222,real+synthetic-noise
-Set14/img_004,negbin,"HDP-CPP, no denoising",21.4236,0.411622,21.6576,0.196315,real+synthetic-noise
-Set14/img_004,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",22.7176,0.456352,21.6576,0.198072,real+synthetic-noise
-Set14/img_004,negbin,HDP-CPP + matched denoising,24.8929,0.529855,21.6576,0.355088,real+synthetic-noise
-Set14/img_005,negbin,bicubic,21.0796,0.575979,20.5311,0.0114413,real+synthetic-noise
-Set14/img_005,negbin,"HDP-CPP, no denoising",20.2309,0.545461,20.5311,0.158683,real+synthetic-noise
-Set14/img_005,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",21.0065,0.575602,20.5311,0.168747,real+synthetic-noise
-Set14/img_005,negbin,HDP-CPP + matched denoising,22.2969,0.6291,20.5311,0.326596,real+synthetic-noise
-Set14/img_006,negbin,bicubic,25.4865,0.554195,24.0794,0.00902755,real+synthetic-noise
-Set14/img_006,negbin,"HDP-CPP, no denoising",24.2558,0.504428,24.0794,0.127468,real+synthetic-noise
-Set14/img_006,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.3496,0.587754,24.0794,0.136421,real+synthetic-noise
-Set14/img_006,negbin,HDP-CPP + matched denoising,28.9164,0.67907,24.0794,0.353705,real+synthetic-noise
-Set14/img_007,negbin,bicubic,24.3221,0.606037,23.5202,0.0315284,real+synthetic-noise
-Set14/img_007,negbin,"HDP-CPP, no denoising",23.3135,0.556553,23.5202,0.345911,real+synthetic-noise
-Set14/img_007,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.6016,0.620592,23.5202,0.386521,real+synthetic-noise
-Set14/img_007,negbin,HDP-CPP + matched denoising,25.8221,0.697637,23.5202,0.622478,real+synthetic-noise
-Set14/img_008,negbin,bicubic,21.5822,0.35282,19.4998,0.0157773,real+synthetic-noise
-Set14/img_008,negbin,"HDP-CPP, no denoising",20.3345,0.299413,19.4998,0.218059,real+synthetic-noise
-Set14/img_008,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",21.6433,0.353661,19.4998,0.217094,real+synthetic-noise
-Set14/img_008,negbin,HDP-CPP + matched denoising,25.3354,0.568821,19.4998,0.389375,real+synthetic-noise
-Set14/img_009,negbin,bicubic,23.2268,0.412518,21.672,0.0543046,real+synthetic-noise
-Set14/img_009,negbin,"HDP-CPP, no denoising",21.9072,0.356564,21.672,0.567032,real+synthetic-noise
-Set14/img_009,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.6531,0.427541,21.672,0.669528,real+synthetic-noise
-Set14/img_009,negbin,HDP-CPP + matched denoising,27.004,0.616071,21.672,0.680704,real+synthetic-noise
-Set14/img_010,negbin,bicubic,23.6938,0.554436,23.1772,0.0436762,real+synthetic-noise
-Set14/img_010,negbin,"HDP-CPP, no denoising",22.7043,0.515825,23.1772,0.454384,real+synthetic-noise
-Set14/img_010,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.9455,0.565533,23.1772,0.490071,real+synthetic-noise
-Set14/img_010,negbin,HDP-CPP + matched denoising,25.4177,0.63216,23.1772,0.698976,real+synthetic-noise
-Set14/img_011,negbin,bicubic,23.922,0.461561,22.5715,0.0862806,real+synthetic-noise
-Set14/img_011,negbin,"HDP-CPP, no denoising",22.7067,0.396723,22.5715,0.900609,real+synthetic-noise
-Set14/img_011,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.3843,0.484515,22.5715,0.777155,real+synthetic-noise
-Set14/img_011,negbin,HDP-CPP + matched denoising,26.6488,0.688801,22.5715,1.01869,real+synthetic-noise
-Set14/img_012,negbin,bicubic,23.1895,0.406829,21.6188,0.0500611,real+synthetic-noise
-Set14/img_012,negbin,"HDP-CPP, no denoising",21.859,0.349209,21.6188,0.514721,real+synthetic-noise
-Set14/img_012,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.6089,0.423883,21.6188,0.483153,real+synthetic-noise
-Set14/img_012,negbin,HDP-CPP + matched denoising,26.984,0.617524,21.6188,0.625326,real+synthetic-noise
-Set14/img_013,negbin,bicubic,20.6057,0.375804,18.4242,0.0590222,real+synthetic-noise
-Set14/img_013,negbin,"HDP-CPP, no denoising",19.7219,0.341927,18.4242,0.617874,real+synthetic-noise
-Set14/img_013,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",20.5354,0.369571,18.4242,0.756597,real+synthetic-noise
-Set14/img_013,negbin,HDP-CPP + matched denoising,22.6898,0.502608,18.4242,0.944522,real+synthetic-noise
-Set14/img_014,negbin,bicubic,22.4449,0.543111,21.113,0.0462356,real+synthetic-noise
-Set14/img_014,negbin,"HDP-CPP, no denoising",21.2809,0.500069,21.113,0.502942,real+synthetic-noise
-Set14/img_014,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",22.5259,0.543858,21.113,0.491279,real+synthetic-noise
-Set14/img_014,negbin,HDP-CPP + matched denoising,24.7872,0.639329,21.113,0.556422,real+synthetic-noise
-Set5/img_001,afterpulse,bicubic,25.3297,0.502766,23.6361,0.0458125,real+synthetic-noise
-Set5/img_001,afterpulse,"HDP-CPP, no denoising",24.0139,0.442168,23.6361,0.485914,real+synthetic-noise
-Set5/img_001,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.8154,0.569151,23.6361,0.470748,real+synthetic-noise
-Set5/img_001,afterpulse,HDP-CPP + matched denoising,28.942,0.695596,23.6361,0.454762,real+synthetic-noise
-Set5/img_002,afterpulse,bicubic,27.1671,0.6643,25.6722,0.0102323,real+synthetic-noise
-Set5/img_002,afterpulse,"HDP-CPP, no denoising",25.8649,0.596998,25.6722,0.138956,real+synthetic-noise
-Set5/img_002,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.2916,0.718441,25.6722,0.17492,real+synthetic-noise
-Set5/img_002,afterpulse,HDP-CPP + matched denoising,29.7242,0.804716,25.6722,0.204389,real+synthetic-noise
-Set5/img_003,afterpulse,bicubic,23.8468,0.654098,24.1911,0.00918042,real+synthetic-noise
-Set5/img_003,afterpulse,"HDP-CPP, no denoising",23.3265,0.624866,24.1911,0.129362,real+synthetic-noise
-Set5/img_003,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.3556,0.67369,24.1911,0.148055,real+synthetic-noise
-Set5/img_003,afterpulse,HDP-CPP + matched denoising,24.766,0.714979,24.1911,0.114277,real+synthetic-noise
-Set5/img_004,afterpulse,bicubic,27.2129,0.584072,26.1171,0.0084858,real+synthetic-noise
-Set5/img_004,afterpulse,"HDP-CPP, no denoising",26.0009,0.529177,26.1171,0.122036,real+synthetic-noise
-Set5/img_004,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.4458,0.637026,26.1171,0.130678,real+synthetic-noise
-Set5/img_004,afterpulse,HDP-CPP + matched denoising,30.0528,0.707927,26.1171,0.167278,real+synthetic-noise
-Set5/img_005,afterpulse,bicubic,25.2468,0.594939,24.3233,0.0122741,real+synthetic-noise
-Set5/img_005,afterpulse,"HDP-CPP, no denoising",24.1232,0.538121,24.3233,0.159933,real+synthetic-noise
-Set5/img_005,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.1773,0.643002,24.3233,0.159521,real+synthetic-noise
-Set5/img_005,afterpulse,HDP-CPP + matched denoising,27.268,0.73406,24.3233,0.161729,real+synthetic-noise
-Set14/img_001,afterpulse,bicubic,22.7417,0.535049,24.8688,0.0480212,real+synthetic-noise
-Set14/img_001,afterpulse,"HDP-CPP, no denoising",22.2958,0.524114,24.8688,0.420314,real+synthetic-noise
-Set14/img_001,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.0278,0.551818,24.8688,0.420346,real+synthetic-noise
-Set14/img_001,afterpulse,HDP-CPP + matched denoising,23.3614,0.561766,24.8688,0.420859,real+synthetic-noise
-Set14/img_002,afterpulse,bicubic,24.1333,0.535225,24.6455,0.0789676,real+synthetic-noise
-Set14/img_002,afterpulse,"HDP-CPP, no denoising",23.3317,0.490485,24.6455,0.732385,real+synthetic-noise
-Set14/img_002,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.8503,0.582747,24.6455,0.783893,real+synthetic-noise
-Set14/img_002,afterpulse,HDP-CPP + matched denoising,25.6027,0.656685,24.6455,0.957813,real+synthetic-noise
-Set14/img_003,afterpulse,bicubic,23.5956,0.625957,24.4579,0.0589467,real+synthetic-noise
-Set14/img_003,afterpulse,"HDP-CPP, no denoising",23.0219,0.607608,24.4579,0.529383,real+synthetic-noise
-Set14/img_003,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.8987,0.640039,24.4579,0.481532,real+synthetic-noise
-Set14/img_003,afterpulse,HDP-CPP + matched denoising,24.3253,0.653389,24.4579,0.488707,real+synthetic-noise
-Set14/img_004,afterpulse,bicubic,24.4111,0.523194,24.2934,0.0139036,real+synthetic-noise
-Set14/img_004,afterpulse,"HDP-CPP, no denoising",23.5884,0.495602,24.2934,0.165434,real+synthetic-noise
-Set14/img_004,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.2208,0.560913,24.2934,0.176549,real+synthetic-noise
-Set14/img_004,afterpulse,HDP-CPP + matched denoising,26.1475,0.597394,24.2934,0.176479,real+synthetic-noise
-Set14/img_005,afterpulse,bicubic,22.9821,0.661797,23.6699,0.011118,real+synthetic-noise
-Set14/img_005,afterpulse,"HDP-CPP, no denoising",22.4509,0.640018,23.6699,0.146883,real+synthetic-noise
-Set14/img_005,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.3341,0.678484,23.6699,0.153413,real+synthetic-noise
-Set14/img_005,afterpulse,HDP-CPP + matched denoising,23.7154,0.700129,23.6699,0.156564,real+synthetic-noise
-Set14/img_006,afterpulse,bicubic,27.1912,0.58445,26.1085,0.00886891,real+synthetic-noise
-Set14/img_006,afterpulse,"HDP-CPP, no denoising",25.9799,0.528367,26.1085,0.117016,real+synthetic-noise
-Set14/img_006,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.4183,0.635972,26.1085,0.120626,real+synthetic-noise
-Set14/img_006,afterpulse,HDP-CPP + matched denoising,29.9842,0.703778,26.1085,0.122138,real+synthetic-noise
-Set14/img_007,afterpulse,bicubic,25.8244,0.649731,25.6197,0.0276534,real+synthetic-noise
-Set14/img_007,afterpulse,"HDP-CPP, no denoising",24.9984,0.604256,25.6197,0.306676,real+synthetic-noise
-Set14/img_007,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.39,0.678402,25.6197,0.321387,real+synthetic-noise
-Set14/img_007,afterpulse,HDP-CPP + matched denoising,26.8953,0.727135,25.6197,0.312088,real+synthetic-noise
-Set14/img_008,afterpulse,bicubic,24.516,0.463439,23.0362,0.0129381,real+synthetic-noise
-Set14/img_008,afterpulse,"HDP-CPP, no denoising",23.2682,0.399579,23.0362,0.156289,real+synthetic-noise
-Set14/img_008,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.8245,0.533191,23.0362,0.17755,real+synthetic-noise
-Set14/img_008,afterpulse,HDP-CPP + matched denoising,27.5857,0.673652,23.0362,0.175185,real+synthetic-noise
-Set14/img_009,afterpulse,bicubic,25.587,0.497717,24.2579,0.0481318,real+synthetic-noise
-Set14/img_009,afterpulse,"HDP-CPP, no denoising",24.3307,0.436416,24.2579,0.473232,real+synthetic-noise
-Set14/img_009,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.9433,0.56607,24.2579,0.487225,real+synthetic-noise
-Set14/img_009,afterpulse,HDP-CPP + matched denoising,28.6535,0.688964,24.2579,0.485077,real+synthetic-noise
-Set14/img_010,afterpulse,bicubic,25.1886,0.602997,25.3587,0.0462599,real+synthetic-noise
-Set14/img_010,afterpulse,"HDP-CPP, no denoising",24.3882,0.563943,25.3587,0.473861,real+synthetic-noise
-Set14/img_010,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.7406,0.629221,25.3587,0.486577,real+synthetic-noise
-Set14/img_010,afterpulse,HDP-CPP + matched denoising,26.4482,0.67551,25.3587,0.499267,real+synthetic-noise
-Set14/img_011,afterpulse,bicubic,25.7896,0.538032,24.7309,0.0715613,real+synthetic-noise
-Set14/img_011,afterpulse,"HDP-CPP, no denoising",24.6687,0.469988,24.7309,0.709642,real+synthetic-noise
-Set14/img_011,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.9447,0.60746,24.7309,0.730886,real+synthetic-noise
-Set14/img_011,afterpulse,HDP-CPP + matched denoising,28.2025,0.745251,24.7309,0.731824,real+synthetic-noise
-Set14/img_012,afterpulse,bicubic,25.5828,0.489489,24.2773,0.042728,real+synthetic-noise
-Set14/img_012,afterpulse,"HDP-CPP, no denoising",24.3151,0.425281,24.2773,0.448357,real+synthetic-noise
-Set14/img_012,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.9812,0.561652,24.2773,0.46927,real+synthetic-noise
-Set14/img_012,afterpulse,HDP-CPP + matched denoising,28.7901,0.689938,24.2773,0.470903,real+synthetic-noise
-Set14/img_013,afterpulse,bicubic,22.957,0.468198,22.4338,0.0617124,real+synthetic-noise
-Set14/img_013,afterpulse,"HDP-CPP, no denoising",22.4235,0.42617,22.4338,0.587403,real+synthetic-noise
-Set14/img_013,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.8107,0.507806,22.4338,0.674386,real+synthetic-noise
-Set14/img_013,afterpulse,HDP-CPP + matched denoising,24.6578,0.614338,22.4338,0.668335,real+synthetic-noise
-Set14/img_014,afterpulse,bicubic,24.7712,0.638789,23.9581,0.039094,real+synthetic-noise
-Set14/img_014,afterpulse,"HDP-CPP, no denoising",23.7812,0.596236,23.9581,0.421774,real+synthetic-noise
-Set14/img_014,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.5111,0.665825,23.9581,0.396077,real+synthetic-noise
-Set14/img_014,afterpulse,HDP-CPP + matched denoising,26.5318,0.714448,23.9581,0.399361,real+synthetic-noise
-Set5/img_001,correlated_shot,bicubic,28.332,0.707933,28.3837,0.0438645,real+synthetic-noise
-Set5/img_001,correlated_shot,"HDP-CPP, no denoising",28.0492,0.692847,28.3837,0.432698,real+synthetic-noise
-Set5/img_001,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.7829,0.738827,28.3837,0.467329,real+synthetic-noise
-Set5/img_001,correlated_shot,HDP-CPP + matched denoising,29.5726,0.777598,28.3837,0.584004,real+synthetic-noise
-Set5/img_001,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",28.8602,0.742332,28.3837,0.482229,real+synthetic-noise
-Set5/img_002,correlated_shot,bicubic,30.1258,0.841001,30.4484,0.0104857,real+synthetic-noise
-Set5/img_002,correlated_shot,"HDP-CPP, no denoising",29.9983,0.830327,30.4484,0.127283,real+synthetic-noise
-Set5/img_002,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.8498,0.842209,30.4484,0.138984,real+synthetic-noise
-Set5/img_002,correlated_shot,HDP-CPP + matched denoising,30.8673,0.869354,30.4484,0.150025,real+synthetic-noise
-Set5/img_002,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",30.3007,0.853602,30.4484,0.132793,real+synthetic-noise
-Set5/img_003,correlated_shot,bicubic,25.588,0.782532,28.7943,0.00741715,real+synthetic-noise
-Set5/img_003,correlated_shot,"HDP-CPP, no denoising",26.2759,0.785129,28.7943,0.103679,real+synthetic-noise
-Set5/img_003,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.9011,0.798204,28.7943,0.10902,real+synthetic-noise
-Set5/img_003,correlated_shot,HDP-CPP + matched denoising,26.5079,0.80624,28.7943,0.119651,real+synthetic-noise
-Set5/img_003,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",26.1894,0.802837,28.7943,0.125097,real+synthetic-noise
-Set5/img_004,correlated_shot,bicubic,29.7341,0.743827,30.7348,0.0104259,real+synthetic-noise
-Set5/img_004,correlated_shot,"HDP-CPP, no denoising",29.5602,0.741787,30.7348,0.133061,real+synthetic-noise
-Set5/img_004,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.9193,0.727516,30.7348,0.142273,real+synthetic-noise
-Set5/img_004,correlated_shot,HDP-CPP + matched denoising,30.62,0.774678,30.7348,0.142124,real+synthetic-noise
-Set5/img_004,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",30.0478,0.737909,30.7348,0.140003,real+synthetic-noise
-Set5/img_005,correlated_shot,bicubic,27.8576,0.773241,29.1493,0.00989712,real+synthetic-noise
-Set5/img_005,correlated_shot,"HDP-CPP, no denoising",27.8995,0.762175,29.1493,0.129044,real+synthetic-noise
-Set5/img_005,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.7124,0.791486,29.1493,0.139509,real+synthetic-noise
-Set5/img_005,correlated_shot,HDP-CPP + matched denoising,28.5688,0.811394,29.1493,0.160655,real+synthetic-noise
-Set5/img_005,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",27.8923,0.794104,29.1493,0.166706,real+synthetic-noise
-Set14/img_001,correlated_shot,bicubic,23.8123,0.638003,29.6439,0.0473097,real+synthetic-noise
-Set14/img_001,correlated_shot,"HDP-CPP, no denoising",23.9996,0.663629,29.6439,0.494714,real+synthetic-noise
-Set14/img_001,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.8364,0.619063,29.6439,0.518668,real+synthetic-noise
-Set14/img_001,correlated_shot,HDP-CPP + matched denoising,24.1703,0.666404,29.6439,0.500212,real+synthetic-noise
-Set14/img_001,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",23.9882,0.64096,29.6439,0.531198,real+synthetic-noise
-Set14/img_002,correlated_shot,bicubic,25.7691,0.697166,29.3992,0.0908816,real+synthetic-noise
-Set14/img_002,correlated_shot,"HDP-CPP, no denoising",25.8018,0.697847,29.3992,0.783268,real+synthetic-noise
-Set14/img_002,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.765,0.703733,29.3992,0.926071,real+synthetic-noise
-Set14/img_002,correlated_shot,HDP-CPP + matched denoising,26.3409,0.747262,29.3992,0.796256,real+synthetic-noise
-Set14/img_002,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",25.8174,0.706644,29.3992,0.734598,real+synthetic-noise
-Set14/img_003,correlated_shot,bicubic,25.0544,0.732705,29.2791,0.0444548,real+synthetic-noise
-Set14/img_003,correlated_shot,"HDP-CPP, no denoising",25.3166,0.753647,29.2791,0.454536,real+synthetic-noise
-Set14/img_003,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.0607,0.716206,29.2791,0.589703,real+synthetic-noise
-Set14/img_003,correlated_shot,HDP-CPP + matched denoising,25.4868,0.755154,29.2791,0.523914,real+synthetic-noise
-Set14/img_003,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",25.2628,0.735039,29.2791,0.631852,real+synthetic-noise
-Set14/img_004,correlated_shot,bicubic,26.4145,0.67907,29.0384,0.0147614,real+synthetic-noise
-Set14/img_004,correlated_shot,"HDP-CPP, no denoising",26.6437,0.701781,29.0384,0.175549,real+synthetic-noise
-Set14/img_004,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.7588,0.670313,29.0384,0.174507,real+synthetic-noise
-Set14/img_004,correlated_shot,HDP-CPP + matched denoising,27.3075,0.724149,29.0384,0.172805,real+synthetic-noise
-Set14/img_004,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",26.8054,0.682809,29.0384,0.166417,real+synthetic-noise
-Set14/img_005,correlated_shot,bicubic,24.5286,0.773882,28.4406,0.00952468,real+synthetic-noise
-Set14/img_005,correlated_shot,"HDP-CPP, no denoising",24.9282,0.790435,28.4406,0.133506,real+synthetic-noise
-Set14/img_005,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.5204,0.765664,28.4406,0.142663,real+synthetic-noise
-Set14/img_005,correlated_shot,HDP-CPP + matched denoising,25.0724,0.795943,28.4406,0.144342,real+synthetic-noise
-Set14/img_005,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",24.7962,0.78218,28.4406,0.139944,real+synthetic-noise
-Set14/img_006,correlated_shot,bicubic,29.8372,0.747621,30.8609,0.00761636,real+synthetic-noise
-Set14/img_006,correlated_shot,"HDP-CPP, no denoising",29.6665,0.74612,30.8609,0.111071,real+synthetic-noise
-Set14/img_006,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.0231,0.730417,30.8609,0.11994,real+synthetic-noise
-Set14/img_006,correlated_shot,HDP-CPP + matched denoising,30.7969,0.779311,30.8609,0.114736,real+synthetic-noise
-Set14/img_006,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",30.1358,0.739441,30.8609,0.119015,real+synthetic-noise
-Set14/img_007,correlated_shot,bicubic,27.8317,0.79586,30.372,0.0252391,real+synthetic-noise
-Set14/img_007,correlated_shot,"HDP-CPP, no denoising",28.0891,0.798318,30.372,0.273101,real+synthetic-noise
-Set14/img_007,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.4636,0.77958,30.372,0.305724,real+synthetic-noise
-Set14/img_007,correlated_shot,HDP-CPP + matched denoising,28.4066,0.817549,30.372,0.302856,real+synthetic-noise
-Set14/img_007,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",27.7051,0.791408,30.372,0.304792,real+synthetic-noise
-Set14/img_008,correlated_shot,bicubic,27.4213,0.68497,27.8626,0.0136537,real+synthetic-noise
-Set14/img_008,correlated_shot,"HDP-CPP, no denoising",27.2645,0.66709,27.8626,0.199435,real+synthetic-noise
-Set14/img_008,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.8091,0.737532,27.8626,0.223212,real+synthetic-noise
-Set14/img_008,correlated_shot,HDP-CPP + matched denoising,28.7364,0.768399,27.8626,0.213071,real+synthetic-noise
-Set14/img_008,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",27.8476,0.732439,27.8626,0.209516,real+synthetic-noise
-Set14/img_009,correlated_shot,bicubic,28.4718,0.706527,29.0378,0.0550509,real+synthetic-noise
-Set14/img_009,correlated_shot,"HDP-CPP, no denoising",28.2971,0.693616,29.0378,0.569853,real+synthetic-noise
-Set14/img_009,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.9197,0.746166,29.0378,0.547987,real+synthetic-noise
-Set14/img_009,correlated_shot,HDP-CPP + matched denoising,29.6856,0.777651,29.0378,0.490274,real+synthetic-noise
-Set14/img_009,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",28.8824,0.741066,29.0378,0.478024,real+synthetic-noise
-Set14/img_010,correlated_shot,bicubic,27.0418,0.74209,30.1828,0.0416855,real+synthetic-noise
-Set14/img_010,correlated_shot,"HDP-CPP, no denoising",27.2311,0.747662,30.1828,0.446799,real+synthetic-noise
-Set14/img_010,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.9126,0.723803,30.1828,0.463026,real+synthetic-noise
-Set14/img_010,correlated_shot,HDP-CPP + matched denoising,27.6094,0.765085,30.1828,0.456509,real+synthetic-noise
-Set14/img_010,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",27.2446,0.742469,30.1828,0.450974,real+synthetic-noise
-Set14/img_011,correlated_shot,bicubic,28.4321,0.75423,29.5618,0.0707538,real+synthetic-noise
-Set14/img_011,correlated_shot,"HDP-CPP, no denoising",28.5287,0.737061,29.5618,0.669897,real+synthetic-noise
-Set14/img_011,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.6768,0.813245,29.5618,0.729432,real+synthetic-noise
-Set14/img_011,correlated_shot,HDP-CPP + matched denoising,29.6248,0.833,29.5618,0.711157,real+synthetic-noise
-Set14/img_011,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",28.8043,0.807443,29.5618,0.721456,real+synthetic-noise
-Set14/img_012,correlated_shot,bicubic,28.4899,0.699433,29.1058,0.0424856,real+synthetic-noise
-Set14/img_012,correlated_shot,"HDP-CPP, no denoising",28.3024,0.683531,29.1058,0.449652,real+synthetic-noise
-Set14/img_012,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.1367,0.747943,29.1058,0.468891,real+synthetic-noise
-Set14/img_012,correlated_shot,HDP-CPP + matched denoising,29.6982,0.76761,29.1058,0.465064,real+synthetic-noise
-Set14/img_012,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",29.159,0.743579,29.1058,0.46578,real+synthetic-noise
-Set14/img_013,correlated_shot,bicubic,24.637,0.651447,27.223,0.0620749,real+synthetic-noise
-Set14/img_013,correlated_shot,"HDP-CPP, no denoising",25.1345,0.637571,27.223,0.574286,real+synthetic-noise
-Set14/img_013,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.1569,0.714275,27.223,0.593849,real+synthetic-noise
-Set14/img_013,correlated_shot,HDP-CPP + matched denoising,25.7634,0.726136,27.223,0.559399,real+synthetic-noise
-Set14/img_013,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",25.4148,0.711121,27.223,0.574403,real+synthetic-noise
-Set14/img_014,correlated_shot,bicubic,27.1383,0.793046,28.7188,0.0304039,real+synthetic-noise
-Set14/img_014,correlated_shot,"HDP-CPP, no denoising",27.3721,0.797798,28.7188,0.351788,real+synthetic-noise
-Set14/img_014,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.0446,0.756403,28.7188,0.377673,real+synthetic-noise
-Set14/img_014,correlated_shot,HDP-CPP + matched denoising,27.9012,0.812358,28.7188,0.374194,real+synthetic-noise
-Set14/img_014,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",27.4228,0.780819,28.7188,0.370422,real+synthetic-noise
+Set5/img_001,poisson,bicubic,28.0946,0.623561,26.7432,0.0479541,real+synthetic-noise
+Set5/img_001,poisson,"HDP-CPP, no denoising",26.8578,0.565311,26.7432,0.555344,real+synthetic-noise
+Set5/img_001,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",31.3258,0.807729,26.7432,0.611796,real+synthetic-noise
+Set5/img_001,poisson,HDP-CPP + matched denoising,31.3258,0.807729,26.7432,0.55892,real+synthetic-noise
+Set5/img_002,poisson,bicubic,29.8101,0.77485,28.7211,0.0144283,real+synthetic-noise
+Set5/img_002,poisson,"HDP-CPP, no denoising",28.6907,0.721471,28.7211,0.215323,real+synthetic-noise
+Set5/img_002,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",31.7329,0.874548,28.7211,0.235434,real+synthetic-noise
+Set5/img_002,poisson,HDP-CPP + matched denoising,31.7329,0.874548,28.7211,0.288222,real+synthetic-noise
+Set5/img_003,poisson,bicubic,25.5121,0.735881,27.2861,0.0178419,real+synthetic-noise
+Set5/img_003,poisson,"HDP-CPP, no denoising",25.4736,0.709311,27.2861,0.224269,real+synthetic-noise
+Set5/img_003,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.4243,0.782947,27.2861,0.254543,real+synthetic-noise
+Set5/img_003,poisson,HDP-CPP + matched denoising,26.4243,0.782947,27.2861,0.304205,real+synthetic-noise
+Set5/img_004,poisson,bicubic,29.5555,0.687942,29.1354,0.0424144,real+synthetic-noise
+Set5/img_004,poisson,"HDP-CPP, no denoising",28.5541,0.647597,29.1354,0.309033,real+synthetic-noise
+Set5/img_004,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",31.5974,0.766572,29.1354,0.172539,real+synthetic-noise
+Set5/img_004,poisson,HDP-CPP + matched denoising,31.5974,0.766572,29.1354,0.210067,real+synthetic-noise
+Set5/img_005,poisson,bicubic,27.5839,0.70304,27.3607,0.0170655,real+synthetic-noise
+Set5/img_005,poisson,"HDP-CPP, no denoising",26.737,0.653606,27.3607,0.189094,real+synthetic-noise
+Set5/img_005,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.9978,0.812431,27.3607,0.200671,real+synthetic-noise
+Set5/img_005,poisson,HDP-CPP + matched denoising,28.9978,0.812431,27.3607,0.168296,real+synthetic-noise
+Set14/img_001,poisson,bicubic,23.7427,0.603983,27.9573,0.0418575,real+synthetic-noise
+Set14/img_001,poisson,"HDP-CPP, no denoising",23.5965,0.604732,27.9573,0.534369,real+synthetic-noise
+Set14/img_001,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.1174,0.626447,27.9573,0.649809,real+synthetic-noise
+Set14/img_001,poisson,HDP-CPP + matched denoising,24.1174,0.626447,27.9573,0.622245,real+synthetic-noise
+Set14/img_002,poisson,bicubic,25.661,0.63577,27.7347,0.086663,real+synthetic-noise
+Set14/img_002,poisson,"HDP-CPP, no denoising",25.1701,0.599357,27.7347,0.981534,real+synthetic-noise
+Set14/img_002,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.5783,0.736491,27.7347,1.07948,real+synthetic-noise
+Set14/img_002,poisson,HDP-CPP + matched denoising,26.5783,0.736491,27.7347,1.16682,real+synthetic-noise
+Set14/img_003,poisson,bicubic,24.9383,0.695601,27.5665,0.0769041,real+synthetic-noise
+Set14/img_003,poisson,"HDP-CPP, no denoising",24.7201,0.690667,27.5665,0.709263,real+synthetic-noise
+Set14/img_003,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.4073,0.715467,27.5665,0.650285,real+synthetic-noise
+Set14/img_003,poisson,HDP-CPP + matched denoising,25.4073,0.715467,27.5665,0.584158,real+synthetic-noise
+Set14/img_004,poisson,bicubic,26.2489,0.625516,27.3646,0.015727,real+synthetic-noise
+Set14/img_004,poisson,"HDP-CPP, no denoising",25.8218,0.612302,27.3646,0.20061,real+synthetic-noise
+Set14/img_004,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.5773,0.687841,27.3646,0.218879,real+synthetic-noise
+Set14/img_004,poisson,HDP-CPP + matched denoising,27.5773,0.687841,27.3646,0.213179,real+synthetic-noise
+Set14/img_005,poisson,bicubic,24.4084,0.733493,26.7999,0.0135033,real+synthetic-noise
+Set14/img_005,poisson,"HDP-CPP, no denoising",24.2768,0.724021,26.7999,0.167709,real+synthetic-noise
+Set14/img_005,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.9211,0.761591,26.7999,0.183341,real+synthetic-noise
+Set14/img_005,poisson,HDP-CPP + matched denoising,24.9211,0.761591,26.7999,0.187368,real+synthetic-noise
+Set14/img_006,poisson,bicubic,29.6565,0.692172,29.2966,0.0107664,real+synthetic-noise
+Set14/img_006,poisson,"HDP-CPP, no denoising",28.6831,0.652189,29.2966,0.148078,real+synthetic-noise
+Set14/img_006,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",31.6479,0.768167,29.2966,0.183814,real+synthetic-noise
+Set14/img_006,poisson,HDP-CPP + matched denoising,31.6479,0.768167,29.2966,0.198211,real+synthetic-noise
+Set14/img_007,poisson,bicubic,27.6461,0.744572,28.6766,0.0407663,real+synthetic-noise
+Set14/img_007,poisson,"HDP-CPP, no denoising",27.1938,0.712376,28.6766,0.394541,real+synthetic-noise
+Set14/img_007,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.3545,0.794794,28.6766,0.374823,real+synthetic-noise
+Set14/img_007,poisson,HDP-CPP + matched denoising,28.3545,0.794794,28.6766,0.370458,real+synthetic-noise
+Set14/img_008,poisson,bicubic,27.0863,0.591591,26.1024,0.0173517,real+synthetic-noise
+Set14/img_008,poisson,"HDP-CPP, no denoising",25.9732,0.52728,26.1024,0.192904,real+synthetic-noise
+Set14/img_008,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.3828,0.779862,26.1024,0.201192,real+synthetic-noise
+Set14/img_008,poisson,HDP-CPP + matched denoising,29.3828,0.779862,26.1024,0.200811,real+synthetic-noise
+Set14/img_009,poisson,bicubic,28.2239,0.622985,27.3605,0.0481025,real+synthetic-noise
+Set14/img_009,poisson,"HDP-CPP, no denoising",27.1158,0.564345,27.3605,0.558108,real+synthetic-noise
+Set14/img_009,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.7642,0.790797,27.3605,0.596562,real+synthetic-noise
+Set14/img_009,poisson,HDP-CPP + matched denoising,30.7642,0.790797,27.3605,0.559513,real+synthetic-noise
+Set14/img_010,poisson,bicubic,26.8828,0.693309,28.4717,0.0473711,real+synthetic-noise
+Set14/img_010,poisson,"HDP-CPP, no denoising",26.4647,0.666622,28.4717,0.517299,real+synthetic-noise
+Set14/img_010,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.6877,0.741374,28.4717,0.546078,real+synthetic-noise
+Set14/img_010,poisson,HDP-CPP + matched denoising,27.6877,0.741374,28.4717,0.538504,real+synthetic-noise
+Set14/img_011,poisson,bicubic,28.2013,0.669088,27.859,0.0713405,real+synthetic-noise
+Set14/img_011,poisson,"HDP-CPP, no denoising",27.3798,0.604606,27.859,0.872693,real+synthetic-noise
+Set14/img_011,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.1632,0.850837,27.859,0.89179,real+synthetic-noise
+Set14/img_011,poisson,HDP-CPP + matched denoising,30.1632,0.850837,27.859,0.960143,real+synthetic-noise
+Set14/img_012,poisson,bicubic,28.1931,0.615226,27.3632,0.0650915,real+synthetic-noise
+Set14/img_012,poisson,"HDP-CPP, no denoising",27.0819,0.554287,27.3632,0.541453,real+synthetic-noise
+Set14/img_012,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.8538,0.788202,27.3632,0.568167,real+synthetic-noise
+Set14/img_012,poisson,HDP-CPP + matched denoising,30.8538,0.788202,27.3632,0.592128,real+synthetic-noise
+Set14/img_013,poisson,bicubic,24.4715,0.566266,25.5016,0.0690212,real+synthetic-noise
+Set14/img_013,poisson,"HDP-CPP, no denoising",24.3296,0.519424,25.5016,0.713638,real+synthetic-noise
+Set14/img_013,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.0591,0.728667,25.5016,0.744951,real+synthetic-noise
+Set14/img_013,poisson,HDP-CPP + matched denoising,26.0591,0.728667,25.5016,0.792772,real+synthetic-noise
+Set14/img_014,poisson,bicubic,27.0082,0.738562,27.1082,0.0420744,real+synthetic-noise
+Set14/img_014,poisson,"HDP-CPP, no denoising",26.3916,0.706633,27.1082,0.438722,real+synthetic-noise
+Set14/img_014,poisson,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.2664,0.786596,27.1082,0.532916,real+synthetic-noise
+Set14/img_014,poisson,HDP-CPP + matched denoising,28.2664,0.786596,27.1082,0.519073,real+synthetic-noise
+Set5/img_001,poisson_gaussian,bicubic,27.6811,0.60101,26.2759,0.0532978,real+synthetic-noise
+Set5/img_001,poisson_gaussian,"HDP-CPP, no denoising",26.427,0.540104,26.2759,0.562115,real+synthetic-noise
+Set5/img_001,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.8258,0.776266,26.2759,0.576876,real+synthetic-noise
+Set5/img_001,poisson_gaussian,HDP-CPP + matched denoising,31.0934,0.80351,26.2759,0.560665,real+synthetic-noise
+Set5/img_002,poisson_gaussian,bicubic,29.2198,0.744228,28.0206,0.0128678,real+synthetic-noise
+Set5/img_002,poisson_gaussian,"HDP-CPP, no denoising",28.0552,0.685419,28.0206,0.150574,real+synthetic-noise
+Set5/img_002,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",31.1247,0.84165,28.0206,0.160743,real+synthetic-noise
+Set5/img_002,poisson_gaussian,HDP-CPP + matched denoising,31.3173,0.864356,28.0206,0.171674,real+synthetic-noise
+Set5/img_003,poisson_gaussian,bicubic,25.2809,0.724519,26.7618,0.00925455,real+synthetic-noise
+Set5/img_003,poisson_gaussian,"HDP-CPP, no denoising",25.1432,0.696305,26.7618,0.110205,real+synthetic-noise
+Set5/img_003,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.1503,0.767256,26.7618,0.127625,real+synthetic-noise
+Set5/img_003,poisson_gaussian,HDP-CPP + matched denoising,26.1673,0.775571,26.7618,0.11961,real+synthetic-noise
+Set5/img_004,poisson_gaussian,bicubic,28.9793,0.653009,28.3415,0.0106069,real+synthetic-noise
+Set5/img_004,poisson_gaussian,"HDP-CPP, no denoising",27.9179,0.605273,28.3415,0.135894,real+synthetic-noise
+Set5/img_004,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.9286,0.736601,28.3415,0.154389,real+synthetic-noise
+Set5/img_004,poisson_gaussian,HDP-CPP + matched denoising,31.2918,0.75482,28.3415,0.242369,real+synthetic-noise
+Set5/img_005,poisson_gaussian,bicubic,27.2014,0.676866,26.819,0.0114452,real+synthetic-noise
+Set5/img_005,poisson_gaussian,"HDP-CPP, no denoising",26.2942,0.623198,26.819,0.191494,real+synthetic-noise
+Set5/img_005,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.6631,0.779632,26.819,0.350139,real+synthetic-noise
+Set5/img_005,poisson_gaussian,HDP-CPP + matched denoising,28.7524,0.802703,26.819,0.292004,real+synthetic-noise
+Set14/img_001,poisson_gaussian,bicubic,23.5789,0.591697,27.3328,0.0386711,real+synthetic-noise
+Set14/img_001,poisson_gaussian,"HDP-CPP, no denoising",23.3736,0.589681,27.3328,0.953786,real+synthetic-noise
+Set14/img_001,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.9719,0.615369,27.3328,1.06309,real+synthetic-noise
+Set14/img_001,poisson_gaussian,HDP-CPP + matched denoising,23.9906,0.614808,27.3328,0.999044,real+synthetic-noise
+Set14/img_002,poisson_gaussian,bicubic,25.4128,0.615871,27.1489,0.198192,real+synthetic-noise
+Set14/img_002,poisson_gaussian,"HDP-CPP, no denoising",24.8646,0.577161,27.1489,1.16142,real+synthetic-noise
+Set14/img_002,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.3976,0.713679,27.1489,0.919264,real+synthetic-noise
+Set14/img_002,poisson_gaussian,HDP-CPP + matched denoising,26.4383,0.727886,27.1489,0.876376,real+synthetic-noise
+Set14/img_003,poisson_gaussian,bicubic,24.7228,0.68273,26.9696,0.0506766,real+synthetic-noise
+Set14/img_003,poisson_gaussian,"HDP-CPP, no denoising",24.4307,0.674726,26.9696,0.517695,real+synthetic-noise
+Set14/img_003,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.1974,0.703491,26.9696,0.565718,real+synthetic-noise
+Set14/img_003,poisson_gaussian,HDP-CPP + matched denoising,25.2281,0.703689,26.9696,0.673983,real+synthetic-noise
+Set14/img_004,poisson_gaussian,bicubic,25.9847,0.607787,26.8608,0.0234851,real+synthetic-noise
+Set14/img_004,poisson_gaussian,"HDP-CPP, no denoising",25.4866,0.59183,26.8608,0.220887,real+synthetic-noise
+Set14/img_004,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.3237,0.672646,26.8608,0.242053,real+synthetic-noise
+Set14/img_004,poisson_gaussian,HDP-CPP + matched denoising,27.3943,0.675678,26.8608,0.230969,real+synthetic-noise
+Set14/img_005,poisson_gaussian,bicubic,24.2089,0.721483,26.2906,0.0165195,real+synthetic-noise
+Set14/img_005,poisson_gaussian,"HDP-CPP, no denoising",24.0128,0.710055,26.2906,0.214103,real+synthetic-noise
+Set14/img_005,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.7351,0.749561,26.2906,0.210725,real+synthetic-noise
+Set14/img_005,poisson_gaussian,HDP-CPP + matched denoising,24.7384,0.751757,26.2906,0.216035,real+synthetic-noise
+Set14/img_006,poisson_gaussian,bicubic,29.0614,0.65718,28.4905,0.0111735,real+synthetic-noise
+Set14/img_006,poisson_gaussian,"HDP-CPP, no denoising",28.0308,0.610049,28.4905,0.144396,real+synthetic-noise
+Set14/img_006,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",31.0006,0.738867,28.4905,0.153569,real+synthetic-noise
+Set14/img_006,poisson_gaussian,HDP-CPP + matched denoising,31.3439,0.756482,28.4905,0.149785,real+synthetic-noise
+Set14/img_007,poisson_gaussian,bicubic,27.289,0.721295,27.989,0.0292924,real+synthetic-noise
+Set14/img_007,poisson_gaussian,"HDP-CPP, no denoising",26.7374,0.684419,27.989,0.432043,real+synthetic-noise
+Set14/img_007,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.0773,0.772084,27.989,0.472544,real+synthetic-noise
+Set14/img_007,poisson_gaussian,HDP-CPP + matched denoising,28.0788,0.782484,27.989,0.491308,real+synthetic-noise
+Set14/img_008,poisson_gaussian,bicubic,26.7482,0.573553,25.6829,0.015257,real+synthetic-noise
+Set14/img_008,poisson_gaussian,"HDP-CPP, no denoising",25.6121,0.508383,25.6829,0.211899,real+synthetic-noise
+Set14/img_008,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.1095,0.755059,25.6829,0.215596,real+synthetic-noise
+Set14/img_008,poisson_gaussian,HDP-CPP + matched denoising,29.1802,0.774922,25.6829,0.215034,real+synthetic-noise
+Set14/img_009,poisson_gaussian,bicubic,27.7887,0.601475,26.8209,0.0474834,real+synthetic-noise
+Set14/img_009,poisson_gaussian,"HDP-CPP, no denoising",26.6443,0.540777,26.8209,0.646263,real+synthetic-noise
+Set14/img_009,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.3647,0.76519,26.8209,0.573298,real+synthetic-noise
+Set14/img_009,poisson_gaussian,HDP-CPP + matched denoising,30.4811,0.784525,26.8209,0.609169,real+synthetic-noise
+Set14/img_010,poisson_gaussian,bicubic,26.5567,0.669815,27.7858,0.053782,real+synthetic-noise
+Set14/img_010,poisson_gaussian,"HDP-CPP, no denoising",26.0532,0.638341,27.7858,0.611601,real+synthetic-noise
+Set14/img_010,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.3757,0.716774,27.7858,0.637852,real+synthetic-noise
+Set14/img_010,poisson_gaussian,HDP-CPP + matched denoising,27.4529,0.728595,27.7858,0.581058,real+synthetic-noise
+Set14/img_011,poisson_gaussian,bicubic,27.7661,0.64326,27.2523,0.0741695,real+synthetic-noise
+Set14/img_011,poisson_gaussian,"HDP-CPP, no denoising",26.8751,0.576953,27.2523,0.808824,real+synthetic-noise
+Set14/img_011,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.8024,0.815611,27.2523,0.891271,real+synthetic-noise
+Set14/img_011,poisson_gaussian,HDP-CPP + matched denoising,29.8557,0.842086,27.2523,0.854067,real+synthetic-noise
+Set14/img_012,poisson_gaussian,bicubic,27.7624,0.59212,26.8228,0.048189,real+synthetic-noise
+Set14/img_012,poisson_gaussian,"HDP-CPP, no denoising",26.6124,0.528811,26.8228,0.588394,real+synthetic-noise
+Set14/img_012,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",30.4521,0.761173,26.8228,0.559446,real+synthetic-noise
+Set14/img_012,poisson_gaussian,HDP-CPP + matched denoising,30.6147,0.78308,26.8228,0.57822,real+synthetic-noise
+Set14/img_013,poisson_gaussian,bicubic,24.3075,0.553159,25.1438,0.0694052,real+synthetic-noise
+Set14/img_013,poisson_gaussian,"HDP-CPP, no denoising",24.117,0.506183,25.1438,0.71334,real+synthetic-noise
+Set14/img_013,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.8559,0.698896,25.1438,0.757509,real+synthetic-noise
+Set14/img_013,poisson_gaussian,HDP-CPP + matched denoising,25.9243,0.727029,25.1438,0.769515,real+synthetic-noise
+Set14/img_014,poisson_gaussian,bicubic,26.6673,0.722362,26.5932,0.0426932,real+synthetic-noise
+Set14/img_014,poisson_gaussian,"HDP-CPP, no denoising",25.9834,0.68801,26.5932,0.46027,real+synthetic-noise
+Set14/img_014,poisson_gaussian,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.9271,0.771244,26.5932,0.604472,real+synthetic-noise
+Set14/img_014,poisson_gaussian,HDP-CPP + matched denoising,27.9972,0.776629,26.5932,0.621063,real+synthetic-noise
+Set5/img_001,emccd,bicubic,25.4133,0.505814,23.746,0.0701403,real+synthetic-noise
+Set5/img_001,emccd,"HDP-CPP, no denoising",24.1149,0.445918,23.746,0.567689,real+synthetic-noise
+Set5/img_001,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.372,0.595115,23.746,0.566926,real+synthetic-noise
+Set5/img_001,emccd,HDP-CPP + matched denoising,29.821,0.766811,23.746,0.619441,real+synthetic-noise
+Set5/img_002,emccd,bicubic,27.2083,0.665052,25.7741,0.0134886,real+synthetic-noise
+Set5/img_002,emccd,"HDP-CPP, no denoising",25.9362,0.598856,25.7741,0.177791,real+synthetic-noise
+Set5/img_002,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.656,0.736719,25.7741,0.213863,real+synthetic-noise
+Set5/img_002,emccd,HDP-CPP + matched denoising,30.0166,0.836454,25.7741,0.243966,real+synthetic-noise
+Set5/img_003,emccd,bicubic,23.9265,0.661664,24.29,0.015904,real+synthetic-noise
+Set5/img_003,emccd,"HDP-CPP, no denoising",23.3833,0.629662,24.29,0.165751,real+synthetic-noise
+Set5/img_003,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.5058,0.685726,24.29,0.183134,real+synthetic-noise
+Set5/img_003,emccd,HDP-CPP + matched denoising,24.892,0.734733,24.29,0.140633,real+synthetic-noise
+Set5/img_004,emccd,bicubic,27.2671,0.5895,26.2169,0.0135247,real+synthetic-noise
+Set5/img_004,emccd,"HDP-CPP, no denoising",26.0952,0.535968,26.2169,0.173075,real+synthetic-noise
+Set5/img_004,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.8583,0.657464,26.2169,0.203092,real+synthetic-noise
+Set5/img_004,emccd,HDP-CPP + matched denoising,30.49,0.733127,26.2169,0.188336,real+synthetic-noise
+Set5/img_005,emccd,bicubic,25.2581,0.596133,24.3174,0.014463,real+synthetic-noise
+Set5/img_005,emccd,"HDP-CPP, no denoising",24.1456,0.53923,24.3174,0.19967,real+synthetic-noise
+Set5/img_005,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.3406,0.654928,24.3174,0.245785,real+synthetic-noise
+Set5/img_005,emccd,HDP-CPP + matched denoising,27.3829,0.761442,24.3174,0.243364,real+synthetic-noise
+Set14/img_001,emccd,bicubic,22.7705,0.537817,24.9292,0.0629921,real+synthetic-noise
+Set14/img_001,emccd,"HDP-CPP, no denoising",22.3284,0.527425,24.9292,0.660896,real+synthetic-noise
+Set14/img_001,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.1281,0.557321,24.9292,0.719201,real+synthetic-noise
+Set14/img_001,emccd,HDP-CPP + matched denoising,23.4618,0.569184,24.9292,0.700527,real+synthetic-noise
+Set14/img_002,emccd,bicubic,24.1751,0.538436,24.7227,0.116279,real+synthetic-noise
+Set14/img_002,emccd,"HDP-CPP, no denoising",23.3818,0.493933,24.7227,1.0433,real+synthetic-noise
+Set14/img_002,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.0574,0.598682,24.7227,1.11759,real+synthetic-noise
+Set14/img_002,emccd,HDP-CPP + matched denoising,25.7874,0.689711,24.7227,1.13495,real+synthetic-noise
+Set14/img_003,emccd,bicubic,23.6447,0.625905,24.549,0.072284,real+synthetic-noise
+Set14/img_003,emccd,"HDP-CPP, no denoising",23.0795,0.607943,24.549,0.682611,real+synthetic-noise
+Set14/img_003,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.0324,0.642883,24.549,0.737142,real+synthetic-noise
+Set14/img_003,emccd,HDP-CPP + matched denoising,24.4537,0.657462,24.549,0.775616,real+synthetic-noise
+Set14/img_004,emccd,bicubic,24.469,0.530446,24.3355,0.0240392,real+synthetic-noise
+Set14/img_004,emccd,"HDP-CPP, no denoising",23.654,0.502815,24.3355,0.253217,real+synthetic-noise
+Set14/img_004,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.4655,0.578176,24.3355,0.290643,real+synthetic-noise
+Set14/img_004,emccd,HDP-CPP + matched denoising,26.4771,0.625411,24.3355,0.315016,real+synthetic-noise
+Set14/img_005,emccd,bicubic,23.0632,0.663077,23.7878,0.0264269,real+synthetic-noise
+Set14/img_005,emccd,"HDP-CPP, no denoising",22.5194,0.641892,23.7878,0.24912,real+synthetic-noise
+Set14/img_005,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.474,0.683776,23.7878,0.306257,real+synthetic-noise
+Set14/img_005,emccd,HDP-CPP + matched denoising,23.8113,0.707392,23.7878,0.272263,real+synthetic-noise
+Set14/img_006,emccd,bicubic,27.3948,0.594579,26.3497,0.0259165,real+synthetic-noise
+Set14/img_006,emccd,"HDP-CPP, no denoising",26.23,0.541454,26.3497,0.219548,real+synthetic-noise
+Set14/img_006,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.0111,0.662679,26.3497,0.260935,real+synthetic-noise
+Set14/img_006,emccd,HDP-CPP + matched denoising,30.6124,0.736093,26.3497,0.228537,real+synthetic-noise
+Set14/img_007,emccd,bicubic,25.8371,0.651398,25.6616,0.0621517,real+synthetic-noise
+Set14/img_007,emccd,"HDP-CPP, no denoising",25.0159,0.606189,25.6616,0.549918,real+synthetic-noise
+Set14/img_007,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.5454,0.688773,25.6616,0.560149,real+synthetic-noise
+Set14/img_007,emccd,HDP-CPP + matched denoising,27.0107,0.744264,25.6616,0.599663,real+synthetic-noise
+Set14/img_008,emccd,bicubic,24.5708,0.4666,23.1225,0.0221914,real+synthetic-noise
+Set14/img_008,emccd,"HDP-CPP, no denoising",23.3384,0.402779,23.1225,0.285558,real+synthetic-noise
+Set14/img_008,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.1548,0.555948,23.1225,0.318028,real+synthetic-noise
+Set14/img_008,emccd,HDP-CPP + matched denoising,27.8316,0.735161,23.1225,0.328996,real+synthetic-noise
+Set14/img_009,emccd,bicubic,25.6538,0.501432,24.324,0.0933083,real+synthetic-noise
+Set14/img_009,emccd,"HDP-CPP, no denoising",24.4003,0.439648,24.324,0.830654,real+synthetic-noise
+Set14/img_009,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.3964,0.590778,24.324,0.87914,real+synthetic-noise
+Set14/img_009,emccd,HDP-CPP + matched denoising,29.265,0.749547,24.324,1.29496,real+synthetic-noise
+Set14/img_010,emccd,bicubic,25.2533,0.605319,25.4517,0.149011,real+synthetic-noise
+Set14/img_010,emccd,"HDP-CPP, no denoising",24.4745,0.56708,25.4517,1.37552,real+synthetic-noise
+Set14/img_010,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.9593,0.639276,25.4517,1.65113,real+synthetic-noise
+Set14/img_010,emccd,HDP-CPP + matched denoising,26.6477,0.691803,25.4517,1.51231,real+synthetic-noise
+Set14/img_011,emccd,bicubic,25.8651,0.541148,24.8377,0.341223,real+synthetic-noise
+Set14/img_011,emccd,"HDP-CPP, no denoising",24.7615,0.473332,24.8377,2.80468,real+synthetic-noise
+Set14/img_011,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.3304,0.63507,24.8377,2.3884,real+synthetic-noise
+Set14/img_011,emccd,HDP-CPP + matched denoising,28.5375,0.806174,24.8377,1.09981,real+synthetic-noise
+Set14/img_012,emccd,bicubic,25.6664,0.49304,24.363,0.0725942,real+synthetic-noise
+Set14/img_012,emccd,"HDP-CPP, no denoising",24.3979,0.428605,24.363,0.702552,real+synthetic-noise
+Set14/img_012,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.4723,0.589598,24.363,0.700709,real+synthetic-noise
+Set14/img_012,emccd,HDP-CPP + matched denoising,29.4016,0.750538,24.363,0.706016,real+synthetic-noise
+Set14/img_013,emccd,bicubic,23.011,0.472784,22.5484,0.0885384,real+synthetic-noise
+Set14/img_013,emccd,"HDP-CPP, no denoising",22.5007,0.430577,22.5484,0.881626,real+synthetic-noise
+Set14/img_013,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.0526,0.528235,22.5484,1.13179,real+synthetic-noise
+Set14/img_013,emccd,HDP-CPP + matched denoising,24.9123,0.674037,22.5484,1.36891,real+synthetic-noise
+Set14/img_014,emccd,bicubic,24.8593,0.642026,24.073,0.127385,real+synthetic-noise
+Set14/img_014,emccd,"HDP-CPP, no denoising",23.8923,0.599843,24.073,0.741242,real+synthetic-noise
+Set14/img_014,emccd,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.8117,0.677013,24.073,0.807698,real+synthetic-noise
+Set14/img_014,emccd,HDP-CPP + matched denoising,26.8134,0.730751,24.073,0.832639,real+synthetic-noise
+Set5/img_001,negbin,bicubic,22.5331,0.41507,20.4413,0.0711507,real+synthetic-noise
+Set5/img_001,negbin,"HDP-CPP, no denoising",21.2341,0.363719,20.4413,0.873501,real+synthetic-noise
+Set5/img_001,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.0451,0.430794,20.4413,0.953693,real+synthetic-noise
+Set5/img_001,negbin,HDP-CPP + matched denoising,27.9019,0.699833,20.4413,1.36716,real+synthetic-noise
+Set5/img_002,negbin,bicubic,25.4427,0.615296,23.8442,0.0285283,real+synthetic-noise
+Set5/img_002,negbin,"HDP-CPP, no denoising",24.1091,0.548263,23.8442,0.269982,real+synthetic-noise
+Set5/img_002,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.3412,0.657046,23.8442,0.274725,real+synthetic-noise
+Set5/img_002,negbin,HDP-CPP + matched denoising,28.8138,0.809257,23.8442,0.708093,real+synthetic-noise
+Set5/img_003,negbin,bicubic,21.9414,0.587079,21.3132,0.0162944,real+synthetic-noise
+Set5/img_003,negbin,"HDP-CPP, no denoising",21.0177,0.553636,21.3132,0.22058,real+synthetic-noise
+Set5/img_003,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",21.9829,0.588961,21.3132,0.239883,real+synthetic-noise
+Set5/img_003,negbin,HDP-CPP + matched denoising,23.2653,0.668438,21.3132,0.634449,real+synthetic-noise
+Set5/img_004,negbin,bicubic,25.4318,0.553918,23.9953,0.0186826,real+synthetic-noise
+Set5/img_004,negbin,"HDP-CPP, no denoising",24.2033,0.503443,23.9953,0.245706,real+synthetic-noise
+Set5/img_004,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.4913,0.595829,23.9953,0.276893,real+synthetic-noise
+Set5/img_004,negbin,HDP-CPP + matched denoising,29.4684,0.709993,23.9953,0.706138,real+synthetic-noise
+Set5/img_005,negbin,bicubic,22.6447,0.513976,21.2894,0.0245109,real+synthetic-noise
+Set5/img_005,negbin,"HDP-CPP, no denoising",21.4223,0.461907,21.2894,0.224159,real+synthetic-noise
+Set5/img_005,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",22.9948,0.530639,21.2894,0.207674,real+synthetic-noise
+Set5/img_005,negbin,HDP-CPP + matched denoising,25.6982,0.700537,21.2894,0.571192,real+synthetic-noise
+Set14/img_001,negbin,bicubic,21.7577,0.483834,22.7383,0.0615268,real+synthetic-noise
+Set14/img_001,negbin,"HDP-CPP, no denoising",21.0768,0.467796,22.7383,0.71826,real+synthetic-noise
+Set14/img_001,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",21.9344,0.493812,22.7383,0.857227,real+synthetic-noise
+Set14/img_001,negbin,HDP-CPP + matched denoising,22.9267,0.527985,22.7383,1.26161,real+synthetic-noise
+Set14/img_002,negbin,bicubic,22.5933,0.467618,22.284,0.142528,real+synthetic-noise
+Set14/img_002,negbin,"HDP-CPP, no denoising",21.6008,0.421824,22.284,1.35825,real+synthetic-noise
+Set14/img_002,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.0492,0.491896,22.284,1.51113,real+synthetic-noise
+Set14/img_002,negbin,HDP-CPP + matched denoising,25.0073,0.648011,22.284,1.78396,real+synthetic-noise
+Set14/img_003,negbin,bicubic,22.0921,0.562119,21.7558,0.0868384,real+synthetic-noise
+Set14/img_003,negbin,"HDP-CPP, no denoising",21.2779,0.538544,21.7558,0.803943,real+synthetic-noise
+Set14/img_003,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",22.2006,0.568529,21.7558,0.846216,real+synthetic-noise
+Set14/img_003,negbin,HDP-CPP + matched denoising,23.4759,0.607529,21.7558,1.25058,real+synthetic-noise
+Set14/img_004,negbin,bicubic,22.4721,0.441426,21.6576,0.0230459,real+synthetic-noise
+Set14/img_004,negbin,"HDP-CPP, no denoising",21.4236,0.411622,21.6576,0.293366,real+synthetic-noise
+Set14/img_004,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",22.8789,0.462141,21.6576,0.377548,real+synthetic-noise
+Set14/img_004,negbin,HDP-CPP + matched denoising,25.3961,0.560794,21.6576,1.39541,real+synthetic-noise
+Set14/img_005,negbin,bicubic,21.0796,0.575979,20.5311,0.0515752,real+synthetic-noise
+Set14/img_005,negbin,"HDP-CPP, no denoising",20.2309,0.545461,20.5311,0.590551,real+synthetic-noise
+Set14/img_005,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",21.0809,0.577724,20.5311,0.611158,real+synthetic-noise
+Set14/img_005,negbin,HDP-CPP + matched denoising,22.469,0.639669,20.5311,1.43686,real+synthetic-noise
+Set14/img_006,negbin,bicubic,25.4865,0.554195,24.0794,0.0381002,real+synthetic-noise
+Set14/img_006,negbin,"HDP-CPP, no denoising",24.2558,0.504428,24.0794,0.465738,real+synthetic-noise
+Set14/img_006,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.6194,0.597269,24.0794,0.51867,real+synthetic-noise
+Set14/img_006,negbin,HDP-CPP + matched denoising,29.6908,0.714931,24.0794,1.35972,real+synthetic-noise
+Set14/img_007,negbin,bicubic,24.3221,0.606037,23.5202,0.120713,real+synthetic-noise
+Set14/img_007,negbin,"HDP-CPP, no denoising",23.3135,0.556553,23.5202,1.20925,real+synthetic-noise
+Set14/img_007,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.7332,0.627091,23.5202,1.3336,real+synthetic-noise
+Set14/img_007,negbin,HDP-CPP + matched denoising,26.0359,0.720627,23.5202,1.7933,real+synthetic-noise
+Set14/img_008,negbin,bicubic,21.5822,0.35282,19.4998,0.0235134,real+synthetic-noise
+Set14/img_008,negbin,"HDP-CPP, no denoising",20.3345,0.299413,19.4998,0.368896,real+synthetic-noise
+Set14/img_008,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",21.7853,0.359567,19.4998,0.589651,real+synthetic-noise
+Set14/img_008,negbin,HDP-CPP + matched denoising,26.0262,0.663173,19.4998,1.01331,real+synthetic-noise
+Set14/img_009,negbin,bicubic,23.2268,0.412518,21.672,0.134361,real+synthetic-noise
+Set14/img_009,negbin,"HDP-CPP, no denoising",21.9072,0.356564,21.672,1.40861,real+synthetic-noise
+Set14/img_009,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.8769,0.436632,21.672,1.60693,real+synthetic-noise
+Set14/img_009,negbin,HDP-CPP + matched denoising,27.8541,0.699364,21.672,1.03453,real+synthetic-noise
+Set14/img_010,negbin,bicubic,23.6938,0.554436,23.1772,0.0655777,real+synthetic-noise
+Set14/img_010,negbin,"HDP-CPP, no denoising",22.7043,0.515825,23.1772,0.573347,real+synthetic-noise
+Set14/img_010,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.0747,0.570265,23.1772,0.592603,real+synthetic-noise
+Set14/img_010,negbin,HDP-CPP + matched denoising,25.6772,0.651091,23.1772,1.01093,real+synthetic-noise
+Set14/img_011,negbin,bicubic,23.922,0.461561,22.5715,0.132802,real+synthetic-noise
+Set14/img_011,negbin,"HDP-CPP, no denoising",22.7067,0.396723,22.5715,1.34969,real+synthetic-noise
+Set14/img_011,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.5859,0.496197,22.5715,1.41604,real+synthetic-noise
+Set14/img_011,negbin,HDP-CPP + matched denoising,27.0967,0.769346,22.5715,1.81062,real+synthetic-noise
+Set14/img_012,negbin,bicubic,23.1895,0.406829,21.6188,0.106458,real+synthetic-noise
+Set14/img_012,negbin,"HDP-CPP, no denoising",21.859,0.349209,21.6188,0.879955,real+synthetic-noise
+Set14/img_012,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.8369,0.433794,21.6188,0.989989,real+synthetic-noise
+Set14/img_012,negbin,HDP-CPP + matched denoising,27.883,0.699613,21.6188,2.81533,real+synthetic-noise
+Set14/img_013,negbin,bicubic,20.6057,0.375804,18.4242,0.260343,real+synthetic-noise
+Set14/img_013,negbin,"HDP-CPP, no denoising",19.7219,0.341927,18.4242,1.81788,real+synthetic-noise
+Set14/img_013,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",20.6271,0.372558,18.4242,0.807629,real+synthetic-noise
+Set14/img_013,negbin,HDP-CPP + matched denoising,23.0729,0.565073,18.4242,1.10081,real+synthetic-noise
+Set14/img_014,negbin,bicubic,22.4449,0.543111,21.113,0.0512606,real+synthetic-noise
+Set14/img_014,negbin,"HDP-CPP, no denoising",21.2809,0.500069,21.113,0.470782,real+synthetic-noise
+Set14/img_014,negbin,"HDP-CPP + Poisson denoising (GAT, a = 1)",22.6614,0.548127,21.113,0.495426,real+synthetic-noise
+Set14/img_014,negbin,HDP-CPP + matched denoising,25.2013,0.667589,21.113,0.820706,real+synthetic-noise
+Set5/img_001,afterpulse,bicubic,25.3297,0.502766,23.6361,0.0804156,real+synthetic-noise
+Set5/img_001,afterpulse,"HDP-CPP, no denoising",24.0139,0.442168,23.6361,0.885667,real+synthetic-noise
+Set5/img_001,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.2238,0.588366,23.6361,0.906627,real+synthetic-noise
+Set5/img_001,afterpulse,HDP-CPP + matched denoising,29.7701,0.765651,23.6361,0.856011,real+synthetic-noise
+Set5/img_002,afterpulse,bicubic,27.1671,0.6643,25.6722,0.0271962,real+synthetic-noise
+Set5/img_002,afterpulse,"HDP-CPP, no denoising",25.8649,0.596998,25.6722,0.242987,real+synthetic-noise
+Set5/img_002,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.5627,0.732213,25.6722,0.267826,real+synthetic-noise
+Set5/img_002,afterpulse,HDP-CPP + matched denoising,30.0574,0.833864,25.6722,0.261836,real+synthetic-noise
+Set5/img_003,afterpulse,bicubic,23.8468,0.654098,24.1911,0.0167459,real+synthetic-noise
+Set5/img_003,afterpulse,"HDP-CPP, no denoising",23.3265,0.624866,24.1911,0.2133,real+synthetic-noise
+Set5/img_003,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.4167,0.677071,24.1911,0.182712,real+synthetic-noise
+Set5/img_003,afterpulse,HDP-CPP + matched denoising,24.8044,0.724085,24.1911,0.216538,real+synthetic-noise
+Set5/img_004,afterpulse,bicubic,27.2129,0.584072,26.1171,0.0179622,real+synthetic-noise
+Set5/img_004,afterpulse,"HDP-CPP, no denoising",26.0009,0.529177,26.1171,0.240379,real+synthetic-noise
+Set5/img_004,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.7524,0.649956,26.1171,0.295138,real+synthetic-noise
+Set5/img_004,afterpulse,HDP-CPP + matched denoising,30.5532,0.734611,26.1171,0.27985,real+synthetic-noise
+Set5/img_005,afterpulse,bicubic,25.2468,0.594939,24.3233,0.0237084,real+synthetic-noise
+Set5/img_005,afterpulse,"HDP-CPP, no denoising",24.1232,0.538121,24.3233,0.232633,real+synthetic-noise
+Set5/img_005,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.3647,0.654648,24.3233,0.259518,real+synthetic-noise
+Set5/img_005,afterpulse,HDP-CPP + matched denoising,27.4826,0.768222,24.3233,0.227979,real+synthetic-noise
+Set14/img_001,afterpulse,bicubic,22.7417,0.535049,24.8688,0.0617238,real+synthetic-noise
+Set14/img_001,afterpulse,"HDP-CPP, no denoising",22.2958,0.524114,24.8688,0.604733,real+synthetic-noise
+Set14/img_001,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.095,0.554311,24.8688,0.761366,real+synthetic-noise
+Set14/img_001,afterpulse,HDP-CPP + matched denoising,23.4356,0.566314,24.8688,0.736366,real+synthetic-noise
+Set14/img_002,afterpulse,bicubic,24.1333,0.535225,24.6455,0.15452,real+synthetic-noise
+Set14/img_002,afterpulse,"HDP-CPP, no denoising",23.3317,0.490485,24.6455,1.35351,real+synthetic-noise
+Set14/img_002,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.0013,0.594917,24.6455,1.50637,real+synthetic-noise
+Set14/img_002,afterpulse,HDP-CPP + matched denoising,25.7473,0.688963,24.6455,1.24177,real+synthetic-noise
+Set14/img_003,afterpulse,bicubic,23.5956,0.625957,24.4579,0.0510888,real+synthetic-noise
+Set14/img_003,afterpulse,"HDP-CPP, no denoising",23.0219,0.607608,24.4579,0.49213,real+synthetic-noise
+Set14/img_003,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.9812,0.642728,24.4579,0.599003,real+synthetic-noise
+Set14/img_003,afterpulse,HDP-CPP + matched denoising,24.4216,0.657636,24.4579,0.586125,real+synthetic-noise
+Set14/img_004,afterpulse,bicubic,24.4111,0.523194,24.2934,0.0192563,real+synthetic-noise
+Set14/img_004,afterpulse,"HDP-CPP, no denoising",23.5884,0.495602,24.2934,0.194848,real+synthetic-noise
+Set14/img_004,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.4269,0.570713,24.2934,0.228444,real+synthetic-noise
+Set14/img_004,afterpulse,HDP-CPP + matched denoising,26.4626,0.618859,24.2934,0.231012,real+synthetic-noise
+Set14/img_005,afterpulse,bicubic,22.9821,0.661797,23.6699,0.0211296,real+synthetic-noise
+Set14/img_005,afterpulse,"HDP-CPP, no denoising",22.4509,0.640018,23.6699,0.191437,real+synthetic-noise
+Set14/img_005,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.3939,0.680794,23.6699,0.210803,real+synthetic-noise
+Set14/img_005,afterpulse,HDP-CPP + matched denoising,23.7564,0.7046,23.6699,0.241208,real+synthetic-noise
+Set14/img_006,afterpulse,bicubic,27.1912,0.58445,26.1085,0.0166122,real+synthetic-noise
+Set14/img_006,afterpulse,"HDP-CPP, no denoising",25.9799,0.528367,26.1085,0.17951,real+synthetic-noise
+Set14/img_006,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.7319,0.648947,26.1085,0.168004,real+synthetic-noise
+Set14/img_006,afterpulse,HDP-CPP + matched denoising,30.5058,0.731871,26.1085,0.17592,real+synthetic-noise
+Set14/img_007,afterpulse,bicubic,25.8244,0.649731,25.6197,0.0311556,real+synthetic-noise
+Set14/img_007,afterpulse,"HDP-CPP, no denoising",24.9984,0.604256,25.6197,0.375335,real+synthetic-noise
+Set14/img_007,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.5099,0.685737,25.6197,0.401973,real+synthetic-noise
+Set14/img_007,afterpulse,HDP-CPP + matched denoising,26.9793,0.743321,25.6197,0.384058,real+synthetic-noise
+Set14/img_008,afterpulse,bicubic,24.516,0.463439,23.0362,0.0151895,real+synthetic-noise
+Set14/img_008,afterpulse,"HDP-CPP, no denoising",23.2682,0.399579,23.0362,0.211585,real+synthetic-noise
+Set14/img_008,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.0837,0.550091,23.0362,0.269797,real+synthetic-noise
+Set14/img_008,afterpulse,HDP-CPP + matched denoising,27.9323,0.735128,23.0362,0.225837,real+synthetic-noise
+Set14/img_009,afterpulse,bicubic,25.587,0.497717,24.2579,0.0580575,real+synthetic-noise
+Set14/img_009,afterpulse,"HDP-CPP, no denoising",24.3307,0.436416,24.2579,0.569677,real+synthetic-noise
+Set14/img_009,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.2855,0.585185,24.2579,0.661864,real+synthetic-noise
+Set14/img_009,afterpulse,HDP-CPP + matched denoising,29.1996,0.747129,24.2579,0.748386,real+synthetic-noise
+Set14/img_010,afterpulse,bicubic,25.1886,0.602997,25.3587,0.0912305,real+synthetic-noise
+Set14/img_010,afterpulse,"HDP-CPP, no denoising",24.3882,0.563943,25.3587,0.762053,real+synthetic-noise
+Set14/img_010,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.8686,0.635592,25.3587,0.837031,real+synthetic-noise
+Set14/img_010,afterpulse,HDP-CPP + matched denoising,26.5949,0.690023,25.3587,0.838932,real+synthetic-noise
+Set14/img_011,afterpulse,bicubic,25.7896,0.538032,24.7309,0.131923,real+synthetic-noise
+Set14/img_011,afterpulse,"HDP-CPP, no denoising",24.6687,0.469988,24.7309,1.16962,real+synthetic-noise
+Set14/img_011,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.2107,0.627151,24.7309,1.25632,real+synthetic-noise
+Set14/img_011,afterpulse,HDP-CPP + matched denoising,28.5217,0.803269,24.7309,1.30435,real+synthetic-noise
+Set14/img_012,afterpulse,bicubic,25.5828,0.489489,24.2773,0.0832893,real+synthetic-noise
+Set14/img_012,afterpulse,"HDP-CPP, no denoising",24.3151,0.425281,24.2773,0.770094,real+synthetic-noise
+Set14/img_012,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.3326,0.581958,24.2773,0.81895,real+synthetic-noise
+Set14/img_012,afterpulse,HDP-CPP + matched denoising,29.3841,0.748934,24.2773,0.817622,real+synthetic-noise
+Set14/img_013,afterpulse,bicubic,22.957,0.468198,22.4338,0.114152,real+synthetic-noise
+Set14/img_013,afterpulse,"HDP-CPP, no denoising",22.4235,0.42617,22.4338,1.01781,real+synthetic-noise
+Set14/img_013,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.9689,0.519705,22.4338,1.11871,real+synthetic-noise
+Set14/img_013,afterpulse,HDP-CPP + matched denoising,24.9027,0.667407,22.4338,1.24798,real+synthetic-noise
+Set14/img_014,afterpulse,bicubic,24.7712,0.638789,23.9581,0.0661764,real+synthetic-noise
+Set14/img_014,afterpulse,"HDP-CPP, no denoising",23.7812,0.596236,23.9581,1.00298,real+synthetic-noise
+Set14/img_014,afterpulse,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.6842,0.672593,23.9581,1.15901,real+synthetic-noise
+Set14/img_014,afterpulse,HDP-CPP + matched denoising,26.7508,0.729358,23.9581,1.04054,real+synthetic-noise
+Set5/img_001,correlated_shot,bicubic,28.332,0.707933,28.3837,0.090645,real+synthetic-noise
+Set5/img_001,correlated_shot,"HDP-CPP, no denoising",28.0492,0.692847,28.3837,1.04488,real+synthetic-noise
+Set5/img_001,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.784,0.745232,28.3837,1.22053,real+synthetic-noise
+Set5/img_001,correlated_shot,HDP-CPP + matched denoising,29.8324,0.797121,28.3837,2.04298,real+synthetic-noise
+Set5/img_001,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",28.9264,0.74987,28.3837,1.38941,real+synthetic-noise
+Set5/img_002,correlated_shot,bicubic,30.1258,0.841001,30.4484,0.0392118,real+synthetic-noise
+Set5/img_002,correlated_shot,"HDP-CPP, no denoising",29.9983,0.830327,30.4484,0.229574,real+synthetic-noise
+Set5/img_002,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.6297,0.839171,30.4484,0.298496,real+synthetic-noise
+Set5/img_002,correlated_shot,HDP-CPP + matched denoising,30.9036,0.873619,30.4484,0.386835,real+synthetic-noise
+Set5/img_002,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",30.195,0.852736,30.4484,0.218244,real+synthetic-noise
+Set5/img_003,correlated_shot,bicubic,25.588,0.782532,28.7943,0.00932548,real+synthetic-noise
+Set5/img_003,correlated_shot,"HDP-CPP, no denoising",26.2759,0.785129,28.7943,0.11277,real+synthetic-noise
+Set5/img_003,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.7909,0.795889,28.7943,0.143961,real+synthetic-noise
+Set5/img_003,correlated_shot,HDP-CPP + matched denoising,26.496,0.806295,28.7943,0.290761,real+synthetic-noise
+Set5/img_003,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",26.1394,0.801664,28.7943,0.240129,real+synthetic-noise
+Set5/img_004,correlated_shot,bicubic,29.7341,0.743827,30.7348,0.0107098,real+synthetic-noise
+Set5/img_004,correlated_shot,"HDP-CPP, no denoising",29.5602,0.741787,30.7348,0.159668,real+synthetic-noise
+Set5/img_004,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.8924,0.72278,30.7348,0.157816,real+synthetic-noise
+Set5/img_004,correlated_shot,HDP-CPP + matched denoising,30.7982,0.78072,30.7348,0.206591,real+synthetic-noise
+Set5/img_004,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",30.0828,0.736555,30.7348,0.196396,real+synthetic-noise
+Set5/img_005,correlated_shot,bicubic,27.8576,0.773241,29.1493,0.0177193,real+synthetic-noise
+Set5/img_005,correlated_shot,"HDP-CPP, no denoising",27.8995,0.762175,29.1493,0.29191,real+synthetic-noise
+Set5/img_005,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.5115,0.793031,29.1493,0.326298,real+synthetic-noise
+Set5/img_005,correlated_shot,HDP-CPP + matched denoising,28.6124,0.818439,29.1493,0.248573,real+synthetic-noise
+Set5/img_005,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",27.7232,0.795339,29.1493,0.319795,real+synthetic-noise
+Set14/img_001,correlated_shot,bicubic,23.8123,0.638003,29.6439,0.0583967,real+synthetic-noise
+Set14/img_001,correlated_shot,"HDP-CPP, no denoising",23.9996,0.663629,29.6439,0.953063,real+synthetic-noise
+Set14/img_001,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",23.8059,0.613657,29.6439,0.894432,real+synthetic-noise
+Set14/img_001,correlated_shot,HDP-CPP + matched denoising,24.1909,0.666826,29.6439,1.11649,real+synthetic-noise
+Set14/img_001,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",23.9857,0.639029,29.6439,1.27401,real+synthetic-noise
+Set14/img_002,correlated_shot,bicubic,25.7691,0.697166,29.3992,0.243872,real+synthetic-noise
+Set14/img_002,correlated_shot,"HDP-CPP, no denoising",25.8018,0.697847,29.3992,1.84921,real+synthetic-noise
+Set14/img_002,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.603,0.702407,29.3992,2.09734,real+synthetic-noise
+Set14/img_002,correlated_shot,HDP-CPP + matched denoising,26.4091,0.756919,29.3992,2.16395,real+synthetic-noise
+Set14/img_002,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",25.9982,0.724692,29.3992,2.07501,real+synthetic-noise
+Set14/img_003,correlated_shot,bicubic,25.0544,0.732705,29.2791,0.114818,real+synthetic-noise
+Set14/img_003,correlated_shot,"HDP-CPP, no denoising",25.3166,0.753647,29.2791,1.18367,real+synthetic-noise
+Set14/img_003,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.0209,0.711739,29.2791,1.34801,real+synthetic-noise
+Set14/img_003,correlated_shot,HDP-CPP + matched denoising,25.5117,0.755379,29.2791,1.44782,real+synthetic-noise
+Set14/img_003,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",25.2549,0.733243,29.2791,1.55249,real+synthetic-noise
+Set14/img_004,correlated_shot,bicubic,26.4145,0.67907,29.0384,0.0514391,real+synthetic-noise
+Set14/img_004,correlated_shot,"HDP-CPP, no denoising",26.6437,0.701781,29.0384,0.421678,real+synthetic-noise
+Set14/img_004,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.7481,0.667562,29.0384,0.530645,real+synthetic-noise
+Set14/img_004,correlated_shot,HDP-CPP + matched denoising,27.3846,0.727602,29.0384,0.537703,real+synthetic-noise
+Set14/img_004,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",26.804,0.681157,29.0384,0.596871,real+synthetic-noise
+Set14/img_005,correlated_shot,bicubic,24.5286,0.773882,28.4406,0.0469176,real+synthetic-noise
+Set14/img_005,correlated_shot,"HDP-CPP, no denoising",24.9282,0.790435,28.4406,0.398871,real+synthetic-noise
+Set14/img_005,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",24.4426,0.761681,28.4406,0.406586,real+synthetic-noise
+Set14/img_005,correlated_shot,HDP-CPP + matched denoising,25.0771,0.795873,28.4406,0.43542,real+synthetic-noise
+Set14/img_005,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",24.7585,0.780128,28.4406,0.281402,real+synthetic-noise
+Set14/img_006,correlated_shot,bicubic,29.8372,0.747621,30.8609,0.0165487,real+synthetic-noise
+Set14/img_006,correlated_shot,"HDP-CPP, no denoising",29.6665,0.74612,30.8609,0.181021,real+synthetic-noise
+Set14/img_006,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.9366,0.722785,30.8609,0.207173,real+synthetic-noise
+Set14/img_006,correlated_shot,HDP-CPP + matched denoising,30.9362,0.784045,30.8609,0.205058,real+synthetic-noise
+Set14/img_006,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",30.1228,0.736314,30.8609,0.205938,real+synthetic-noise
+Set14/img_007,correlated_shot,bicubic,27.8317,0.79586,30.372,0.0471209,real+synthetic-noise
+Set14/img_007,correlated_shot,"HDP-CPP, no denoising",28.0891,0.798318,30.372,0.452995,real+synthetic-noise
+Set14/img_007,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.3002,0.775197,30.372,0.50634,real+synthetic-noise
+Set14/img_007,correlated_shot,HDP-CPP + matched denoising,28.4309,0.820393,30.372,0.523567,real+synthetic-noise
+Set14/img_007,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",27.8438,0.795488,30.372,0.502707,real+synthetic-noise
+Set14/img_008,correlated_shot,bicubic,27.4213,0.68497,27.8626,0.022991,real+synthetic-noise
+Set14/img_008,correlated_shot,"HDP-CPP, no denoising",27.2645,0.66709,27.8626,0.255502,real+synthetic-noise
+Set14/img_008,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",27.5467,0.739766,27.8626,0.279612,real+synthetic-noise
+Set14/img_008,correlated_shot,HDP-CPP + matched denoising,28.7561,0.777272,27.8626,0.297326,real+synthetic-noise
+Set14/img_008,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",27.6611,0.733903,27.8626,0.288394,real+synthetic-noise
+Set14/img_009,correlated_shot,bicubic,28.4718,0.706527,29.0378,0.0734738,real+synthetic-noise
+Set14/img_009,correlated_shot,"HDP-CPP, no denoising",28.2971,0.693616,29.0378,0.795096,real+synthetic-noise
+Set14/img_009,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.8577,0.751832,29.0378,0.746736,real+synthetic-noise
+Set14/img_009,correlated_shot,HDP-CPP + matched denoising,29.8597,0.792641,29.0378,0.787106,real+synthetic-noise
+Set14/img_009,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",28.8293,0.744955,29.0378,0.730636,real+synthetic-noise
+Set14/img_010,correlated_shot,bicubic,27.0418,0.74209,30.1828,0.0742804,real+synthetic-noise
+Set14/img_010,correlated_shot,"HDP-CPP, no denoising",27.2311,0.747662,30.1828,0.661435,real+synthetic-noise
+Set14/img_010,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.7892,0.717622,30.1828,0.732566,real+synthetic-noise
+Set14/img_010,correlated_shot,HDP-CPP + matched denoising,27.6473,0.7674,30.1828,0.762313,real+synthetic-noise
+Set14/img_010,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",27.2221,0.741527,30.1828,0.746156,real+synthetic-noise
+Set14/img_011,correlated_shot,bicubic,28.4321,0.75423,29.5618,0.116003,real+synthetic-noise
+Set14/img_011,correlated_shot,"HDP-CPP, no denoising",28.5287,0.737061,29.5618,1.0409,real+synthetic-noise
+Set14/img_011,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",28.5749,0.824013,29.5618,1.12229,real+synthetic-noise
+Set14/img_011,correlated_shot,HDP-CPP + matched denoising,29.7093,0.849152,29.5618,1.14849,real+synthetic-noise
+Set14/img_011,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",28.741,0.816588,29.5618,1.13448,real+synthetic-noise
+Set14/img_012,correlated_shot,bicubic,28.4899,0.699433,29.1058,0.0705035,real+synthetic-noise
+Set14/img_012,correlated_shot,"HDP-CPP, no denoising",28.3024,0.683531,29.1058,0.674548,real+synthetic-noise
+Set14/img_012,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",29.1168,0.754611,29.1058,0.721608,real+synthetic-noise
+Set14/img_012,correlated_shot,HDP-CPP + matched denoising,29.8438,0.781581,29.1058,0.753482,real+synthetic-noise
+Set14/img_012,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",29.1664,0.749019,29.1058,0.740907,real+synthetic-noise
+Set14/img_013,correlated_shot,bicubic,24.637,0.651447,27.223,0.0970398,real+synthetic-noise
+Set14/img_013,correlated_shot,"HDP-CPP, no denoising",25.1345,0.637571,27.223,0.886521,real+synthetic-noise
+Set14/img_013,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",25.0797,0.725983,27.223,0.961022,real+synthetic-noise
+Set14/img_013,correlated_shot,HDP-CPP + matched denoising,25.8159,0.740847,27.223,0.980259,real+synthetic-noise
+Set14/img_013,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",25.3973,0.720344,27.223,0.979926,real+synthetic-noise
+Set14/img_014,correlated_shot,bicubic,27.1383,0.793046,28.7188,0.0651622,real+synthetic-noise
+Set14/img_014,correlated_shot,"HDP-CPP, no denoising",27.3721,0.797798,28.7188,0.595145,real+synthetic-noise
+Set14/img_014,correlated_shot,"HDP-CPP + Poisson denoising (GAT, a = 1)",26.9021,0.746779,28.7188,0.615192,real+synthetic-noise
+Set14/img_014,correlated_shot,HDP-CPP + matched denoising,27.9601,0.814789,28.7188,0.637559,real+synthetic-noise
+Set14/img_014,correlated_shot,"HDP-CPP + matched variance, white-noise sub-band power",27.3891,0.778115,28.7188,0.627687,real+synthetic-noise

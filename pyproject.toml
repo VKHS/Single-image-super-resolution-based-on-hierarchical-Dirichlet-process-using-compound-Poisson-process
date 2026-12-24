@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dwt-hdpcpp"
+dynamic = ["version"]
+description = "Single-image super-resolution with a learned wavelet filter bank: hierarchical Dirichlet process using compound Poisson process (HDP-CPP)"
+readme = "python/README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Abdolvahab Khalili Sadaghiani" }]
+keywords = ["super-resolution", "image upscaling", "wavelets", "filter bank", "Bayesian nonparametrics", "hierarchical Dirichlet process",
+            "hidden semi-Markov model", "Gibbs sampling", "compound Poisson process", "Poisson noise", "synthetic data"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: C",
+  "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = ["numpy>=1.21", "scipy>=1.8", "pillow>=9.0"]
+
+[project.optional-dependencies]
+experiments = ["matplotlib>=3.5", "pytest>=7"]
+
+[project.scripts]
+dwt-hdpcpp = "dwt_hdpcpp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process"
+Article = "https://doi.org/10.1142/S0219467826500270"
+
+[tool.setuptools.dynamic]
+version = { attr = "dwt_hdpcpp.__version__" }
+
+# the trained models and the test images live outside python/; the wheel carries them as dwt_hdpcpp/bundled/
+[tool.setuptools]
+include-package-data = false
+packages = ["dwt_hdpcpp", "dwt_hdpcpp.native", "dwt_hdpcpp.poisson", "dwt_hdpcpp.synthetic", "dwt_hdpcpp.theory",
+            "dwt_hdpcpp.bundled.models", "dwt_hdpcpp.bundled.test_images", "dwt_hdpcpp.bundled.synthetic"]
+
+[tool.setuptools.package-dir]
+dwt_hdpcpp = "python/dwt_hdpcpp"
+"dwt_hdpcpp.bundled.models" = "models"
+"dwt_hdpcpp.bundled.test_images" = "data/test_images"
+"dwt_hdpcpp.bundled.synthetic" = "data/synthetic"
+
+[tool.setuptools.package-data]
+dwt_hdpcpp = ["image_banks.csv"]
+"dwt_hdpcpp.native" = ["*.c"]
+"dwt_hdpcpp.bundled.models" = ["hdpcpp_*.npz"]
+"dwt_hdpcpp.bundled.test_images" = ["*.png", "color/*.png"]
+"dwt_hdpcpp.bundled.synthetic" = ["manifest.csv", "*/*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+pythonpath = ["python"]

@@ -5432,7 +5432,7 @@ gauss-lines,48,100,1,"HDP-CPP, common",55,1.32757,130.93,47.1733,synthetic
 gauss-lines,48,100,2,least squares,55,0.165001,130.93,47.1733,synthetic
 gauss-lines,48,100,2,"weighted mean, own",55,0.150964,130.93,47.1733,synthetic
 gauss-lines,48,100,2,"weighted mean, common",55,0.155697,130.93,47.1733,synthetic
-gauss-lines,48,100,2,"HDP-CPP, own",55,1.52632,130.93,47.1733,synthetic
+gauss-lines,48,100,2,"HDP-CPP, own",55,3.3783,130.93,47.1733,synthetic
 gauss-lines,48,100,2,"HDP-CPP, common",55,2.98719,130.93,47.1733,synthetic
 gauss-lines,48,100,4,least squares,55,0.0533746,130.93,47.1733,synthetic
 gauss-lines,48,100,4,"weighted mean, own",55,0.0429897,130.93,47.1733,synthetic
@@ -6092,7 +6092,7 @@ gauss-lines,48,100,64,"HDP-CPP, common",73,0.0210156,130.93,47.1733,synthetic
 gauss-lines,48,100,1,least squares,74,0.212513,130.93,47.1733,synthetic
 gauss-lines,48,100,1,"weighted mean, own",74,0.212513,130.93,47.1733,synthetic
 gauss-lines,48,100,1,"weighted mean, common",74,0.212513,130.93,47.1733,synthetic
-gauss-lines,48,100,1,"HDP-CPP, own",74,0.462298,130.93,47.1733,synthetic
+gauss-lines,48,100,1,"HDP-CPP, own",74,15.4538,130.93,47.1733,synthetic
 gauss-lines,48,100,1,"HDP-CPP, common",74,2.46123,130.93,47.1733,synthetic
 gauss-lines,48,100,2,least squares,74,0.265493,130.93,47.1733,synthetic
 gauss-lines,48,100,2,"weighted mean, own",74,0.27171,130.93,47.1733,synthetic
@@ -6272,7 +6272,7 @@ gauss-lines,48,100,1,"HDP-CPP, common",79,1.54014,130.93,47.1733,synthetic
 gauss-lines,48,100,2,least squares,79,0.960311,130.93,47.1733,synthetic
 gauss-lines,48,100,2,"weighted mean, own",79,0.986429,130.93,47.1733,synthetic
 gauss-lines,48,100,2,"weighted mean, common",79,0.986206,130.93,47.1733,synthetic
-gauss-lines,48,100,2,"HDP-CPP, own",79,3.09038,130.93,47.1733,synthetic
+gauss-lines,48,100,2,"HDP-CPP, own",79,1.66757,130.93,47.1733,synthetic
 gauss-lines,48,100,2,"HDP-CPP, common",79,0.991973,130.93,47.1733,synthetic
 gauss-lines,48,100,4,least squares,79,0.4226,130.93,47.1733,synthetic
 gauss-lines,48,100,4,"weighted mean, own",79,0.432829,130.93,47.1733,synthetic
@@ -6413,7 +6413,7 @@ gauss-lines,48,100,2,least squares,83,0.324074,130.93,47.1733,synthetic
 gauss-lines,48,100,2,"weighted mean, own",83,0.319973,130.93,47.1733,synthetic
 gauss-lines,48,100,2,"weighted mean, common",83,0.317994,130.93,47.1733,synthetic
 gauss-lines,48,100,2,"HDP-CPP, own",83,0.503838,130.93,47.1733,synthetic
-gauss-lines,48,100,2,"HDP-CPP, common",83,0.136973,130.93,47.1733,synthetic
+gauss-lines,48,100,2,"HDP-CPP, common",83,0.483322,130.93,47.1733,synthetic
 gauss-lines,48,100,4,least squares,83,0.263041,130.93,47.1733,synthetic
 gauss-lines,48,100,4,"weighted mean, own",83,0.253595,130.93,47.1733,synthetic
 gauss-lines,48,100,4,"weighted mean, common",83,0.253523,130.93,47.1733,synthetic
@@ -7532,12 +7532,12 @@ lines,48,0,1,"HDP-CPP, common",15,4.06542,73.103,5.00004,synthetic
 lines,48,0,2,least squares,15,1.67301,73.103,5.00004,synthetic
 lines,48,0,2,"weighted mean, own",15,1.60261,73.103,5.00004,synthetic
 lines,48,0,2,"weighted mean, common",15,1.66841,73.103,5.00004,synthetic
-lines,48,0,2,"HDP-CPP, own",15,12.5004,73.103,5.00004,synthetic
+lines,48,0,2,"HDP-CPP, own",15,4.04328,73.103,5.00004,synthetic
 lines,48,0,2,"HDP-CPP, common",15,12.5761,73.103,5.00004,synthetic
 lines,48,0,4,least squares,15,1.37355,73.103,5.00004,synthetic
 lines,48,0,4,"weighted mean, own",15,1.04085,73.103,5.00004,synthetic
 lines,48,0,4,"weighted mean, common",15,1.33227,73.103,5.00004,synthetic
-lines,48,0,4,"HDP-CPP, own",15,16.688,73.103,5.00004,synthetic
+lines,48,0,4,"HDP-CPP, own",15,10.0733,73.103,5.00004,synthetic
 lines,48,0,4,"HDP-CPP, common",15,19.2102,73.103,5.00004,synthetic
 lines,48,0,8,least squares,15,0.161663,73.103,5.00004,synthetic
 lines,48,0,8,"weighted mean, own",15,0.212329,73.103,5.00004,synthetic
@@ -8267,7 +8267,7 @@ lines,48,0,1,"HDP-CPP, common",36,1.4202,73.103,5.00004,synthetic
 lines,48,0,2,least squares,36,1.37829,73.103,5.00004,synthetic
 lines,48,0,2,"weighted mean, own",36,2.99918,73.103,5.00004,synthetic
 lines,48,0,2,"weighted mean, common",36,1.37103,73.103,5.00004,synthetic
-lines,48,0,2,"HDP-CPP, own",36,14.3382,73.103,5.00004,synthetic
+lines,48,0,2,"HDP-CPP, own",36,14.1589,73.103,5.00004,synthetic
 lines,48,0,2,"HDP-CPP, common",36,14.1712,73.103,5.00004,synthetic
 lines,48,0,4,least squares,36,0.447019,73.103,5.00004,synthetic
 lines,48,0,4,"weighted mean, own",36,0.87563,73.103,5.00004,synthetic
@@ -8373,7 +8373,7 @@ lines,48,0,2,least squares,39,0.493594,73.103,5.00004,synthetic
 lines,48,0,2,"weighted mean, own",39,1.6365,73.103,5.00004,synthetic
 lines,48,0,2,"weighted mean, common",39,0.548197,73.103,5.00004,synthetic
 lines,48,0,2,"HDP-CPP, own",39,12.8587,73.103,5.00004,synthetic
-lines,48,0,2,"HDP-CPP, common",39,13.0115,73.103,5.00004,synthetic
+lines,48,0,2,"HDP-CPP, common",39,12.9996,73.103,5.00004,synthetic
 lines,48,0,4,least squares,39,0.027366,73.103,5.00004,synthetic
 lines,48,0,4,"weighted mean, own",39,0.281931,73.103,5.00004,synthetic
 lines,48,0,4,"weighted mean, common",39,0.0286722,73.103,5.00004,synthetic
@@ -9517,7 +9517,7 @@ lines,48,0,32,"HDP-CPP, common",71,0.353519,73.103,5.00004,synthetic
 lines,48,0,64,least squares,71,0.00605969,73.103,5.00004,synthetic
 lines,48,0,64,"weighted mean, own",71,66.3704,73.103,5.00004,synthetic
 lines,48,0,64,"weighted mean, common",71,0.00576678,73.103,5.00004,synthetic
-lines,48,0,64,"HDP-CPP, own",71,100.023,73.103,5.00004,synthetic
+lines,48,0,64,"HDP-CPP, own",71,100.051,73.103,5.00004,synthetic
 lines,48,0,64,"HDP-CPP, common",71,0.182875,73.103,5.00004,synthetic
 lines,48,0,1,least squares,72,0.158336,73.103,5.00004,synthetic
 lines,48,0,1,"weighted mean, own",72,0.158336,73.103,5.00004,synthetic
@@ -9543,7 +9543,7 @@ lines,48,0,16,least squares,72,0.0948634,73.103,5.00004,synthetic
 lines,48,0,16,"weighted mean, own",72,0.247176,73.103,5.00004,synthetic
 lines,48,0,16,"weighted mean, common",72,0.110867,73.103,5.00004,synthetic
 lines,48,0,16,"HDP-CPP, own",72,0.292937,73.103,5.00004,synthetic
-lines,48,0,16,"HDP-CPP, common",72,2.01711,73.103,5.00004,synthetic
+lines,48,0,16,"HDP-CPP, common",72,0.271348,73.103,5.00004,synthetic
 lines,48,0,32,least squares,72,0.0217259,73.103,5.00004,synthetic
 lines,48,0,32,"weighted mean, own",72,0.0246623,73.103,5.00004,synthetic
 lines,48,0,32,"weighted mean, common",72,0.0201458,73.103,5.00004,synthetic
@@ -9737,7 +9737,7 @@ lines,48,0,1,"HDP-CPP, common",78,0.879027,73.103,5.00004,synthetic
 lines,48,0,2,least squares,78,0.251014,73.103,5.00004,synthetic
 lines,48,0,2,"weighted mean, own",78,0.112491,73.103,5.00004,synthetic
 lines,48,0,2,"weighted mean, common",78,0.253355,73.103,5.00004,synthetic
-lines,48,0,2,"HDP-CPP, own",78,14.2641,73.103,5.00004,synthetic
+lines,48,0,2,"HDP-CPP, own",78,6.821,73.103,5.00004,synthetic
 lines,48,0,2,"HDP-CPP, common",78,0.358782,73.103,5.00004,synthetic
 lines,48,0,4,least squares,78,0.283474,73.103,5.00004,synthetic
 lines,48,0,4,"weighted mean, own",78,0.0443086,73.103,5.00004,synthetic
@@ -10518,7 +10518,7 @@ lines,48,100,8,least squares,0,0.215795,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",0,0.10892,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, common",0,0.318867,130.93,47.1733,synthetic
 lines,48,100,8,"HDP-CPP, own",0,12.6817,130.93,47.1733,synthetic
-lines,48,100,8,"HDP-CPP, common",0,13.6861,130.93,47.1733,synthetic
+lines,48,100,8,"HDP-CPP, common",0,12.6606,130.93,47.1733,synthetic
 lines,48,100,16,least squares,0,0.0495355,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, own",0,0.271178,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, common",0,0.0713589,130.93,47.1733,synthetic
@@ -10577,7 +10577,7 @@ lines,48,100,1,"HDP-CPP, common",2,2.89505,130.93,47.1733,synthetic
 lines,48,100,2,least squares,2,0.702579,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",2,0.585515,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",2,0.720706,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, own",2,6.01809,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, own",2,0.831762,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, common",2,2.69081,130.93,47.1733,synthetic
 lines,48,100,4,least squares,2,0.265414,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",2,1.43429,130.93,47.1733,synthetic
@@ -10647,7 +10647,7 @@ lines,48,100,1,"HDP-CPP, common",4,2.19599,130.93,47.1733,synthetic
 lines,48,100,2,least squares,4,1.51718,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",4,1.26582,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",4,1.70623,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, own",4,13.9873,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, own",4,14.025,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, common",4,10.2611,130.93,47.1733,synthetic
 lines,48,100,4,least squares,4,2.65224,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",4,2.26925,130.93,47.1733,synthetic
@@ -10663,7 +10663,7 @@ lines,48,100,16,least squares,4,0.357407,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, own",4,0.102324,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, common",4,0.647457,130.93,47.1733,synthetic
 lines,48,100,16,"HDP-CPP, own",4,11.3362,130.93,47.1733,synthetic
-lines,48,100,16,"HDP-CPP, common",4,13.9076,130.93,47.1733,synthetic
+lines,48,100,16,"HDP-CPP, common",4,12.8635,130.93,47.1733,synthetic
 lines,48,100,32,least squares,4,0.159243,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, own",4,0.0449491,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, common",4,0.310476,130.93,47.1733,synthetic
@@ -10752,7 +10752,7 @@ lines,48,100,1,"HDP-CPP, common",7,8.65597,130.93,47.1733,synthetic
 lines,48,100,2,least squares,7,1.547,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",7,2.14566,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",7,2.48285,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, own",7,39.6243,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, own",7,41.6899,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, common",7,42.8625,130.93,47.1733,synthetic
 lines,48,100,4,least squares,7,0.796731,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",7,8.03373,130.93,47.1733,synthetic
@@ -10768,7 +10768,7 @@ lines,48,100,16,least squares,7,0.514509,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, own",7,1.88978,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, common",7,0.738276,130.93,47.1733,synthetic
 lines,48,100,16,"HDP-CPP, own",7,18.0747,130.93,47.1733,synthetic
-lines,48,100,16,"HDP-CPP, common",7,19.9552,130.93,47.1733,synthetic
+lines,48,100,16,"HDP-CPP, common",7,13.5574,130.93,47.1733,synthetic
 lines,48,100,32,least squares,7,0.199552,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, own",7,0.432726,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, common",7,0.381147,130.93,47.1733,synthetic
@@ -10802,8 +10802,8 @@ lines,48,100,8,"HDP-CPP, common",8,14.291,130.93,47.1733,synthetic
 lines,48,100,16,least squares,8,0.0949365,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, own",8,1.24107,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, common",8,0.321145,130.93,47.1733,synthetic
-lines,48,100,16,"HDP-CPP, own",8,16.2553,130.93,47.1733,synthetic
-lines,48,100,16,"HDP-CPP, common",8,18.4239,130.93,47.1733,synthetic
+lines,48,100,16,"HDP-CPP, own",8,16.249,130.93,47.1733,synthetic
+lines,48,100,16,"HDP-CPP, common",8,13.171,130.93,47.1733,synthetic
 lines,48,100,32,least squares,8,0.0824259,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, own",8,0.568593,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, common",8,0.237479,130.93,47.1733,synthetic
@@ -10822,7 +10822,7 @@ lines,48,100,1,"HDP-CPP, common",9,0.606336,130.93,47.1733,synthetic
 lines,48,100,2,least squares,9,2.07803,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",9,5.50771,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",9,1.1484,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, own",9,21.8933,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, own",9,20.4367,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, common",9,11.037,130.93,47.1733,synthetic
 lines,48,100,4,least squares,9,0.208485,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",9,0.316793,130.93,47.1733,synthetic
@@ -10927,7 +10927,7 @@ lines,48,100,1,"HDP-CPP, common",12,19.0761,130.93,47.1733,synthetic
 lines,48,100,2,least squares,12,3.85588,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",12,8.33752,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",12,3.88679,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, own",12,18.117,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, own",12,20.0941,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, common",12,19.498,130.93,47.1733,synthetic
 lines,48,100,4,least squares,12,0.219153,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",12,0.938363,130.93,47.1733,synthetic
@@ -10968,7 +10968,7 @@ lines,48,100,4,least squares,13,0.185551,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",13,0.592408,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",13,0.21145,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, own",13,2.62603,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, common",13,10.9902,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, common",13,11.2404,130.93,47.1733,synthetic
 lines,48,100,8,least squares,13,2.09047,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",13,5.37485,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, common",13,1.3586,130.93,47.1733,synthetic
@@ -11072,7 +11072,7 @@ lines,48,100,2,"HDP-CPP, common",16,7.83105,130.93,47.1733,synthetic
 lines,48,100,4,least squares,16,0.130262,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",16,2.26487,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",16,0.106693,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, own",16,15.1179,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, own",16,15.1938,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, common",16,11.7043,130.93,47.1733,synthetic
 lines,48,100,8,least squares,16,0.0487816,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",16,1.02256,130.93,47.1733,synthetic
@@ -11143,7 +11143,7 @@ lines,48,100,4,least squares,18,1.01807,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",18,5.80308,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",18,0.519598,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, own",18,18.8376,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, common",18,6.14635,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, common",18,22.5362,130.93,47.1733,synthetic
 lines,48,100,8,least squares,18,0.854675,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",18,5.51133,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, common",18,0.285472,130.93,47.1733,synthetic
@@ -11197,13 +11197,13 @@ lines,48,100,32,"HDP-CPP, common",19,12.0823,130.93,47.1733,synthetic
 lines,48,100,64,least squares,19,0.0567624,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, own",19,3.95087,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, common",19,0.16463,130.93,47.1733,synthetic
-lines,48,100,64,"HDP-CPP, own",19,14.3048,130.93,47.1733,synthetic
+lines,48,100,64,"HDP-CPP, own",19,13.6559,130.93,47.1733,synthetic
 lines,48,100,64,"HDP-CPP, common",19,2.9476,130.93,47.1733,synthetic
 lines,48,100,1,least squares,20,1.77232,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, own",20,1.77232,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, common",20,1.77232,130.93,47.1733,synthetic
 lines,48,100,1,"HDP-CPP, own",20,4.43171,130.93,47.1733,synthetic
-lines,48,100,1,"HDP-CPP, common",20,11.3682,130.93,47.1733,synthetic
+lines,48,100,1,"HDP-CPP, common",20,7.5458,130.93,47.1733,synthetic
 lines,48,100,2,least squares,20,0.408708,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",20,0.44535,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",20,0.415554,130.93,47.1733,synthetic
@@ -11282,7 +11282,7 @@ lines,48,100,2,"HDP-CPP, common",22,17.7983,130.93,47.1733,synthetic
 lines,48,100,4,least squares,22,0.647151,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",22,3.14475,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",22,0.16123,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, own",22,14.2492,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, own",22,14.2163,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, common",22,12.6701,130.93,47.1733,synthetic
 lines,48,100,8,least squares,22,0.411754,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",22,1.31287,130.93,47.1733,synthetic
@@ -11297,7 +11297,7 @@ lines,48,100,16,"HDP-CPP, common",22,12.4286,130.93,47.1733,synthetic
 lines,48,100,32,least squares,22,0.393208,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, own",22,4.40957,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, common",22,0.0589789,130.93,47.1733,synthetic
-lines,48,100,32,"HDP-CPP, own",22,17.6603,130.93,47.1733,synthetic
+lines,48,100,32,"HDP-CPP, own",22,15.6374,130.93,47.1733,synthetic
 lines,48,100,32,"HDP-CPP, common",22,11.5336,130.93,47.1733,synthetic
 lines,48,100,64,least squares,22,0.0076862,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, own",22,1.1063,130.93,47.1733,synthetic
@@ -11547,7 +11547,7 @@ lines,48,100,32,"HDP-CPP, common",29,11.9265,130.93,47.1733,synthetic
 lines,48,100,64,least squares,29,0.0280766,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, own",29,1.86575,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, common",29,0.0879525,130.93,47.1733,synthetic
-lines,48,100,64,"HDP-CPP, own",29,14.7464,130.93,47.1733,synthetic
+lines,48,100,64,"HDP-CPP, own",29,14.3554,130.93,47.1733,synthetic
 lines,48,100,64,"HDP-CPP, common",29,11.5901,130.93,47.1733,synthetic
 lines,48,100,1,least squares,30,5.24493,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, own",30,5.24493,130.93,47.1733,synthetic
@@ -11622,7 +11622,7 @@ lines,48,100,64,"HDP-CPP, common",31,9.29888,130.93,47.1733,synthetic
 lines,48,100,1,least squares,32,2.03618,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, own",32,2.03618,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, common",32,2.03618,130.93,47.1733,synthetic
-lines,48,100,1,"HDP-CPP, own",32,4.35046,130.93,47.1733,synthetic
+lines,48,100,1,"HDP-CPP, own",32,5.31232,130.93,47.1733,synthetic
 lines,48,100,1,"HDP-CPP, common",32,3.8179,130.93,47.1733,synthetic
 lines,48,100,2,least squares,32,7.21325,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",32,19.509,130.93,47.1733,synthetic
@@ -11908,7 +11908,7 @@ lines,48,100,2,least squares,40,5.20016,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",40,6.13026,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",40,4.15405,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, own",40,13.3506,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, common",40,13.4153,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, common",40,16.0522,130.93,47.1733,synthetic
 lines,48,100,4,least squares,40,0.337831,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",40,0.700177,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",40,0.453101,130.93,47.1733,synthetic
@@ -11922,7 +11922,7 @@ lines,48,100,8,"HDP-CPP, common",40,40.515,130.93,47.1733,synthetic
 lines,48,100,16,least squares,40,0.252375,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, own",40,15.4389,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, common",40,0.047309,130.93,47.1733,synthetic
-lines,48,100,16,"HDP-CPP, own",40,51.122,130.93,47.1733,synthetic
+lines,48,100,16,"HDP-CPP, own",40,51.2712,130.93,47.1733,synthetic
 lines,48,100,16,"HDP-CPP, common",40,11.6307,130.93,47.1733,synthetic
 lines,48,100,32,least squares,40,0.364279,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, own",40,8.39696,130.93,47.1733,synthetic
@@ -11952,12 +11952,12 @@ lines,48,100,4,"HDP-CPP, common",41,15.4242,130.93,47.1733,synthetic
 lines,48,100,8,least squares,41,1.45112,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",41,3.83655,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, common",41,0.934011,130.93,47.1733,synthetic
-lines,48,100,8,"HDP-CPP, own",41,17.6609,130.93,47.1733,synthetic
+lines,48,100,8,"HDP-CPP, own",41,17.6333,130.93,47.1733,synthetic
 lines,48,100,8,"HDP-CPP, common",41,11.1143,130.93,47.1733,synthetic
 lines,48,100,16,least squares,41,0.446029,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, own",41,1.51926,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, common",41,0.150777,130.93,47.1733,synthetic
-lines,48,100,16,"HDP-CPP, own",41,11.8108,130.93,47.1733,synthetic
+lines,48,100,16,"HDP-CPP, own",41,8.0371,130.93,47.1733,synthetic
 lines,48,100,16,"HDP-CPP, common",41,12.9697,130.93,47.1733,synthetic
 lines,48,100,32,least squares,41,0.155054,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, own",41,1.11166,130.93,47.1733,synthetic
@@ -11978,7 +11978,7 @@ lines,48,100,2,least squares,42,1.05545,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",42,6.07805,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",42,0.808486,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, own",42,33.6335,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, common",42,43.8512,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, common",42,43.8422,130.93,47.1733,synthetic
 lines,48,100,4,least squares,42,1.20504,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",42,11.6971,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",42,0.583751,130.93,47.1733,synthetic
@@ -12013,11 +12013,11 @@ lines,48,100,2,least squares,43,8.49381,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",43,79.1058,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",43,3.92817,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, own",43,137.529,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, common",43,35.8904,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, common",43,35.1825,130.93,47.1733,synthetic
 lines,48,100,4,least squares,43,3.93578,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",43,39.1712,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",43,1.77247,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, own",43,54.8249,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, own",43,55.6151,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, common",43,15.999,130.93,47.1733,synthetic
 lines,48,100,8,least squares,43,0.137143,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",43,10.5944,130.93,47.1733,synthetic
@@ -12038,7 +12038,7 @@ lines,48,100,64,least squares,43,0.130409,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, own",43,2.87319,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, common",43,0.0165866,130.93,47.1733,synthetic
 lines,48,100,64,"HDP-CPP, own",43,12.4176,130.93,47.1733,synthetic
-lines,48,100,64,"HDP-CPP, common",43,11.6509,130.93,47.1733,synthetic
+lines,48,100,64,"HDP-CPP, common",43,2.28311,130.93,47.1733,synthetic
 lines,48,100,1,least squares,44,5.39027,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, own",44,5.39027,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, common",44,5.39027,130.93,47.1733,synthetic
@@ -12253,7 +12253,7 @@ lines,48,100,1,least squares,50,355.631,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, own",50,355.631,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, common",50,355.631,130.93,47.1733,synthetic
 lines,48,100,1,"HDP-CPP, own",50,366.863,130.93,47.1733,synthetic
-lines,48,100,1,"HDP-CPP, common",50,366.669,130.93,47.1733,synthetic
+lines,48,100,1,"HDP-CPP, common",50,366.673,130.93,47.1733,synthetic
 lines,48,100,2,least squares,50,13.4379,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",50,135.99,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",50,4.51635,130.93,47.1733,synthetic
@@ -12312,7 +12312,7 @@ lines,48,100,16,"HDP-CPP, common",51,14.4201,130.93,47.1733,synthetic
 lines,48,100,32,least squares,51,0.265188,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, own",51,2.8208,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, common",51,0.119256,130.93,47.1733,synthetic
-lines,48,100,32,"HDP-CPP, own",51,12.4833,130.93,47.1733,synthetic
+lines,48,100,32,"HDP-CPP, own",51,12.6605,130.93,47.1733,synthetic
 lines,48,100,32,"HDP-CPP, common",51,12.6583,130.93,47.1733,synthetic
 lines,48,100,64,least squares,51,0.129054,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, own",51,2.20712,130.93,47.1733,synthetic
@@ -12388,7 +12388,7 @@ lines,48,100,64,least squares,53,0.0415949,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, own",53,1.39436,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, common",53,0.0965672,130.93,47.1733,synthetic
 lines,48,100,64,"HDP-CPP, own",53,11.5507,130.93,47.1733,synthetic
-lines,48,100,64,"HDP-CPP, common",53,10.7376,130.93,47.1733,synthetic
+lines,48,100,64,"HDP-CPP, common",53,3.43439,130.93,47.1733,synthetic
 lines,48,100,1,least squares,54,9.81475,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, own",54,9.81475,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, common",54,9.81475,130.93,47.1733,synthetic
@@ -12467,7 +12467,7 @@ lines,48,100,1,"HDP-CPP, common",56,85.857,130.93,47.1733,synthetic
 lines,48,100,2,least squares,56,0.945268,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",56,12.9348,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",56,0.368537,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, own",56,30.6894,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, own",56,33.754,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, common",56,38.7462,130.93,47.1733,synthetic
 lines,48,100,4,least squares,56,0.11507,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",56,3.13059,130.93,47.1733,synthetic
@@ -12577,7 +12577,7 @@ lines,48,100,2,"HDP-CPP, common",59,57.3642,130.93,47.1733,synthetic
 lines,48,100,4,least squares,59,7.09527,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",59,15.9503,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",59,3.15349,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, own",59,29.2406,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, own",59,29.9258,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, common",59,13.3742,130.93,47.1733,synthetic
 lines,48,100,8,least squares,59,4.83305,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",59,12.9354,130.93,47.1733,synthetic
@@ -12607,13 +12607,13 @@ lines,48,100,1,"HDP-CPP, common",60,61.3896,130.93,47.1733,synthetic
 lines,48,100,2,least squares,60,2.07194,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",60,12.3599,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",60,1.43334,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, own",60,27.4339,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, own",60,26.4181,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, common",60,17.1525,130.93,47.1733,synthetic
 lines,48,100,4,least squares,60,0.818452,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",60,3.65141,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",60,0.501506,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, own",60,11.2129,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, common",60,12.7378,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, common",60,13.7833,130.93,47.1733,synthetic
 lines,48,100,8,least squares,60,0.656289,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",60,2.23383,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, common",60,0.351429,130.93,47.1733,synthetic
@@ -12713,12 +12713,12 @@ lines,48,100,2,least squares,63,2.99494,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",63,21.8887,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",63,0.82947,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, own",63,38.8235,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, common",63,27.4613,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, common",63,26.7232,130.93,47.1733,synthetic
 lines,48,100,4,least squares,63,0.194624,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",63,8.50839,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",63,0.668718,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, own",63,28.2414,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, common",63,24.4173,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, common",63,45.4944,130.93,47.1733,synthetic
 lines,48,100,8,least squares,63,0.150412,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",63,3.48733,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, common",63,0.147534,130.93,47.1733,synthetic
@@ -12747,7 +12747,7 @@ lines,48,100,1,"HDP-CPP, common",64,3.58949,130.93,47.1733,synthetic
 lines,48,100,2,least squares,64,5.24661,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",64,5.34616,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",64,4.78848,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, own",64,7.02323,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, own",64,7.62512,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, common",64,7.87423,130.93,47.1733,synthetic
 lines,48,100,4,least squares,64,0.307116,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",64,0.217665,130.93,47.1733,synthetic
@@ -12893,7 +12893,7 @@ lines,48,100,4,least squares,68,0.351633,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",68,0.423319,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",68,0.477108,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, own",68,5.6554,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, common",68,15.3894,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, common",68,13.0264,130.93,47.1733,synthetic
 lines,48,100,8,least squares,68,0.0866008,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",68,0.303108,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, common",68,0.0596549,130.93,47.1733,synthetic
@@ -13052,7 +13052,7 @@ lines,48,100,32,"HDP-CPP, common",72,4.51299,130.93,47.1733,synthetic
 lines,48,100,64,least squares,72,0.00754479,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, own",72,2.54277,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, common",72,0.14866,130.93,47.1733,synthetic
-lines,48,100,64,"HDP-CPP, own",72,14.9004,130.93,47.1733,synthetic
+lines,48,100,64,"HDP-CPP, own",72,13.8911,130.93,47.1733,synthetic
 lines,48,100,64,"HDP-CPP, common",72,11.8952,130.93,47.1733,synthetic
 lines,48,100,1,least squares,73,0.885078,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, own",73,0.885078,130.93,47.1733,synthetic
@@ -13137,7 +13137,7 @@ lines,48,100,2,"HDP-CPP, common",75,7.62571,130.93,47.1733,synthetic
 lines,48,100,4,least squares,75,9.92268,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",75,18.1516,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",75,8.44656,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, own",75,29.0449,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, own",75,28.7833,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, common",75,15.452,130.93,47.1733,synthetic
 lines,48,100,8,least squares,75,2.21457,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",75,5.96879,130.93,47.1733,synthetic
@@ -13172,7 +13172,7 @@ lines,48,100,2,"HDP-CPP, common",76,4.59711,130.93,47.1733,synthetic
 lines,48,100,4,least squares,76,0.395704,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",76,0.282005,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",76,0.504059,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, own",76,12.4962,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, own",76,18.0038,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, common",76,3.23418,130.93,47.1733,synthetic
 lines,48,100,8,least squares,76,0.283637,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",76,0.335894,130.93,47.1733,synthetic
@@ -13252,7 +13252,7 @@ lines,48,100,8,"HDP-CPP, common",78,3.11832,130.93,47.1733,synthetic
 lines,48,100,16,least squares,78,0.155188,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, own",78,1.32154,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, common",78,0.107114,130.93,47.1733,synthetic
-lines,48,100,16,"HDP-CPP, own",78,11.5964,130.93,47.1733,synthetic
+lines,48,100,16,"HDP-CPP, own",78,15.5294,130.93,47.1733,synthetic
 lines,48,100,16,"HDP-CPP, common",78,11.156,130.93,47.1733,synthetic
 lines,48,100,32,least squares,78,0.0975498,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, own",78,0.794141,130.93,47.1733,synthetic
@@ -13292,7 +13292,7 @@ lines,48,100,16,"HDP-CPP, common",79,4.03206,130.93,47.1733,synthetic
 lines,48,100,32,least squares,79,0.14557,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, own",79,5.40717,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, common",79,0.303952,130.93,47.1733,synthetic
-lines,48,100,32,"HDP-CPP, own",79,19.1539,130.93,47.1733,synthetic
+lines,48,100,32,"HDP-CPP, own",79,19.0616,130.93,47.1733,synthetic
 lines,48,100,32,"HDP-CPP, common",79,12.4094,130.93,47.1733,synthetic
 lines,48,100,64,least squares,79,0.0541195,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, own",79,3.59154,130.93,47.1733,synthetic
@@ -13347,7 +13347,7 @@ lines,48,100,2,"HDP-CPP, common",81,2.04852,130.93,47.1733,synthetic
 lines,48,100,4,least squares,81,1.09057,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",81,5.64124,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",81,0.475356,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, own",81,33.1623,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, own",81,13.7686,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, common",81,19.8747,130.93,47.1733,synthetic
 lines,48,100,8,least squares,81,0.389739,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",81,2.82349,130.93,47.1733,synthetic
@@ -13377,12 +13377,12 @@ lines,48,100,1,"HDP-CPP, common",82,7.62235,130.93,47.1733,synthetic
 lines,48,100,2,least squares,82,2.45653,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",82,0.262705,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",82,3.00376,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, own",82,42.608,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, common",82,39.9515,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, own",82,36.4025,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, common",82,39.8084,130.93,47.1733,synthetic
 lines,48,100,4,least squares,82,0.337429,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",82,0.407216,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",82,0.694573,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, own",82,21.9559,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, own",82,40.8951,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, common",82,13.4846,130.93,47.1733,synthetic
 lines,48,100,8,least squares,82,0.905316,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",82,0.230933,130.93,47.1733,synthetic
@@ -13437,7 +13437,7 @@ lines,48,100,32,"HDP-CPP, common",83,11.5033,130.93,47.1733,synthetic
 lines,48,100,64,least squares,83,0.016713,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, own",83,1.0324,130.93,47.1733,synthetic
 lines,48,100,64,"weighted mean, common",83,0.0731189,130.93,47.1733,synthetic
-lines,48,100,64,"HDP-CPP, own",83,12.8397,130.93,47.1733,synthetic
+lines,48,100,64,"HDP-CPP, own",83,12.2613,130.93,47.1733,synthetic
 lines,48,100,64,"HDP-CPP, common",83,5.36404,130.93,47.1733,synthetic
 lines,48,100,1,least squares,84,5.64811,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, own",84,5.64811,130.93,47.1733,synthetic
@@ -13497,7 +13497,7 @@ lines,48,100,8,"HDP-CPP, common",85,12.4357,130.93,47.1733,synthetic
 lines,48,100,16,least squares,85,0.194492,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, own",85,11.1021,130.93,47.1733,synthetic
 lines,48,100,16,"weighted mean, common",85,0.220178,130.93,47.1733,synthetic
-lines,48,100,16,"HDP-CPP, own",85,24.2197,130.93,47.1733,synthetic
+lines,48,100,16,"HDP-CPP, own",85,22.1567,130.93,47.1733,synthetic
 lines,48,100,16,"HDP-CPP, common",85,14.94,130.93,47.1733,synthetic
 lines,48,100,32,least squares,85,0.0668425,130.93,47.1733,synthetic
 lines,48,100,32,"weighted mean, own",85,5.29266,130.93,47.1733,synthetic
@@ -13512,12 +13512,12 @@ lines,48,100,64,"HDP-CPP, common",85,3.94343,130.93,47.1733,synthetic
 lines,48,100,1,least squares,86,7.40167,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, own",86,7.40167,130.93,47.1733,synthetic
 lines,48,100,1,"weighted mean, common",86,7.40167,130.93,47.1733,synthetic
-lines,48,100,1,"HDP-CPP, own",86,8.70264,130.93,47.1733,synthetic
+lines,48,100,1,"HDP-CPP, own",86,8.5771,130.93,47.1733,synthetic
 lines,48,100,1,"HDP-CPP, common",86,7.88763,130.93,47.1733,synthetic
 lines,48,100,2,least squares,86,0.850717,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, own",86,54.2744,130.93,47.1733,synthetic
 lines,48,100,2,"weighted mean, common",86,4.86293,130.93,47.1733,synthetic
-lines,48,100,2,"HDP-CPP, own",86,117.63,130.93,47.1733,synthetic
+lines,48,100,2,"HDP-CPP, own",86,116.259,130.93,47.1733,synthetic
 lines,48,100,2,"HDP-CPP, common",86,53.5343,130.93,47.1733,synthetic
 lines,48,100,4,least squares,86,0.532203,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",86,17.8859,130.93,47.1733,synthetic
@@ -13733,7 +13733,7 @@ lines,48,100,4,least squares,92,0.283852,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",92,0.32229,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",92,0.374935,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, own",92,10.9586,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, common",92,16.5113,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, common",92,44.6374,130.93,47.1733,synthetic
 lines,48,100,8,least squares,92,0.303663,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",92,0.386775,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, common",92,0.40212,130.93,47.1733,synthetic
@@ -13872,7 +13872,7 @@ lines,48,100,2,"HDP-CPP, common",96,22.8592,130.93,47.1733,synthetic
 lines,48,100,4,least squares,96,6.19354,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",96,11.2413,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",96,5.05272,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, own",96,11.5515,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, own",96,19.1092,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, common",96,12.7649,130.93,47.1733,synthetic
 lines,48,100,8,least squares,96,2.13463,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",96,4.89981,130.93,47.1733,synthetic
@@ -13907,7 +13907,7 @@ lines,48,100,2,"HDP-CPP, common",97,4.26859,130.93,47.1733,synthetic
 lines,48,100,4,least squares,97,0.527784,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, own",97,1.55877,130.93,47.1733,synthetic
 lines,48,100,4,"weighted mean, common",97,0.702757,130.93,47.1733,synthetic
-lines,48,100,4,"HDP-CPP, own",97,24.4249,130.93,47.1733,synthetic
+lines,48,100,4,"HDP-CPP, own",97,23.0943,130.93,47.1733,synthetic
 lines,48,100,4,"HDP-CPP, common",97,12.047,130.93,47.1733,synthetic
 lines,48,100,8,least squares,97,0.138555,130.93,47.1733,synthetic
 lines,48,100,8,"weighted mean, own",97,0.370152,130.93,47.1733,synthetic
@@ -14953,7 +14953,7 @@ leaves,48,0,2,least squares,27,0.895567,229.1,15.1256,synthetic
 leaves,48,0,2,"weighted mean, own",27,0.835386,229.1,15.1256,synthetic
 leaves,48,0,2,"weighted mean, common",27,0.901896,229.1,15.1256,synthetic
 leaves,48,0,2,"HDP-CPP, own",27,0.978104,229.1,15.1256,synthetic
-leaves,48,0,2,"HDP-CPP, common",27,0.966985,229.1,15.1256,synthetic
+leaves,48,0,2,"HDP-CPP, common",27,1.35476,229.1,15.1256,synthetic
 leaves,48,0,4,least squares,27,0.20493,229.1,15.1256,synthetic
 leaves,48,0,4,"weighted mean, own",27,0.171338,229.1,15.1256,synthetic
 leaves,48,0,4,"weighted mean, common",27,0.193144,229.1,15.1256,synthetic
@@ -15963,7 +15963,7 @@ leaves,48,0,1,least squares,56,0.974226,229.1,15.1256,synthetic
 leaves,48,0,1,"weighted mean, own",56,0.974226,229.1,15.1256,synthetic
 leaves,48,0,1,"weighted mean, common",56,0.974226,229.1,15.1256,synthetic
 leaves,48,0,1,"HDP-CPP, own",56,1.08693,229.1,15.1256,synthetic
-leaves,48,0,1,"HDP-CPP, common",56,27.1342,229.1,15.1256,synthetic
+leaves,48,0,1,"HDP-CPP, common",56,1.13659,229.1,15.1256,synthetic
 leaves,48,0,2,least squares,56,0.714112,229.1,15.1256,synthetic
 leaves,48,0,2,"weighted mean, own",56,0.564441,229.1,15.1256,synthetic
 leaves,48,0,2,"weighted mean, common",56,0.725988,229.1,15.1256,synthetic
@@ -17053,7 +17053,7 @@ leaves,48,0,2,least squares,87,1.42813,229.1,15.1256,synthetic
 leaves,48,0,2,"weighted mean, own",87,3.63899,229.1,15.1256,synthetic
 leaves,48,0,2,"weighted mean, common",87,1.54044,229.1,15.1256,synthetic
 leaves,48,0,2,"HDP-CPP, own",87,3.13451,229.1,15.1256,synthetic
-leaves,48,0,2,"HDP-CPP, common",87,1.66084,229.1,15.1256,synthetic
+leaves,48,0,2,"HDP-CPP, common",87,1.53303,229.1,15.1256,synthetic
 leaves,48,0,4,least squares,87,0.65769,229.1,15.1256,synthetic
 leaves,48,0,4,"weighted mean, own",87,1.41688,229.1,15.1256,synthetic
 leaves,48,0,4,"weighted mean, common",87,0.715124,229.1,15.1256,synthetic
@@ -18273,7 +18273,7 @@ leaves,48,100,1,least squares,22,38.8892,305,39.2255,synthetic
 leaves,48,100,1,"weighted mean, own",22,38.8892,305,39.2255,synthetic
 leaves,48,100,1,"weighted mean, common",22,38.8892,305,39.2255,synthetic
 leaves,48,100,1,"HDP-CPP, own",22,43.9579,305,39.2255,synthetic
-leaves,48,100,1,"HDP-CPP, common",22,39.836,305,39.2255,synthetic
+leaves,48,100,1,"HDP-CPP, common",22,42.2543,305,39.2255,synthetic
 leaves,48,100,2,least squares,22,4.0112,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, own",22,11.487,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, common",22,3.0707,305,39.2255,synthetic
@@ -18378,7 +18378,7 @@ leaves,48,100,1,least squares,25,3.28597,305,39.2255,synthetic
 leaves,48,100,1,"weighted mean, own",25,3.28597,305,39.2255,synthetic
 leaves,48,100,1,"weighted mean, common",25,3.28597,305,39.2255,synthetic
 leaves,48,100,1,"HDP-CPP, own",25,3.25629,305,39.2255,synthetic
-leaves,48,100,1,"HDP-CPP, common",25,3.5099,305,39.2255,synthetic
+leaves,48,100,1,"HDP-CPP, common",25,1.91368,305,39.2255,synthetic
 leaves,48,100,2,least squares,25,3.12748,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, own",25,3.1111,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, common",25,3.10505,305,39.2255,synthetic
@@ -18483,7 +18483,7 @@ leaves,48,100,1,least squares,28,1.45059,305,39.2255,synthetic
 leaves,48,100,1,"weighted mean, own",28,1.45059,305,39.2255,synthetic
 leaves,48,100,1,"weighted mean, common",28,1.45059,305,39.2255,synthetic
 leaves,48,100,1,"HDP-CPP, own",28,1.88458,305,39.2255,synthetic
-leaves,48,100,1,"HDP-CPP, common",28,1.83617,305,39.2255,synthetic
+leaves,48,100,1,"HDP-CPP, common",28,1.89887,305,39.2255,synthetic
 leaves,48,100,2,least squares,28,1.01236,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, own",28,1.77274,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, common",28,0.913851,305,39.2255,synthetic
@@ -19272,7 +19272,7 @@ leaves,48,100,8,"HDP-CPP, common",50,0.347744,305,39.2255,synthetic
 leaves,48,100,16,least squares,50,0.118726,305,39.2255,synthetic
 leaves,48,100,16,"weighted mean, own",50,0.190078,305,39.2255,synthetic
 leaves,48,100,16,"weighted mean, common",50,0.11759,305,39.2255,synthetic
-leaves,48,100,16,"HDP-CPP, own",50,1.47657,305,39.2255,synthetic
+leaves,48,100,16,"HDP-CPP, own",50,2.3843,305,39.2255,synthetic
 leaves,48,100,16,"HDP-CPP, common",50,1.22564,305,39.2255,synthetic
 leaves,48,100,32,least squares,50,0.0822639,305,39.2255,synthetic
 leaves,48,100,32,"weighted mean, own",50,0.235925,305,39.2255,synthetic
@@ -19713,7 +19713,7 @@ leaves,48,100,2,least squares,63,2.45815,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, own",63,10.1751,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, common",63,1.77537,305,39.2255,synthetic
 leaves,48,100,2,"HDP-CPP, own",63,60.5563,305,39.2255,synthetic
-leaves,48,100,2,"HDP-CPP, common",63,36.0813,305,39.2255,synthetic
+leaves,48,100,2,"HDP-CPP, common",63,14.7414,305,39.2255,synthetic
 leaves,48,100,4,least squares,63,1.1265,305,39.2255,synthetic
 leaves,48,100,4,"weighted mean, own",63,3.01327,305,39.2255,synthetic
 leaves,48,100,4,"weighted mean, common",63,0.953433,305,39.2255,synthetic
@@ -19823,7 +19823,7 @@ leaves,48,100,4,least squares,66,0.834585,305,39.2255,synthetic
 leaves,48,100,4,"weighted mean, own",66,1.12191,305,39.2255,synthetic
 leaves,48,100,4,"weighted mean, common",66,0.847855,305,39.2255,synthetic
 leaves,48,100,4,"HDP-CPP, own",66,2.1762,305,39.2255,synthetic
-leaves,48,100,4,"HDP-CPP, common",66,1.9082,305,39.2255,synthetic
+leaves,48,100,4,"HDP-CPP, common",66,1.89284,305,39.2255,synthetic
 leaves,48,100,8,least squares,66,0.342346,305,39.2255,synthetic
 leaves,48,100,8,"weighted mean, own",66,0.442383,305,39.2255,synthetic
 leaves,48,100,8,"weighted mean, common",66,0.317196,305,39.2255,synthetic
@@ -20237,7 +20237,7 @@ leaves,48,100,1,"HDP-CPP, common",78,63.5313,305,39.2255,synthetic
 leaves,48,100,2,least squares,78,7.24542,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, own",78,17.1062,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, common",78,5.73549,305,39.2255,synthetic
-leaves,48,100,2,"HDP-CPP, own",78,49.6837,305,39.2255,synthetic
+leaves,48,100,2,"HDP-CPP, own",78,50.1881,305,39.2255,synthetic
 leaves,48,100,2,"HDP-CPP, common",78,17.4344,305,39.2255,synthetic
 leaves,48,100,4,least squares,78,0.342544,305,39.2255,synthetic
 leaves,48,100,4,"weighted mean, own",78,2.81222,305,39.2255,synthetic
@@ -20382,7 +20382,7 @@ leaves,48,100,2,"HDP-CPP, common",82,1.19101,305,39.2255,synthetic
 leaves,48,100,4,least squares,82,0.454494,305,39.2255,synthetic
 leaves,48,100,4,"weighted mean, own",82,0.60506,305,39.2255,synthetic
 leaves,48,100,4,"weighted mean, common",82,0.427426,305,39.2255,synthetic
-leaves,48,100,4,"HDP-CPP, own",82,2.11984,305,39.2255,synthetic
+leaves,48,100,4,"HDP-CPP, own",82,3.4948,305,39.2255,synthetic
 leaves,48,100,4,"HDP-CPP, common",82,1.81514,305,39.2255,synthetic
 leaves,48,100,8,least squares,82,0.509709,305,39.2255,synthetic
 leaves,48,100,8,"weighted mean, own",82,0.675009,305,39.2255,synthetic
@@ -20622,7 +20622,7 @@ leaves,48,100,1,"HDP-CPP, common",89,2.45633,305,39.2255,synthetic
 leaves,48,100,2,least squares,89,1.09576,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, own",89,3.04353,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, common",89,0.917927,305,39.2255,synthetic
-leaves,48,100,2,"HDP-CPP, own",89,5.38882,305,39.2255,synthetic
+leaves,48,100,2,"HDP-CPP, own",89,6.36582,305,39.2255,synthetic
 leaves,48,100,2,"HDP-CPP, common",89,2.31077,305,39.2255,synthetic
 leaves,48,100,4,least squares,89,1.46431,305,39.2255,synthetic
 leaves,48,100,4,"weighted mean, own",89,2.74876,305,39.2255,synthetic
@@ -20932,7 +20932,7 @@ leaves,48,100,64,"HDP-CPP, common",97,1.00335,305,39.2255,synthetic
 leaves,48,100,1,least squares,98,4.21738,305,39.2255,synthetic
 leaves,48,100,1,"weighted mean, own",98,4.21738,305,39.2255,synthetic
 leaves,48,100,1,"weighted mean, common",98,4.21738,305,39.2255,synthetic
-leaves,48,100,1,"HDP-CPP, own",98,5.74813,305,39.2255,synthetic
+leaves,48,100,1,"HDP-CPP, own",98,5.74447,305,39.2255,synthetic
 leaves,48,100,1,"HDP-CPP, common",98,4.38869,305,39.2255,synthetic
 leaves,48,100,2,least squares,98,0.881977,305,39.2255,synthetic
 leaves,48,100,2,"weighted mean, own",98,0.849597,305,39.2255,synthetic

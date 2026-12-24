@@ -12,8 +12,10 @@ X = double(X);
 [R0, C0] = size(X);
 if isfield(opts, 'noise') && ischar(opts.noise) && strcmp(opts.noise, 'auto')
     e = hc_estimate_noise(X);
-    if e.a <= 0, e.a = 1e-3 * max(e.sigma_r, 1e-3); end
-    X = hc_denoise(X, model.bank, s, e.a, e.sigma_r);
+    if e.a > 0 || e.sigma_r > 0                          % otherwise no noise was found, and the image stays as it is
+        if e.a <= 0, e.a = 1e-3 * max(e.sigma_r, 1e-3); end
+        X = hc_denoise(X, model.bank, s, e.a, e.sigma_r);
+    end
 elseif isfield(opts, 'noise_law')
     X = hc_denoise(X, model.bank, s, opts.noise_law);
 elseif isfield(opts, 'noise_a') && opts.noise_a > 0

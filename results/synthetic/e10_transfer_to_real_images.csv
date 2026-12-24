@@ -43,40 +43,40 @@ Set5,img_001,2,bicubic,none,bicubic,37.0446,0.951497,real
 Set5,img_001,2,bicubic,none,ideal (DCT),37.7385,0.957762,real
 Set5,img_001,2,bicubic,"T91, bundled",LL path,38.3279,0.96376,real
 Set5,img_001,2,bicubic,"T91, bundled",full,38.407,0.964005,real
-Set5,img_001,2,bicubic,"T91, exact updates",LL path,38.3284,0.963766,real
-Set5,img_001,2,bicubic,"T91, exact updates",full,38.3901,0.964,real
+Set5,img_001,2,bicubic,"T91, exact updates",LL path,38.3279,0.96376,real
+Set5,img_001,2,bicubic,"T91, exact updates",full,38.3882,0.96398,real
 Set5,img_001,2,bicubic,synthetic,LL path,38.275,0.963407,real
 Set5,img_001,2,bicubic,synthetic,full,38.2758,0.963368,real
 Set5,img_002,2,bicubic,none,bicubic,36.7978,0.971929,real
 Set5,img_002,2,bicubic,none,ideal (DCT),38.2081,0.977157,real
 Set5,img_002,2,bicubic,"T91, bundled",LL path,39.1377,0.980576,real
 Set5,img_002,2,bicubic,"T91, bundled",full,39.5204,0.981911,real
-Set5,img_002,2,bicubic,"T91, exact updates",LL path,39.1371,0.980576,real
-Set5,img_002,2,bicubic,"T91, exact updates",full,39.6677,0.982248,real
+Set5,img_002,2,bicubic,"T91, exact updates",LL path,39.1377,0.980577,real
+Set5,img_002,2,bicubic,"T91, exact updates",full,39.6745,0.982262,real
 Set5,img_002,2,bicubic,synthetic,LL path,39.0514,0.980195,real
 Set5,img_002,2,bicubic,synthetic,full,39.2673,0.980273,real
 Set5,img_003,2,bicubic,none,bicubic,27.433,0.915242,real
 Set5,img_003,2,bicubic,none,ideal (DCT),28.3593,0.918545,real
 Set5,img_003,2,bicubic,"T91, bundled",LL path,29.1275,0.926995,real
 Set5,img_003,2,bicubic,"T91, bundled",full,30.2562,0.945648,real
-Set5,img_003,2,bicubic,"T91, exact updates",LL path,29.1276,0.927003,real
-Set5,img_003,2,bicubic,"T91, exact updates",full,30.2003,0.944963,real
+Set5,img_003,2,bicubic,"T91, exact updates",LL path,29.1274,0.926995,real
+Set5,img_003,2,bicubic,"T91, exact updates",full,30.1949,0.944775,real
 Set5,img_003,2,bicubic,synthetic,LL path,29.1037,0.927039,real
 Set5,img_003,2,bicubic,synthetic,full,29.8645,0.941191,real
 Set5,img_004,2,bicubic,none,bicubic,34.849,0.862138,real
 Set5,img_004,2,bicubic,none,ideal (DCT),35.1948,0.87045,real
 Set5,img_004,2,bicubic,"T91, bundled",LL path,35.5888,0.883785,real
 Set5,img_004,2,bicubic,"T91, bundled",full,35.6215,0.884319,real
-Set5,img_004,2,bicubic,"T91, exact updates",LL path,35.5894,0.883801,real
-Set5,img_004,2,bicubic,"T91, exact updates",full,35.6251,0.884274,real
+Set5,img_004,2,bicubic,"T91, exact updates",LL path,35.5889,0.883792,real
+Set5,img_004,2,bicubic,"T91, exact updates",full,35.6257,0.884313,real
 Set5,img_004,2,bicubic,synthetic,LL path,35.5806,0.883863,real
 Set5,img_004,2,bicubic,synthetic,full,35.5898,0.883939,real
 Set5,img_005,2,bicubic,none,bicubic,32.1365,0.947168,real
 Set5,img_005,2,bicubic,none,ideal (DCT),33.0563,0.951856,real
 Set5,img_005,2,bicubic,"T91, bundled",LL path,33.8528,0.959168,real
 Set5,img_005,2,bicubic,"T91, bundled",full,34.2148,0.962012,real
-Set5,img_005,2,bicubic,"T91, exact updates",LL path,33.8531,0.959179,real
-Set5,img_005,2,bicubic,"T91, exact updates",full,34.1787,0.961635,real
+Set5,img_005,2,bicubic,"T91, exact updates",LL path,33.8526,0.959167,real
+Set5,img_005,2,bicubic,"T91, exact updates",full,34.1735,0.961586,real
 Set5,img_005,2,bicubic,synthetic,LL path,33.7987,0.958588,real
 Set5,img_005,2,bicubic,synthetic,full,34.0368,0.960136,real
 Set5,img_001,3,ideal,none,bicubic,34.2558,0.907566,real
@@ -275,112 +275,112 @@ Set14,img_001,2,bicubic,none,bicubic,24.8567,0.697505,real
 Set14,img_001,2,bicubic,none,ideal (DCT),25.0614,0.718806,real
 Set14,img_001,2,bicubic,"T91, bundled",LL path,25.4778,0.758954,real
 Set14,img_001,2,bicubic,"T91, bundled",full,25.4821,0.759338,real
-Set14,img_001,2,bicubic,"T91, exact updates",LL path,25.4779,0.758964,real
-Set14,img_001,2,bicubic,"T91, exact updates",full,25.494,0.759772,real
+Set14,img_001,2,bicubic,"T91, exact updates",LL path,25.4779,0.758956,real
+Set14,img_001,2,bicubic,"T91, exact updates",full,25.4938,0.759737,real
 Set14,img_001,2,bicubic,synthetic,LL path,25.487,0.759978,real
 Set14,img_001,2,bicubic,synthetic,full,25.5003,0.760649,real
 Set14,img_002,2,bicubic,none,bicubic,27.9967,0.841024,real
 Set14,img_002,2,bicubic,none,ideal (DCT),27.8906,0.84565,real
 Set14,img_002,2,bicubic,"T91, bundled",LL path,28.502,0.870057,real
 Set14,img_002,2,bicubic,"T91, bundled",full,28.5412,0.871386,real
-Set14,img_002,2,bicubic,"T91, exact updates",LL path,28.5021,0.870065,real
-Set14,img_002,2,bicubic,"T91, exact updates",full,28.5274,0.871127,real
+Set14,img_002,2,bicubic,"T91, exact updates",LL path,28.5021,0.870061,real
+Set14,img_002,2,bicubic,"T91, exact updates",full,28.5255,0.871059,real
 Set14,img_002,2,bicubic,synthetic,LL path,28.5284,0.870723,real
 Set14,img_002,2,bicubic,synthetic,full,28.5832,0.872071,real
 Set14,img_003,2,bicubic,none,bicubic,26.5726,0.792828,real
 Set14,img_003,2,bicubic,none,ideal (DCT),26.9773,0.813714,real
 Set14,img_003,2,bicubic,"T91, bundled",LL path,27.4653,0.842112,real
 Set14,img_003,2,bicubic,"T91, bundled",full,27.5736,0.84433,real
-Set14,img_003,2,bicubic,"T91, exact updates",LL path,27.4653,0.842114,real
-Set14,img_003,2,bicubic,"T91, exact updates",full,27.5777,0.844524,real
+Set14,img_003,2,bicubic,"T91, exact updates",LL path,27.4653,0.842112,real
+Set14,img_003,2,bicubic,"T91, exact updates",full,27.5756,0.84449,real
 Set14,img_003,2,bicubic,synthetic,LL path,27.467,0.842591,real
 Set14,img_003,2,bicubic,synthetic,full,27.5658,0.844231,real
 Set14,img_004,2,bicubic,none,bicubic,29.1175,0.789021,real
 Set14,img_004,2,bicubic,none,ideal (DCT),29.6029,0.807886,real
 Set14,img_004,2,bicubic,"T91, bundled",LL path,30.3464,0.847027,real
 Set14,img_004,2,bicubic,"T91, bundled",full,30.5693,0.849248,real
-Set14,img_004,2,bicubic,"T91, exact updates",LL path,30.3465,0.847033,real
-Set14,img_004,2,bicubic,"T91, exact updates",full,30.5929,0.849183,real
+Set14,img_004,2,bicubic,"T91, exact updates",LL path,30.3463,0.847025,real
+Set14,img_004,2,bicubic,"T91, exact updates",full,30.5932,0.849216,real
 Set14,img_004,2,bicubic,synthetic,LL path,30.3447,0.84765,real
 Set14,img_004,2,bicubic,synthetic,full,30.4994,0.848926,real
 Set14,img_005,2,bicubic,none,bicubic,26.0141,0.84925,real
 Set14,img_005,2,bicubic,none,ideal (DCT),26.6983,0.865946,real
 Set14,img_005,2,bicubic,"T91, bundled",LL path,27.3926,0.890618,real
 Set14,img_005,2,bicubic,"T91, bundled",full,27.6056,0.896986,real
-Set14,img_005,2,bicubic,"T91, exact updates",LL path,27.3925,0.890616,real
-Set14,img_005,2,bicubic,"T91, exact updates",full,27.6044,0.896988,real
+Set14,img_005,2,bicubic,"T91, exact updates",LL path,27.3926,0.890619,real
+Set14,img_005,2,bicubic,"T91, exact updates",full,27.6021,0.896901,real
 Set14,img_005,2,bicubic,synthetic,LL path,27.3838,0.890856,real
 Set14,img_005,2,bicubic,synthetic,full,27.5817,0.896361,real
 Set14,img_006,2,bicubic,none,bicubic,34.8223,0.862062,real
 Set14,img_006,2,bicubic,none,ideal (DCT),35.1711,0.870433,real
 Set14,img_006,2,bicubic,"T91, bundled",LL path,35.5667,0.883852,real
 Set14,img_006,2,bicubic,"T91, bundled",full,35.6017,0.884352,real
-Set14,img_006,2,bicubic,"T91, exact updates",LL path,35.5672,0.883862,real
-Set14,img_006,2,bicubic,"T91, exact updates",full,35.6026,0.884306,real
+Set14,img_006,2,bicubic,"T91, exact updates",LL path,35.5668,0.883857,real
+Set14,img_006,2,bicubic,"T91, exact updates",full,35.6032,0.884312,real
 Set14,img_006,2,bicubic,synthetic,LL path,35.5591,0.883927,real
 Set14,img_006,2,bicubic,synthetic,full,35.5744,0.884141,real
 Set14,img_007,2,bicubic,none,bicubic,30.3595,0.898285,real
 Set14,img_007,2,bicubic,none,ideal (DCT),31.0905,0.908063,real
 Set14,img_007,2,bicubic,"T91, bundled",LL path,31.7759,0.922395,real
 Set14,img_007,2,bicubic,"T91, bundled",full,32.0989,0.925934,real
-Set14,img_007,2,bicubic,"T91, exact updates",LL path,31.7756,0.922392,real
-Set14,img_007,2,bicubic,"T91, exact updates",full,32.1281,0.926393,real
+Set14,img_007,2,bicubic,"T91, exact updates",LL path,31.7759,0.922395,real
+Set14,img_007,2,bicubic,"T91, exact updates",full,32.1297,0.926403,real
 Set14,img_007,2,bicubic,synthetic,LL path,31.7595,0.922392,real
 Set14,img_007,2,bicubic,synthetic,full,32.0145,0.925034,real
 Set14,img_008,2,bicubic,none,bicubic,34.133,0.95143,real
 Set14,img_008,2,bicubic,none,ideal (DCT),34.8823,0.954537,real
 Set14,img_008,2,bicubic,"T91, bundled",LL path,35.4199,0.959525,real
 Set14,img_008,2,bicubic,"T91, bundled",full,36.1675,0.963978,real
-Set14,img_008,2,bicubic,"T91, exact updates",LL path,35.4204,0.959534,real
-Set14,img_008,2,bicubic,"T91, exact updates",full,36.1218,0.963572,real
+Set14,img_008,2,bicubic,"T91, exact updates",LL path,35.4199,0.959529,real
+Set14,img_008,2,bicubic,"T91, exact updates",full,36.1192,0.963588,real
 Set14,img_008,2,bicubic,synthetic,LL path,35.3675,0.958953,real
 Set14,img_008,2,bicubic,synthetic,full,35.9334,0.962138,real
 Set14,img_009,2,bicubic,none,bicubic,34.6871,0.910855,real
 Set14,img_009,2,bicubic,none,ideal (DCT),35.4007,0.916668,real
 Set14,img_009,2,bicubic,"T91, bundled",LL path,36.0257,0.925705,real
 Set14,img_009,2,bicubic,"T91, bundled",full,36.1635,0.926458,real
-Set14,img_009,2,bicubic,"T91, exact updates",LL path,36.0259,0.925707,real
-Set14,img_009,2,bicubic,"T91, exact updates",full,36.2006,0.92649,real
+Set14,img_009,2,bicubic,"T91, exact updates",LL path,36.0257,0.925704,real
+Set14,img_009,2,bicubic,"T91, exact updates",full,36.1999,0.926531,real
 Set14,img_009,2,bicubic,synthetic,LL path,35.9962,0.925575,real
 Set14,img_009,2,bicubic,synthetic,full,36.0611,0.925538,real
 Set14,img_010,2,bicubic,none,bicubic,29.2431,0.845555,real
 Set14,img_010,2,bicubic,none,ideal (DCT),29.6457,0.854692,real
 Set14,img_010,2,bicubic,"T91, bundled",LL path,30.1212,0.873725,real
 Set14,img_010,2,bicubic,"T91, bundled",full,30.3757,0.87799,real
-Set14,img_010,2,bicubic,"T91, exact updates",LL path,30.1211,0.873727,real
-Set14,img_010,2,bicubic,"T91, exact updates",full,30.4022,0.87833,real
+Set14,img_010,2,bicubic,"T91, exact updates",LL path,30.1213,0.873729,real
+Set14,img_010,2,bicubic,"T91, exact updates",full,30.4012,0.878316,real
 Set14,img_010,2,bicubic,synthetic,LL path,30.1196,0.874021,real
 Set14,img_010,2,bicubic,synthetic,full,30.3055,0.876702,real
 Set14,img_011,2,bicubic,none,bicubic,32.9312,0.959806,real
 Set14,img_011,2,bicubic,none,ideal (DCT),33.8539,0.96133,real
 Set14,img_011,2,bicubic,"T91, bundled",LL path,34.6331,0.966273,real
 Set14,img_011,2,bicubic,"T91, bundled",full,35.3468,0.969788,real
-Set14,img_011,2,bicubic,"T91, exact updates",LL path,34.6333,0.966274,real
-Set14,img_011,2,bicubic,"T91, exact updates",full,35.3455,0.969836,real
+Set14,img_011,2,bicubic,"T91, exact updates",LL path,34.6334,0.966274,real
+Set14,img_011,2,bicubic,"T91, exact updates",full,35.3411,0.969798,real
 Set14,img_011,2,bicubic,synthetic,LL path,34.6047,0.966136,real
 Set14,img_011,2,bicubic,synthetic,full,35.166,0.967692,real
 Set14,img_012,2,bicubic,none,bicubic,34.9426,0.906948,real
 Set14,img_012,2,bicubic,none,ideal (DCT),35.4044,0.908667,real
 Set14,img_012,2,bicubic,"T91, bundled",LL path,35.7402,0.91458,real
 Set14,img_012,2,bicubic,"T91, bundled",full,36.2548,0.917349,real
-Set14,img_012,2,bicubic,"T91, exact updates",LL path,35.7403,0.914584,real
-Set14,img_012,2,bicubic,"T91, exact updates",full,36.2057,0.917232,real
+Set14,img_012,2,bicubic,"T91, exact updates",LL path,35.7402,0.914583,real
+Set14,img_012,2,bicubic,"T91, exact updates",full,36.2008,0.917221,real
 Set14,img_012,2,bicubic,synthetic,LL path,35.7057,0.914471,real
 Set14,img_012,2,bicubic,synthetic,full,36.0142,0.915802,real
 Set14,img_013,2,bicubic,none,bicubic,26.8717,0.944843,real
 Set14,img_013,2,bicubic,none,ideal (DCT),27.8204,0.935445,real
 Set14,img_013,2,bicubic,"T91, bundled",LL path,28.5039,0.949895,real
 Set14,img_013,2,bicubic,"T91, bundled",full,29.055,0.961275,real
-Set14,img_013,2,bicubic,"T91, exact updates",LL path,28.5038,0.9499,real
-Set14,img_013,2,bicubic,"T91, exact updates",full,29.3085,0.964139,real
+Set14,img_013,2,bicubic,"T91, exact updates",LL path,28.5039,0.949897,real
+Set14,img_013,2,bicubic,"T91, exact updates",full,29.31,0.964135,real
 Set14,img_013,2,bicubic,synthetic,LL path,28.5062,0.950148,real
 Set14,img_013,2,bicubic,synthetic,full,29.234,0.962116,real
 Set14,img_014,2,bicubic,none,bicubic,30.6299,0.908473,real
 Set14,img_014,2,bicubic,none,ideal (DCT),31.7743,0.92498,real
 Set14,img_014,2,bicubic,"T91, bundled",LL path,32.5826,0.937865,real
 Set14,img_014,2,bicubic,"T91, bundled",full,33.0876,0.940403,real
-Set14,img_014,2,bicubic,"T91, exact updates",LL path,32.5824,0.937867,real
-Set14,img_014,2,bicubic,"T91, exact updates",full,33.1552,0.94062,real
+Set14,img_014,2,bicubic,"T91, exact updates",LL path,32.5824,0.937865,real
+Set14,img_014,2,bicubic,"T91, exact updates",full,33.1539,0.940636,real
 Set14,img_014,2,bicubic,synthetic,LL path,32.5342,0.937524,real
 Set14,img_014,2,bicubic,synthetic,full,32.9705,0.938762,real
 Set14,img_001,3,ideal,none,bicubic,23.252,0.555811,real
@@ -1411,328 +1411,328 @@ B100,img_001,2,bicubic,none,bicubic,25.8126,0.724765,real
 B100,img_001,2,bicubic,none,ideal (DCT),26.0792,0.741632,real
 B100,img_001,2,bicubic,"T91, bundled",LL path,26.5392,0.778702,real
 B100,img_001,2,bicubic,"T91, bundled",full,26.7013,0.783597,real
-B100,img_001,2,bicubic,"T91, exact updates",LL path,26.5391,0.778704,real
-B100,img_001,2,bicubic,"T91, exact updates",full,26.7293,0.784222,real
+B100,img_001,2,bicubic,"T91, exact updates",LL path,26.5392,0.778706,real
+B100,img_001,2,bicubic,"T91, exact updates",full,26.7299,0.7842,real
 B100,img_001,2,bicubic,synthetic,LL path,26.5456,0.779759,real
 B100,img_001,2,bicubic,synthetic,full,26.6754,0.783284,real
 B100,img_002,2,bicubic,none,bicubic,30.549,0.884117,real
 B100,img_002,2,bicubic,none,ideal (DCT),30.9034,0.88876,real
 B100,img_002,2,bicubic,"T91, bundled",LL path,31.4317,0.905991,real
 B100,img_002,2,bicubic,"T91, bundled",full,31.6123,0.908625,real
-B100,img_002,2,bicubic,"T91, exact updates",LL path,31.4319,0.905997,real
-B100,img_002,2,bicubic,"T91, exact updates",full,31.5927,0.908292,real
+B100,img_002,2,bicubic,"T91, exact updates",LL path,31.4317,0.905992,real
+B100,img_002,2,bicubic,"T91, exact updates",full,31.592,0.908277,real
 B100,img_002,2,bicubic,synthetic,LL path,31.4362,0.906304,real
 B100,img_002,2,bicubic,synthetic,full,31.5854,0.908361,real
 B100,img_003,2,bicubic,none,bicubic,28.071,0.869579,real
 B100,img_003,2,bicubic,none,ideal (DCT),28.2364,0.870332,real
 B100,img_003,2,bicubic,"T91, bundled",LL path,28.7312,0.889838,real
 B100,img_003,2,bicubic,"T91, bundled",full,28.8283,0.892344,real
-B100,img_003,2,bicubic,"T91, exact updates",LL path,28.731,0.889836,real
-B100,img_003,2,bicubic,"T91, exact updates",full,28.8301,0.892547,real
+B100,img_003,2,bicubic,"T91, exact updates",LL path,28.7312,0.889839,real
+B100,img_003,2,bicubic,"T91, exact updates",full,28.8247,0.892455,real
 B100,img_003,2,bicubic,synthetic,LL path,28.747,0.890295,real
 B100,img_003,2,bicubic,synthetic,full,28.8196,0.892194,real
 B100,img_004,2,bicubic,none,bicubic,33.1679,0.92707,real
 B100,img_004,2,bicubic,none,ideal (DCT),33.6403,0.93443,real
 B100,img_004,2,bicubic,"T91, bundled",LL path,34.221,0.946394,real
 B100,img_004,2,bicubic,"T91, bundled",full,34.3504,0.947585,real
-B100,img_004,2,bicubic,"T91, exact updates",LL path,34.2212,0.946402,real
-B100,img_004,2,bicubic,"T91, exact updates",full,34.3899,0.947884,real
+B100,img_004,2,bicubic,"T91, exact updates",LL path,34.221,0.946396,real
+B100,img_004,2,bicubic,"T91, exact updates",full,34.3905,0.94789,real
 B100,img_004,2,bicubic,synthetic,LL path,34.2175,0.946312,real
 B100,img_004,2,bicubic,synthetic,full,34.3021,0.946629,real
 B100,img_005,2,bicubic,none,bicubic,28.7284,0.84308,real
 B100,img_005,2,bicubic,none,ideal (DCT),29.1402,0.860229,real
 B100,img_005,2,bicubic,"T91, bundled",LL path,29.6864,0.884943,real
 B100,img_005,2,bicubic,"T91, bundled",full,29.7151,0.885526,real
-B100,img_005,2,bicubic,"T91, exact updates",LL path,29.6869,0.884957,real
-B100,img_005,2,bicubic,"T91, exact updates",full,29.7127,0.885422,real
+B100,img_005,2,bicubic,"T91, exact updates",LL path,29.6866,0.884952,real
+B100,img_005,2,bicubic,"T91, exact updates",full,29.712,0.885401,real
 B100,img_005,2,bicubic,synthetic,LL path,29.6877,0.885207,real
 B100,img_005,2,bicubic,synthetic,full,29.7085,0.885477,real
 B100,img_006,2,bicubic,none,bicubic,35.2889,0.938816,real
 B100,img_006,2,bicubic,none,ideal (DCT),35.6718,0.941005,real
 B100,img_006,2,bicubic,"T91, bundled",LL path,36.2698,0.95015,real
 B100,img_006,2,bicubic,"T91, bundled",full,36.8676,0.95265,real
-B100,img_006,2,bicubic,"T91, exact updates",LL path,36.2699,0.95016,real
-B100,img_006,2,bicubic,"T91, exact updates",full,36.9547,0.952837,real
+B100,img_006,2,bicubic,"T91, exact updates",LL path,36.2699,0.950152,real
+B100,img_006,2,bicubic,"T91, exact updates",full,36.9495,0.952803,real
 B100,img_006,2,bicubic,synthetic,LL path,36.2637,0.950052,real
 B100,img_006,2,bicubic,synthetic,full,36.6965,0.950948,real
 B100,img_007,2,bicubic,none,bicubic,29.4334,0.883656,real
 B100,img_007,2,bicubic,none,ideal (DCT),30.1234,0.898464,real
 B100,img_007,2,bicubic,"T91, bundled",LL path,30.8009,0.918415,real
 B100,img_007,2,bicubic,"T91, bundled",full,30.902,0.919922,real
-B100,img_007,2,bicubic,"T91, exact updates",LL path,30.8008,0.918415,real
-B100,img_007,2,bicubic,"T91, exact updates",full,30.9022,0.920106,real
+B100,img_007,2,bicubic,"T91, exact updates",LL path,30.801,0.918418,real
+B100,img_007,2,bicubic,"T91, exact updates",full,30.9016,0.920097,real
 B100,img_007,2,bicubic,synthetic,LL path,30.7959,0.918512,real
 B100,img_007,2,bicubic,synthetic,full,30.881,0.91956,real
 B100,img_008,2,bicubic,none,bicubic,25.4651,0.781258,real
 B100,img_008,2,bicubic,none,ideal (DCT),25.8396,0.804255,real
 B100,img_008,2,bicubic,"T91, bundled",LL path,26.3633,0.840315,real
 B100,img_008,2,bicubic,"T91, bundled",full,26.374,0.840805,real
-B100,img_008,2,bicubic,"T91, exact updates",LL path,26.3632,0.840312,real
-B100,img_008,2,bicubic,"T91, exact updates",full,26.3893,0.84128,real
+B100,img_008,2,bicubic,"T91, exact updates",LL path,26.3633,0.840313,real
+B100,img_008,2,bicubic,"T91, exact updates",full,26.3914,0.841343,real
 B100,img_008,2,bicubic,synthetic,LL path,26.3708,0.840915,real
 B100,img_008,2,bicubic,synthetic,full,26.3958,0.841809,real
 B100,img_009,2,bicubic,none,bicubic,30.0965,0.886176,real
 B100,img_009,2,bicubic,none,ideal (DCT),30.61,0.896541,real
 B100,img_009,2,bicubic,"T91, bundled",LL path,31.2732,0.914432,real
 B100,img_009,2,bicubic,"T91, bundled",full,31.311,0.915079,real
-B100,img_009,2,bicubic,"T91, exact updates",LL path,31.2731,0.914434,real
-B100,img_009,2,bicubic,"T91, exact updates",full,31.315,0.915221,real
+B100,img_009,2,bicubic,"T91, exact updates",LL path,31.2733,0.914431,real
+B100,img_009,2,bicubic,"T91, exact updates",full,31.3124,0.915174,real
 B100,img_009,2,bicubic,synthetic,LL path,31.2715,0.914579,real
 B100,img_009,2,bicubic,synthetic,full,31.3111,0.915075,real
 B100,img_010,2,bicubic,none,bicubic,31.9923,0.89727,real
 B100,img_010,2,bicubic,none,ideal (DCT),32.4816,0.907088,real
 B100,img_010,2,bicubic,"T91, bundled",LL path,33.0892,0.922407,real
 B100,img_010,2,bicubic,"T91, bundled",full,33.1379,0.923284,real
-B100,img_010,2,bicubic,"T91, exact updates",LL path,33.0891,0.922405,real
-B100,img_010,2,bicubic,"T91, exact updates",full,33.1669,0.923589,real
+B100,img_010,2,bicubic,"T91, exact updates",LL path,33.0893,0.92241,real
+B100,img_010,2,bicubic,"T91, exact updates",full,33.1661,0.923595,real
 B100,img_010,2,bicubic,synthetic,LL path,33.0878,0.922493,real
 B100,img_010,2,bicubic,synthetic,full,33.1358,0.923037,real
 B100,img_011,2,bicubic,none,bicubic,26.249,0.828644,real
 B100,img_011,2,bicubic,none,ideal (DCT),26.6458,0.830283,real
 B100,img_011,2,bicubic,"T91, bundled",LL path,27.2434,0.856539,real
 B100,img_011,2,bicubic,"T91, bundled",full,27.6926,0.872067,real
-B100,img_011,2,bicubic,"T91, exact updates",LL path,27.2435,0.856557,real
-B100,img_011,2,bicubic,"T91, exact updates",full,27.7509,0.872759,real
+B100,img_011,2,bicubic,"T91, exact updates",LL path,27.2433,0.85654,real
+B100,img_011,2,bicubic,"T91, exact updates",full,27.7479,0.872656,real
 B100,img_011,2,bicubic,synthetic,LL path,27.2355,0.85706,real
 B100,img_011,2,bicubic,synthetic,full,27.5449,0.867875,real
 B100,img_012,2,bicubic,none,bicubic,31.0148,0.876863,real
 B100,img_012,2,bicubic,none,ideal (DCT),31.8046,0.893501,real
 B100,img_012,2,bicubic,"T91, bundled",LL path,32.5771,0.913025,real
 B100,img_012,2,bicubic,"T91, bundled",full,32.6032,0.913643,real
-B100,img_012,2,bicubic,"T91, exact updates",LL path,32.5772,0.913029,real
-B100,img_012,2,bicubic,"T91, exact updates",full,32.6473,0.914149,real
+B100,img_012,2,bicubic,"T91, exact updates",LL path,32.5772,0.913026,real
+B100,img_012,2,bicubic,"T91, exact updates",full,32.6488,0.914161,real
 B100,img_012,2,bicubic,synthetic,LL path,32.5709,0.913176,real
 B100,img_012,2,bicubic,synthetic,full,32.6147,0.914029,real
 B100,img_013,2,bicubic,none,bicubic,33.4817,0.919551,real
 B100,img_013,2,bicubic,none,ideal (DCT),34.1294,0.932058,real
 B100,img_013,2,bicubic,"T91, bundled",LL path,34.855,0.94489,real
 B100,img_013,2,bicubic,"T91, bundled",full,34.9266,0.945102,real
-B100,img_013,2,bicubic,"T91, exact updates",LL path,34.8544,0.94489,real
-B100,img_013,2,bicubic,"T91, exact updates",full,34.9368,0.945179,real
+B100,img_013,2,bicubic,"T91, exact updates",LL path,34.855,0.94489,real
+B100,img_013,2,bicubic,"T91, exact updates",full,34.9363,0.945163,real
 B100,img_013,2,bicubic,synthetic,LL path,34.8402,0.944729,real
 B100,img_013,2,bicubic,synthetic,full,34.8992,0.94477,real
 B100,img_014,2,bicubic,none,bicubic,31.1419,0.893145,real
 B100,img_014,2,bicubic,none,ideal (DCT),31.5583,0.898408,real
 B100,img_014,2,bicubic,"T91, bundled",LL path,32.1059,0.913262,real
 B100,img_014,2,bicubic,"T91, bundled",full,32.4345,0.917223,real
-B100,img_014,2,bicubic,"T91, exact updates",LL path,32.1058,0.913266,real
-B100,img_014,2,bicubic,"T91, exact updates",full,32.4842,0.917669,real
+B100,img_014,2,bicubic,"T91, exact updates",LL path,32.1058,0.913262,real
+B100,img_014,2,bicubic,"T91, exact updates",full,32.4785,0.917621,real
 B100,img_014,2,bicubic,synthetic,LL path,32.1071,0.913678,real
 B100,img_014,2,bicubic,synthetic,full,32.3387,0.91615,real
 B100,img_015,2,bicubic,none,bicubic,27.4955,0.822785,real
 B100,img_015,2,bicubic,none,ideal (DCT),27.8914,0.838882,real
 B100,img_015,2,bicubic,"T91, bundled",LL path,28.4798,0.867923,real
 B100,img_015,2,bicubic,"T91, bundled",full,28.5499,0.869554,real
-B100,img_015,2,bicubic,"T91, exact updates",LL path,28.4798,0.867931,real
-B100,img_015,2,bicubic,"T91, exact updates",full,28.5556,0.869778,real
+B100,img_015,2,bicubic,"T91, exact updates",LL path,28.4799,0.867928,real
+B100,img_015,2,bicubic,"T91, exact updates",full,28.5569,0.869784,real
 B100,img_015,2,bicubic,synthetic,LL path,28.4866,0.868481,real
 B100,img_015,2,bicubic,synthetic,full,28.5359,0.869714,real
 B100,img_016,2,bicubic,none,bicubic,28.0274,0.883892,real
 B100,img_016,2,bicubic,none,ideal (DCT),29.0652,0.900523,real
 B100,img_016,2,bicubic,"T91, bundled",LL path,29.9959,0.919912,real
 B100,img_016,2,bicubic,"T91, bundled",full,30.1929,0.924091,real
-B100,img_016,2,bicubic,"T91, exact updates",LL path,29.9959,0.919916,real
-B100,img_016,2,bicubic,"T91, exact updates",full,30.2054,0.92435,real
+B100,img_016,2,bicubic,"T91, exact updates",LL path,29.9959,0.919914,real
+B100,img_016,2,bicubic,"T91, exact updates",full,30.2025,0.924226,real
 B100,img_016,2,bicubic,synthetic,LL path,29.977,0.920009,real
 B100,img_016,2,bicubic,synthetic,full,30.173,0.923421,real
 B100,img_017,2,bicubic,none,bicubic,36.1512,0.933892,real
 B100,img_017,2,bicubic,none,ideal (DCT),36.5547,0.937729,real
 B100,img_017,2,bicubic,"T91, bundled",LL path,37.0744,0.945958,real
 B100,img_017,2,bicubic,"T91, bundled",full,37.4173,0.948182,real
-B100,img_017,2,bicubic,"T91, exact updates",LL path,37.0747,0.945964,real
-B100,img_017,2,bicubic,"T91, exact updates",full,37.4835,0.948483,real
+B100,img_017,2,bicubic,"T91, exact updates",LL path,37.0745,0.94596,real
+B100,img_017,2,bicubic,"T91, exact updates",full,37.478,0.948465,real
 B100,img_017,2,bicubic,synthetic,LL path,37.0653,0.945995,real
 B100,img_017,2,bicubic,synthetic,full,37.409,0.947776,real
 B100,img_018,2,bicubic,none,bicubic,35.138,0.938792,real
 B100,img_018,2,bicubic,none,ideal (DCT),35.4514,0.940778,real
 B100,img_018,2,bicubic,"T91, bundled",LL path,35.9872,0.949807,real
 B100,img_018,2,bicubic,"T91, bundled",full,36.2454,0.951485,real
-B100,img_018,2,bicubic,"T91, exact updates",LL path,35.9875,0.949811,real
-B100,img_018,2,bicubic,"T91, exact updates",full,36.2013,0.951498,real
+B100,img_018,2,bicubic,"T91, exact updates",LL path,35.9874,0.949809,real
+B100,img_018,2,bicubic,"T91, exact updates",full,36.2008,0.951523,real
 B100,img_018,2,bicubic,synthetic,LL path,35.9897,0.949871,real
 B100,img_018,2,bicubic,synthetic,full,36.1353,0.950797,real
 B100,img_019,2,bicubic,none,bicubic,27.1556,0.813811,real
 B100,img_019,2,bicubic,none,ideal (DCT),27.4104,0.818357,real
 B100,img_019,2,bicubic,"T91, bundled",LL path,27.884,0.844536,real
 B100,img_019,2,bicubic,"T91, bundled",full,28.2687,0.852622,real
-B100,img_019,2,bicubic,"T91, exact updates",LL path,27.8842,0.844549,real
-B100,img_019,2,bicubic,"T91, exact updates",full,28.2704,0.853205,real
+B100,img_019,2,bicubic,"T91, exact updates",LL path,27.884,0.844543,real
+B100,img_019,2,bicubic,"T91, exact updates",full,28.271,0.853239,real
 B100,img_019,2,bicubic,synthetic,LL path,27.8887,0.845203,real
 B100,img_019,2,bicubic,synthetic,full,28.1877,0.851358,real
 B100,img_020,2,bicubic,none,bicubic,27.7369,0.868527,real
 B100,img_020,2,bicubic,none,ideal (DCT),28.0949,0.873247,real
 B100,img_020,2,bicubic,"T91, bundled",LL path,28.625,0.892766,real
 B100,img_020,2,bicubic,"T91, bundled",full,28.7676,0.895034,real
-B100,img_020,2,bicubic,"T91, exact updates",LL path,28.625,0.892768,real
-B100,img_020,2,bicubic,"T91, exact updates",full,28.7878,0.895325,real
+B100,img_020,2,bicubic,"T91, exact updates",LL path,28.625,0.892766,real
+B100,img_020,2,bicubic,"T91, exact updates",full,28.7908,0.895383,real
 B100,img_020,2,bicubic,synthetic,LL path,28.6251,0.893095,real
 B100,img_020,2,bicubic,synthetic,full,28.7371,0.894735,real
 B100,img_021,2,bicubic,none,bicubic,24.4778,0.814767,real
 B100,img_021,2,bicubic,none,ideal (DCT),24.9768,0.828076,real
 B100,img_021,2,bicubic,"T91, bundled",LL path,25.5891,0.858841,real
 B100,img_021,2,bicubic,"T91, bundled",full,25.7435,0.864917,real
-B100,img_021,2,bicubic,"T91, exact updates",LL path,25.5891,0.858848,real
-B100,img_021,2,bicubic,"T91, exact updates",full,25.7568,0.865626,real
+B100,img_021,2,bicubic,"T91, exact updates",LL path,25.5892,0.858846,real
+B100,img_021,2,bicubic,"T91, exact updates",full,25.7559,0.865621,real
 B100,img_021,2,bicubic,synthetic,LL path,25.5911,0.859372,real
 B100,img_021,2,bicubic,synthetic,full,25.7343,0.864434,real
 B100,img_022,2,bicubic,none,bicubic,26.2125,0.789329,real
 B100,img_022,2,bicubic,none,ideal (DCT),26.6557,0.806834,real
 B100,img_022,2,bicubic,"T91, bundled",LL path,27.2744,0.839403,real
 B100,img_022,2,bicubic,"T91, bundled",full,27.347,0.842333,real
-B100,img_022,2,bicubic,"T91, exact updates",LL path,27.2745,0.8394,real
-B100,img_022,2,bicubic,"T91, exact updates",full,27.3956,0.843557,real
+B100,img_022,2,bicubic,"T91, exact updates",LL path,27.2745,0.839405,real
+B100,img_022,2,bicubic,"T91, exact updates",full,27.3967,0.84355,real
 B100,img_022,2,bicubic,synthetic,LL path,27.2751,0.840158,real
 B100,img_022,2,bicubic,synthetic,full,27.3786,0.843616,real
 B100,img_023,2,bicubic,none,bicubic,26.6635,0.717749,real
 B100,img_023,2,bicubic,none,ideal (DCT),26.854,0.733999,real
 B100,img_023,2,bicubic,"T91, bundled",LL path,27.2384,0.769333,real
 B100,img_023,2,bicubic,"T91, bundled",full,27.2577,0.770332,real
-B100,img_023,2,bicubic,"T91, exact updates",LL path,27.2385,0.769348,real
-B100,img_023,2,bicubic,"T91, exact updates",full,27.2626,0.770472,real
+B100,img_023,2,bicubic,"T91, exact updates",LL path,27.2384,0.769341,real
+B100,img_023,2,bicubic,"T91, exact updates",full,27.2622,0.770478,real
 B100,img_023,2,bicubic,synthetic,LL path,27.2481,0.770336,real
 B100,img_023,2,bicubic,synthetic,full,27.2683,0.771365,real
 B100,img_024,2,bicubic,none,bicubic,28.6774,0.886137,real
 B100,img_024,2,bicubic,none,ideal (DCT),29.0441,0.893974,real
 B100,img_024,2,bicubic,"T91, bundled",LL path,29.6135,0.911923,real
 B100,img_024,2,bicubic,"T91, bundled",full,29.8053,0.916235,real
-B100,img_024,2,bicubic,"T91, exact updates",LL path,29.6136,0.911923,real
-B100,img_024,2,bicubic,"T91, exact updates",full,29.8355,0.916617,real
+B100,img_024,2,bicubic,"T91, exact updates",LL path,29.6136,0.911924,real
+B100,img_024,2,bicubic,"T91, exact updates",full,29.8347,0.916599,real
 B100,img_024,2,bicubic,synthetic,LL path,29.6159,0.912098,real
 B100,img_024,2,bicubic,synthetic,full,29.7513,0.914402,real
 B100,img_025,2,bicubic,none,bicubic,30.365,0.913118,real
 B100,img_025,2,bicubic,none,ideal (DCT),31.1296,0.92382,real
 B100,img_025,2,bicubic,"T91, bundled",LL path,31.7594,0.935571,real
 B100,img_025,2,bicubic,"T91, bundled",full,32.0185,0.937797,real
-B100,img_025,2,bicubic,"T91, exact updates",LL path,31.7592,0.93557,real
-B100,img_025,2,bicubic,"T91, exact updates",full,32.0205,0.937901,real
+B100,img_025,2,bicubic,"T91, exact updates",LL path,31.7594,0.93557,real
+B100,img_025,2,bicubic,"T91, exact updates",full,32.0251,0.937902,real
 B100,img_025,2,bicubic,synthetic,LL path,31.7377,0.935333,real
 B100,img_025,2,bicubic,synthetic,full,31.9812,0.936905,real
 B100,img_026,2,bicubic,none,bicubic,29.9314,0.910228,real
 B100,img_026,2,bicubic,none,ideal (DCT),30.5161,0.917367,real
 B100,img_026,2,bicubic,"T91, bundled",LL path,31.1295,0.932243,real
 B100,img_026,2,bicubic,"T91, bundled",full,31.1786,0.933209,real
-B100,img_026,2,bicubic,"T91, exact updates",LL path,31.1293,0.932243,real
-B100,img_026,2,bicubic,"T91, exact updates",full,31.1965,0.933403,real
+B100,img_026,2,bicubic,"T91, exact updates",LL path,31.1294,0.932242,real
+B100,img_026,2,bicubic,"T91, exact updates",full,31.1946,0.933378,real
 B100,img_026,2,bicubic,synthetic,LL path,31.1257,0.932339,real
 B100,img_026,2,bicubic,synthetic,full,31.1861,0.933113,real
 B100,img_027,2,bicubic,none,bicubic,30.2414,0.853409,real
 B100,img_027,2,bicubic,none,ideal (DCT),30.7327,0.865009,real
 B100,img_027,2,bicubic,"T91, bundled",LL path,31.3048,0.885991,real
 B100,img_027,2,bicubic,"T91, bundled",full,31.4023,0.887918,real
-B100,img_027,2,bicubic,"T91, exact updates",LL path,31.3048,0.885995,real
-B100,img_027,2,bicubic,"T91, exact updates",full,31.4102,0.888069,real
+B100,img_027,2,bicubic,"T91, exact updates",LL path,31.3048,0.885992,real
+B100,img_027,2,bicubic,"T91, exact updates",full,31.4089,0.888027,real
 B100,img_027,2,bicubic,synthetic,LL path,31.2978,0.886177,real
 B100,img_027,2,bicubic,synthetic,full,31.3687,0.887545,real
 B100,img_028,2,bicubic,none,bicubic,32.5424,0.895264,real
 B100,img_028,2,bicubic,none,ideal (DCT),33.1214,0.906824,real
 B100,img_028,2,bicubic,"T91, bundled",LL path,33.7207,0.921719,real
 B100,img_028,2,bicubic,"T91, bundled",full,33.7395,0.922059,real
-B100,img_028,2,bicubic,"T91, exact updates",LL path,33.7208,0.921727,real
-B100,img_028,2,bicubic,"T91, exact updates",full,33.7518,0.922101,real
+B100,img_028,2,bicubic,"T91, exact updates",LL path,33.7206,0.921722,real
+B100,img_028,2,bicubic,"T91, exact updates",full,33.7519,0.922119,real
 B100,img_028,2,bicubic,synthetic,LL path,33.7198,0.921828,real
 B100,img_028,2,bicubic,synthetic,full,33.7383,0.92209,real
 B100,img_029,2,bicubic,none,bicubic,32.3444,0.925665,real
 B100,img_029,2,bicubic,none,ideal (DCT),32.829,0.921798,real
 B100,img_029,2,bicubic,"T91, bundled",LL path,33.4067,0.934418,real
 B100,img_029,2,bicubic,"T91, bundled",full,34.4261,0.940343,real
-B100,img_029,2,bicubic,"T91, exact updates",LL path,33.4073,0.934432,real
-B100,img_029,2,bicubic,"T91, exact updates",full,34.4378,0.94067,real
+B100,img_029,2,bicubic,"T91, exact updates",LL path,33.4068,0.934421,real
+B100,img_029,2,bicubic,"T91, exact updates",full,34.4215,0.9406,real
 B100,img_029,2,bicubic,synthetic,LL path,33.4106,0.934743,real
 B100,img_029,2,bicubic,synthetic,full,34.4583,0.94057,real
 B100,img_030,2,bicubic,none,bicubic,21.85,0.678856,real
 B100,img_030,2,bicubic,none,ideal (DCT),22.1024,0.69944,real
 B100,img_030,2,bicubic,"T91, bundled",LL path,22.5669,0.748652,real
 B100,img_030,2,bicubic,"T91, bundled",full,22.6002,0.750876,real
-B100,img_030,2,bicubic,"T91, exact updates",LL path,22.5669,0.748657,real
-B100,img_030,2,bicubic,"T91, exact updates",full,22.6083,0.751346,real
+B100,img_030,2,bicubic,"T91, exact updates",LL path,22.5669,0.748653,real
+B100,img_030,2,bicubic,"T91, exact updates",full,22.6085,0.751383,real
 B100,img_030,2,bicubic,synthetic,LL path,22.5752,0.749948,real
 B100,img_030,2,bicubic,synthetic,full,22.609,0.752136,real
 B100,img_031,2,bicubic,none,bicubic,32.7477,0.916623,real
 B100,img_031,2,bicubic,none,ideal (DCT),33.272,0.92498,real
 B100,img_031,2,bicubic,"T91, bundled",LL path,33.8142,0.936781,real
 B100,img_031,2,bicubic,"T91, bundled",full,33.8633,0.93725,real
-B100,img_031,2,bicubic,"T91, exact updates",LL path,33.8142,0.936785,real
-B100,img_031,2,bicubic,"T91, exact updates",full,33.9086,0.937647,real
+B100,img_031,2,bicubic,"T91, exact updates",LL path,33.8143,0.936786,real
+B100,img_031,2,bicubic,"T91, exact updates",full,33.9078,0.937637,real
 B100,img_031,2,bicubic,synthetic,LL path,33.8127,0.936874,real
 B100,img_031,2,bicubic,synthetic,full,33.8741,0.937278,real
 B100,img_032,2,bicubic,none,bicubic,23.1347,0.659276,real
 B100,img_032,2,bicubic,none,ideal (DCT),23.3987,0.689332,real
 B100,img_032,2,bicubic,"T91, bundled",LL path,23.8954,0.742903,real
 B100,img_032,2,bicubic,"T91, bundled",full,23.9034,0.743712,real
-B100,img_032,2,bicubic,"T91, exact updates",LL path,23.8955,0.742908,real
-B100,img_032,2,bicubic,"T91, exact updates",full,23.9022,0.743383,real
+B100,img_032,2,bicubic,"T91, exact updates",LL path,23.8954,0.742909,real
+B100,img_032,2,bicubic,"T91, exact updates",full,23.9015,0.743344,real
 B100,img_032,2,bicubic,synthetic,LL path,23.9063,0.744259,real
 B100,img_032,2,bicubic,synthetic,full,23.9186,0.745226,real
 B100,img_033,2,bicubic,none,bicubic,28.3192,0.84324,real
 B100,img_033,2,bicubic,none,ideal (DCT),28.9324,0.865201,real
 B100,img_033,2,bicubic,"T91, bundled",LL path,29.6004,0.891424,real
 B100,img_033,2,bicubic,"T91, bundled",full,29.667,0.89279,real
-B100,img_033,2,bicubic,"T91, exact updates",LL path,29.6004,0.891427,real
-B100,img_033,2,bicubic,"T91, exact updates",full,29.6587,0.892564,real
+B100,img_033,2,bicubic,"T91, exact updates",LL path,29.6005,0.891427,real
+B100,img_033,2,bicubic,"T91, exact updates",full,29.6549,0.8925,real
 B100,img_033,2,bicubic,synthetic,LL path,29.5948,0.891614,real
 B100,img_033,2,bicubic,synthetic,full,29.6487,0.892553,real
 B100,img_034,2,bicubic,none,bicubic,26.2652,0.844599,real
 B100,img_034,2,bicubic,none,ideal (DCT),26.5161,0.851344,real
 B100,img_034,2,bicubic,"T91, bundled",LL path,27.001,0.874223,real
 B100,img_034,2,bicubic,"T91, bundled",full,27.0668,0.876087,real
-B100,img_034,2,bicubic,"T91, exact updates",LL path,27.001,0.874221,real
-B100,img_034,2,bicubic,"T91, exact updates",full,27.1458,0.879178,real
+B100,img_034,2,bicubic,"T91, exact updates",LL path,27.001,0.874223,real
+B100,img_034,2,bicubic,"T91, exact updates",full,27.1504,0.879334,real
 B100,img_034,2,bicubic,synthetic,LL path,27.0083,0.874835,real
 B100,img_034,2,bicubic,synthetic,full,27.133,0.878927,real
 B100,img_035,2,bicubic,none,bicubic,35.5855,0.930976,real
 B100,img_035,2,bicubic,none,ideal (DCT),36.2902,0.933189,real
 B100,img_035,2,bicubic,"T91, bundled",LL path,36.8803,0.941001,real
 B100,img_035,2,bicubic,"T91, bundled",full,37.8508,0.944435,real
-B100,img_035,2,bicubic,"T91, exact updates",LL path,36.8804,0.941006,real
-B100,img_035,2,bicubic,"T91, exact updates",full,37.8098,0.944385,real
+B100,img_035,2,bicubic,"T91, exact updates",LL path,36.8804,0.941005,real
+B100,img_035,2,bicubic,"T91, exact updates",full,37.8046,0.944398,real
 B100,img_035,2,bicubic,synthetic,LL path,36.842,0.940859,real
 B100,img_035,2,bicubic,synthetic,full,37.5077,0.94225,real
 B100,img_036,2,bicubic,none,bicubic,29.2892,0.851725,real
 B100,img_036,2,bicubic,none,ideal (DCT),29.7628,0.862666,real
 B100,img_036,2,bicubic,"T91, bundled",LL path,30.3501,0.884702,real
 B100,img_036,2,bicubic,"T91, bundled",full,30.508,0.887986,real
-B100,img_036,2,bicubic,"T91, exact updates",LL path,30.3502,0.884707,real
-B100,img_036,2,bicubic,"T91, exact updates",full,30.5273,0.888548,real
+B100,img_036,2,bicubic,"T91, exact updates",LL path,30.3502,0.884709,real
+B100,img_036,2,bicubic,"T91, exact updates",full,30.5277,0.88855,real
 B100,img_036,2,bicubic,synthetic,LL path,30.3488,0.885025,real
 B100,img_036,2,bicubic,synthetic,full,30.4757,0.887612,real
 B100,img_037,2,bicubic,none,bicubic,29.3909,0.6598,real
 B100,img_037,2,bicubic,none,ideal (DCT),29.5282,0.677387,real
 B100,img_037,2,bicubic,"T91, bundled",LL path,29.8871,0.719864,real
 B100,img_037,2,bicubic,"T91, bundled",full,29.9216,0.720736,real
-B100,img_037,2,bicubic,"T91, exact updates",LL path,29.8873,0.719883,real
-B100,img_037,2,bicubic,"T91, exact updates",full,29.9161,0.720512,real
+B100,img_037,2,bicubic,"T91, exact updates",LL path,29.8872,0.719878,real
+B100,img_037,2,bicubic,"T91, exact updates",full,29.916,0.720534,real
 B100,img_037,2,bicubic,synthetic,LL path,29.8978,0.721306,real
 B100,img_037,2,bicubic,synthetic,full,29.931,0.722141,real
 B100,img_038,2,bicubic,none,bicubic,29.7571,0.81398,real
 B100,img_038,2,bicubic,none,ideal (DCT),29.9856,0.821751,real
 B100,img_038,2,bicubic,"T91, bundled",LL path,30.4456,0.846629,real
 B100,img_038,2,bicubic,"T91, bundled",full,30.6024,0.849691,real
-B100,img_038,2,bicubic,"T91, exact updates",LL path,30.446,0.846642,real
-B100,img_038,2,bicubic,"T91, exact updates",full,30.6261,0.850137,real
+B100,img_038,2,bicubic,"T91, exact updates",LL path,30.4459,0.846636,real
+B100,img_038,2,bicubic,"T91, exact updates",full,30.6264,0.85013,real
 B100,img_038,2,bicubic,synthetic,LL path,30.4522,0.84729,real
 B100,img_038,2,bicubic,synthetic,full,30.5746,0.84926,real
 B100,img_039,2,bicubic,none,bicubic,31.1859,0.878819,real
 B100,img_039,2,bicubic,none,ideal (DCT),31.8047,0.893426,real
 B100,img_039,2,bicubic,"T91, bundled",LL path,32.4428,0.91248,real
 B100,img_039,2,bicubic,"T91, bundled",full,32.648,0.914992,real
-B100,img_039,2,bicubic,"T91, exact updates",LL path,32.4426,0.912476,real
-B100,img_039,2,bicubic,"T91, exact updates",full,32.6937,0.915442,real
+B100,img_039,2,bicubic,"T91, exact updates",LL path,32.4428,0.912478,real
+B100,img_039,2,bicubic,"T91, exact updates",full,32.6927,0.915451,real
 B100,img_039,2,bicubic,synthetic,LL path,32.4345,0.912581,real
 B100,img_039,2,bicubic,synthetic,full,32.6189,0.914406,real
 B100,img_040,2,bicubic,none,bicubic,35.0588,0.962902,real
 B100,img_040,2,bicubic,none,ideal (DCT),36.1293,0.966063,real
 B100,img_040,2,bicubic,"T91, bundled",LL path,36.9699,0.970267,real
 B100,img_040,2,bicubic,"T91, bundled",full,38.591,0.976722,real
-B100,img_040,2,bicubic,"T91, exact updates",LL path,36.9698,0.970272,real
-B100,img_040,2,bicubic,"T91, exact updates",full,38.7137,0.977209,real
+B100,img_040,2,bicubic,"T91, exact updates",LL path,36.9698,0.970267,real
+B100,img_040,2,bicubic,"T91, exact updates",full,38.7174,0.977217,real
 B100,img_040,2,bicubic,synthetic,LL path,36.9114,0.969935,real
 B100,img_040,2,bicubic,synthetic,full,37.7937,0.973049,real
 B100,img_041,2,bicubic,none,bicubic,28.5883,0.833326,real
 B100,img_041,2,bicubic,none,ideal (DCT),28.9491,0.836989,real
 B100,img_041,2,bicubic,"T91, bundled",LL path,29.4903,0.859052,real
 B100,img_041,2,bicubic,"T91, bundled",full,29.8156,0.865943,real
-B100,img_041,2,bicubic,"T91, exact updates",LL path,29.4907,0.859071,real
-B100,img_041,2,bicubic,"T91, exact updates",full,29.8427,0.866295,real
+B100,img_041,2,bicubic,"T91, exact updates",LL path,29.4905,0.859058,real
+B100,img_041,2,bicubic,"T91, exact updates",full,29.8364,0.866172,real
 B100,img_041,2,bicubic,synthetic,LL path,29.4891,0.859589,real
 B100,img_041,2,bicubic,synthetic,full,29.8285,0.865374,real
 B100,img_042,2,bicubic,none,bicubic,27.3243,0.81049,real
@@ -1740,151 +1740,151 @@ B100,img_042,2,bicubic,none,ideal (DCT),27.577,0.817546,real
 B100,img_042,2,bicubic,"T91, bundled",LL path,28.059,0.844639,real
 B100,img_042,2,bicubic,"T91, bundled",full,28.2157,0.84931,real
 B100,img_042,2,bicubic,"T91, exact updates",LL path,28.0591,0.844645,real
-B100,img_042,2,bicubic,"T91, exact updates",full,28.2332,0.849838,real
+B100,img_042,2,bicubic,"T91, exact updates",full,28.2329,0.849868,real
 B100,img_042,2,bicubic,synthetic,LL path,28.0664,0.845322,real
 B100,img_042,2,bicubic,synthetic,full,28.2045,0.848971,real
 B100,img_043,2,bicubic,none,bicubic,28.519,0.838241,real
 B100,img_043,2,bicubic,none,ideal (DCT),28.7426,0.839627,real
 B100,img_043,2,bicubic,"T91, bundled",LL path,29.2797,0.862086,real
 B100,img_043,2,bicubic,"T91, bundled",full,29.478,0.866417,real
-B100,img_043,2,bicubic,"T91, exact updates",LL path,29.2796,0.862091,real
-B100,img_043,2,bicubic,"T91, exact updates",full,29.511,0.867205,real
+B100,img_043,2,bicubic,"T91, exact updates",LL path,29.2797,0.862094,real
+B100,img_043,2,bicubic,"T91, exact updates",full,29.5118,0.867247,real
 B100,img_043,2,bicubic,synthetic,LL path,29.2883,0.862727,real
 B100,img_043,2,bicubic,synthetic,full,29.4959,0.866545,real
 B100,img_044,2,bicubic,none,bicubic,29.7107,0.930664,real
 B100,img_044,2,bicubic,none,ideal (DCT),30.2351,0.933702,real
 B100,img_044,2,bicubic,"T91, bundled",LL path,30.8623,0.945967,real
 B100,img_044,2,bicubic,"T91, bundled",full,31.0933,0.948802,real
-B100,img_044,2,bicubic,"T91, exact updates",LL path,30.8625,0.945969,real
-B100,img_044,2,bicubic,"T91, exact updates",full,31.15,0.949204,real
+B100,img_044,2,bicubic,"T91, exact updates",LL path,30.8624,0.945967,real
+B100,img_044,2,bicubic,"T91, exact updates",full,31.1513,0.949228,real
 B100,img_044,2,bicubic,synthetic,LL path,30.8562,0.945819,real
 B100,img_044,2,bicubic,synthetic,full,31.0673,0.947462,real
 B100,img_045,2,bicubic,none,bicubic,26.5058,0.790602,real
 B100,img_045,2,bicubic,none,ideal (DCT),26.765,0.805674,real
 B100,img_045,2,bicubic,"T91, bundled",LL path,27.2355,0.836262,real
 B100,img_045,2,bicubic,"T91, bundled",full,27.2692,0.83793,real
-B100,img_045,2,bicubic,"T91, exact updates",LL path,27.2354,0.836262,real
-B100,img_045,2,bicubic,"T91, exact updates",full,27.2894,0.838745,real
+B100,img_045,2,bicubic,"T91, exact updates",LL path,27.2355,0.836264,real
+B100,img_045,2,bicubic,"T91, exact updates",full,27.2883,0.838661,real
 B100,img_045,2,bicubic,synthetic,LL path,27.2458,0.837057,real
 B100,img_045,2,bicubic,synthetic,full,27.3106,0.839456,real
 B100,img_046,2,bicubic,none,bicubic,36.0855,0.912117,real
 B100,img_046,2,bicubic,none,ideal (DCT),36.4023,0.915564,real
 B100,img_046,2,bicubic,"T91, bundled",LL path,36.8899,0.92602,real
 B100,img_046,2,bicubic,"T91, bundled",full,37.2634,0.929743,real
-B100,img_046,2,bicubic,"T91, exact updates",LL path,36.89,0.926022,real
-B100,img_046,2,bicubic,"T91, exact updates",full,37.2489,0.929823,real
+B100,img_046,2,bicubic,"T91, exact updates",LL path,36.8904,0.926027,real
+B100,img_046,2,bicubic,"T91, exact updates",full,37.246,0.929823,real
 B100,img_046,2,bicubic,synthetic,LL path,36.8902,0.92623,real
 B100,img_046,2,bicubic,synthetic,full,37.1341,0.928639,real
 B100,img_047,2,bicubic,none,bicubic,25.2178,0.782877,real
 B100,img_047,2,bicubic,none,ideal (DCT),25.6924,0.799291,real
 B100,img_047,2,bicubic,"T91, bundled",LL path,26.2783,0.833706,real
 B100,img_047,2,bicubic,"T91, bundled",full,26.394,0.837573,real
-B100,img_047,2,bicubic,"T91, exact updates",LL path,26.2783,0.833712,real
-B100,img_047,2,bicubic,"T91, exact updates",full,26.4297,0.838709,real
+B100,img_047,2,bicubic,"T91, exact updates",LL path,26.2782,0.833705,real
+B100,img_047,2,bicubic,"T91, exact updates",full,26.4292,0.838679,real
 B100,img_047,2,bicubic,synthetic,LL path,26.2834,0.834414,real
 B100,img_047,2,bicubic,synthetic,full,26.4039,0.838212,real
 B100,img_048,2,bicubic,none,bicubic,27.5691,0.805236,real
 B100,img_048,2,bicubic,none,ideal (DCT),27.9879,0.825645,real
 B100,img_048,2,bicubic,"T91, bundled",LL path,28.5243,0.85493,real
 B100,img_048,2,bicubic,"T91, bundled",full,28.5433,0.855444,real
-B100,img_048,2,bicubic,"T91, exact updates",LL path,28.5243,0.854936,real
-B100,img_048,2,bicubic,"T91, exact updates",full,28.5555,0.85563,real
+B100,img_048,2,bicubic,"T91, exact updates",LL path,28.5244,0.854932,real
+B100,img_048,2,bicubic,"T91, exact updates",full,28.5554,0.855639,real
 B100,img_048,2,bicubic,synthetic,LL path,28.5271,0.85539,real
 B100,img_048,2,bicubic,synthetic,full,28.5508,0.855805,real
 B100,img_049,2,bicubic,none,bicubic,28.8734,0.925751,real
 B100,img_049,2,bicubic,none,ideal (DCT),29.6727,0.928666,real
 B100,img_049,2,bicubic,"T91, bundled",LL path,30.4338,0.940212,real
 B100,img_049,2,bicubic,"T91, bundled",full,30.7069,0.944642,real
-B100,img_049,2,bicubic,"T91, exact updates",LL path,30.4339,0.940217,real
-B100,img_049,2,bicubic,"T91, exact updates",full,30.6838,0.944456,real
+B100,img_049,2,bicubic,"T91, exact updates",LL path,30.4338,0.940214,real
+B100,img_049,2,bicubic,"T91, exact updates",full,30.6764,0.944367,real
 B100,img_049,2,bicubic,synthetic,LL path,30.4189,0.940384,real
 B100,img_049,2,bicubic,synthetic,full,30.6718,0.943732,real
 B100,img_050,2,bicubic,none,bicubic,34.0652,0.90027,real
 B100,img_050,2,bicubic,none,ideal (DCT),34.3984,0.905837,real
 B100,img_050,2,bicubic,"T91, bundled",LL path,34.9087,0.918688,real
 B100,img_050,2,bicubic,"T91, bundled",full,35.0499,0.92042,real
-B100,img_050,2,bicubic,"T91, exact updates",LL path,34.9087,0.918689,real
-B100,img_050,2,bicubic,"T91, exact updates",full,35.0764,0.920609,real
+B100,img_050,2,bicubic,"T91, exact updates",LL path,34.9086,0.918687,real
+B100,img_050,2,bicubic,"T91, exact updates",full,35.0762,0.920609,real
 B100,img_050,2,bicubic,synthetic,LL path,34.9078,0.918792,real
 B100,img_050,2,bicubic,synthetic,full,35.0188,0.920102,real
 B100,img_051,2,bicubic,none,bicubic,27.007,0.766699,real
 B100,img_051,2,bicubic,none,ideal (DCT),27.2609,0.78099,real
 B100,img_051,2,bicubic,"T91, bundled",LL path,27.7204,0.813855,real
 B100,img_051,2,bicubic,"T91, bundled",full,27.7694,0.81564,real
-B100,img_051,2,bicubic,"T91, exact updates",LL path,27.7206,0.813861,real
-B100,img_051,2,bicubic,"T91, exact updates",full,27.7891,0.816264,real
+B100,img_051,2,bicubic,"T91, exact updates",LL path,27.7205,0.813858,real
+B100,img_051,2,bicubic,"T91, exact updates",full,27.791,0.816242,real
 B100,img_051,2,bicubic,synthetic,LL path,27.7289,0.814716,real
 B100,img_051,2,bicubic,synthetic,full,27.7826,0.816413,real
 B100,img_052,2,bicubic,none,bicubic,25.2072,0.828577,real
 B100,img_052,2,bicubic,none,ideal (DCT),25.8531,0.842367,real
 B100,img_052,2,bicubic,"T91, bundled",LL path,26.5181,0.871172,real
 B100,img_052,2,bicubic,"T91, bundled",full,26.6812,0.873712,real
-B100,img_052,2,bicubic,"T91, exact updates",LL path,26.5181,0.87118,real
-B100,img_052,2,bicubic,"T91, exact updates",full,26.6934,0.873847,real
+B100,img_052,2,bicubic,"T91, exact updates",LL path,26.5181,0.871176,real
+B100,img_052,2,bicubic,"T91, exact updates",full,26.696,0.873867,real
 B100,img_052,2,bicubic,synthetic,LL path,26.5151,0.871698,real
 B100,img_052,2,bicubic,synthetic,full,26.6327,0.873013,real
 B100,img_053,2,bicubic,none,bicubic,34.1277,0.901058,real
 B100,img_053,2,bicubic,none,ideal (DCT),34.3221,0.903786,real
 B100,img_053,2,bicubic,"T91, bundled",LL path,34.8385,0.917883,real
 B100,img_053,2,bicubic,"T91, bundled",full,34.9003,0.918947,real
-B100,img_053,2,bicubic,"T91, exact updates",LL path,34.8384,0.917881,real
-B100,img_053,2,bicubic,"T91, exact updates",full,34.9374,0.91912,real
+B100,img_053,2,bicubic,"T91, exact updates",LL path,34.8384,0.917883,real
+B100,img_053,2,bicubic,"T91, exact updates",full,34.9394,0.919111,real
 B100,img_053,2,bicubic,synthetic,LL path,34.8479,0.918118,real
 B100,img_053,2,bicubic,synthetic,full,34.9403,0.919108,real
 B100,img_054,2,bicubic,none,bicubic,34.7635,0.878317,real
 B100,img_054,2,bicubic,none,ideal (DCT),35.0131,0.885676,real
 B100,img_054,2,bicubic,"T91, bundled",LL path,35.468,0.900486,real
 B100,img_054,2,bicubic,"T91, bundled",full,35.5367,0.901367,real
-B100,img_054,2,bicubic,"T91, exact updates",LL path,35.4683,0.900497,real
-B100,img_054,2,bicubic,"T91, exact updates",full,35.5156,0.901135,real
+B100,img_054,2,bicubic,"T91, exact updates",LL path,35.4681,0.900488,real
+B100,img_054,2,bicubic,"T91, exact updates",full,35.5127,0.901103,real
 B100,img_054,2,bicubic,synthetic,LL path,35.4724,0.900693,real
 B100,img_054,2,bicubic,synthetic,full,35.4969,0.901017,real
 B100,img_055,2,bicubic,none,bicubic,30.0313,0.875474,real
 B100,img_055,2,bicubic,none,ideal (DCT),30.6882,0.886713,real
 B100,img_055,2,bicubic,"T91, bundled",LL path,31.345,0.905333,real
 B100,img_055,2,bicubic,"T91, bundled",full,31.6325,0.910414,real
-B100,img_055,2,bicubic,"T91, exact updates",LL path,31.3452,0.905345,real
-B100,img_055,2,bicubic,"T91, exact updates",full,31.6609,0.910884,real
+B100,img_055,2,bicubic,"T91, exact updates",LL path,31.3451,0.905338,real
+B100,img_055,2,bicubic,"T91, exact updates",full,31.6632,0.910922,real
 B100,img_055,2,bicubic,synthetic,LL path,31.3377,0.905501,real
 B100,img_055,2,bicubic,synthetic,full,31.5789,0.909256,real
 B100,img_056,2,bicubic,none,bicubic,27.5668,0.821571,real
 B100,img_056,2,bicubic,none,ideal (DCT),28.0595,0.834892,real
 B100,img_056,2,bicubic,"T91, bundled",LL path,28.6356,0.861761,real
 B100,img_056,2,bicubic,"T91, bundled",full,28.9186,0.86778,real
-B100,img_056,2,bicubic,"T91, exact updates",LL path,28.6356,0.861759,real
-B100,img_056,2,bicubic,"T91, exact updates",full,28.9767,0.86912,real
+B100,img_056,2,bicubic,"T91, exact updates",LL path,28.6357,0.861766,real
+B100,img_056,2,bicubic,"T91, exact updates",full,28.9751,0.86907,real
 B100,img_056,2,bicubic,synthetic,LL path,28.6343,0.862234,real
 B100,img_056,2,bicubic,synthetic,full,28.8397,0.866955,real
 B100,img_057,2,bicubic,none,bicubic,23.1998,0.629833,real
 B100,img_057,2,bicubic,none,ideal (DCT),23.3858,0.657063,real
 B100,img_057,2,bicubic,"T91, bundled",LL path,23.8121,0.710664,real
 B100,img_057,2,bicubic,"T91, bundled",full,23.8289,0.711636,real
-B100,img_057,2,bicubic,"T91, exact updates",LL path,23.8121,0.710663,real
-B100,img_057,2,bicubic,"T91, exact updates",full,23.8336,0.71191,real
+B100,img_057,2,bicubic,"T91, exact updates",LL path,23.8121,0.710666,real
+B100,img_057,2,bicubic,"T91, exact updates",full,23.8341,0.711906,real
 B100,img_057,2,bicubic,synthetic,LL path,23.8247,0.712288,real
 B100,img_057,2,bicubic,synthetic,full,23.8349,0.712817,real
 B100,img_058,2,bicubic,none,bicubic,29.3986,0.824781,real
 B100,img_058,2,bicubic,none,ideal (DCT),29.6898,0.836252,real
 B100,img_058,2,bicubic,"T91, bundled",LL path,30.1529,0.861364,real
 B100,img_058,2,bicubic,"T91, bundled",full,30.2148,0.863455,real
-B100,img_058,2,bicubic,"T91, exact updates",LL path,30.153,0.86137,real
-B100,img_058,2,bicubic,"T91, exact updates",full,30.2159,0.863445,real
+B100,img_058,2,bicubic,"T91, exact updates",LL path,30.153,0.861371,real
+B100,img_058,2,bicubic,"T91, exact updates",full,30.2157,0.863452,real
 B100,img_058,2,bicubic,synthetic,LL path,30.1595,0.861964,real
 B100,img_058,2,bicubic,synthetic,full,30.2198,0.863828,real
 B100,img_059,2,bicubic,none,bicubic,34.1633,0.875138,real
 B100,img_059,2,bicubic,none,ideal (DCT),34.3751,0.883041,real
 B100,img_059,2,bicubic,"T91, bundled",LL path,34.8261,0.898853,real
 B100,img_059,2,bicubic,"T91, bundled",full,34.8654,0.899345,real
-B100,img_059,2,bicubic,"T91, exact updates",LL path,34.8263,0.898856,real
-B100,img_059,2,bicubic,"T91, exact updates",full,34.8607,0.899283,real
+B100,img_059,2,bicubic,"T91, exact updates",LL path,34.8263,0.898859,real
+B100,img_059,2,bicubic,"T91, exact updates",full,34.861,0.899295,real
 B100,img_059,2,bicubic,synthetic,LL path,34.8341,0.899182,real
 B100,img_059,2,bicubic,synthetic,full,34.8504,0.899437,real
 B100,img_060,2,bicubic,none,bicubic,32.2617,0.852802,real
 B100,img_060,2,bicubic,none,ideal (DCT),32.5153,0.859028,real
 B100,img_060,2,bicubic,"T91, bundled",LL path,32.9727,0.877199,real
 B100,img_060,2,bicubic,"T91, bundled",full,33.3726,0.882895,real
-B100,img_060,2,bicubic,"T91, exact updates",LL path,32.9727,0.877207,real
-B100,img_060,2,bicubic,"T91, exact updates",full,33.3795,0.882884,real
+B100,img_060,2,bicubic,"T91, exact updates",LL path,32.9726,0.877201,real
+B100,img_060,2,bicubic,"T91, exact updates",full,33.3834,0.882974,real
 B100,img_060,2,bicubic,synthetic,LL path,32.9717,0.877629,real
 B100,img_060,2,bicubic,synthetic,full,33.2657,0.881474,real
 B100,img_061,2,bicubic,none,bicubic,33.583,0.875104,real
@@ -1892,79 +1892,79 @@ B100,img_061,2,bicubic,none,ideal (DCT),33.8472,0.88194,real
 B100,img_061,2,bicubic,"T91, bundled",LL path,34.2646,0.895955,real
 B100,img_061,2,bicubic,"T91, bundled",full,34.3906,0.898025,real
 B100,img_061,2,bicubic,"T91, exact updates",LL path,34.2646,0.895956,real
-B100,img_061,2,bicubic,"T91, exact updates",full,34.4016,0.898272,real
+B100,img_061,2,bicubic,"T91, exact updates",full,34.4009,0.898281,real
 B100,img_061,2,bicubic,synthetic,LL path,34.2718,0.8963,real
 B100,img_061,2,bicubic,synthetic,full,34.3782,0.898127,real
 B100,img_062,2,bicubic,none,bicubic,30.7691,0.868286,real
 B100,img_062,2,bicubic,none,ideal (DCT),31.1259,0.873112,real
 B100,img_062,2,bicubic,"T91, bundled",LL path,31.6866,0.892037,real
 B100,img_062,2,bicubic,"T91, bundled",full,31.8089,0.893894,real
-B100,img_062,2,bicubic,"T91, exact updates",LL path,31.6865,0.892032,real
-B100,img_062,2,bicubic,"T91, exact updates",full,31.823,0.894189,real
+B100,img_062,2,bicubic,"T91, exact updates",LL path,31.6866,0.892039,real
+B100,img_062,2,bicubic,"T91, exact updates",full,31.8261,0.894172,real
 B100,img_062,2,bicubic,synthetic,LL path,31.6904,0.892457,real
 B100,img_062,2,bicubic,synthetic,full,31.7695,0.893878,real
 B100,img_063,2,bicubic,none,bicubic,34.4978,0.966013,real
 B100,img_063,2,bicubic,none,ideal (DCT),35.9412,0.968233,real
 B100,img_063,2,bicubic,"T91, bundled",LL path,36.9296,0.973092,real
 B100,img_063,2,bicubic,"T91, bundled",full,37.6709,0.974859,real
-B100,img_063,2,bicubic,"T91, exact updates",LL path,36.929,0.973092,real
-B100,img_063,2,bicubic,"T91, exact updates",full,37.5425,0.974813,real
+B100,img_063,2,bicubic,"T91, exact updates",LL path,36.9293,0.973092,real
+B100,img_063,2,bicubic,"T91, exact updates",full,37.5336,0.974792,real
 B100,img_063,2,bicubic,synthetic,LL path,36.8503,0.972845,real
 B100,img_063,2,bicubic,synthetic,full,37.3218,0.973598,real
 B100,img_064,2,bicubic,none,bicubic,26.9733,0.839577,real
 B100,img_064,2,bicubic,none,ideal (DCT),27.3817,0.859084,real
 B100,img_064,2,bicubic,"T91, bundled",LL path,27.9278,0.884607,real
 B100,img_064,2,bicubic,"T91, bundled",full,27.958,0.885149,real
-B100,img_064,2,bicubic,"T91, exact updates",LL path,27.9279,0.884609,real
-B100,img_064,2,bicubic,"T91, exact updates",full,27.9693,0.885352,real
+B100,img_064,2,bicubic,"T91, exact updates",LL path,27.9279,0.88461,real
+B100,img_064,2,bicubic,"T91, exact updates",full,27.9698,0.885357,real
 B100,img_064,2,bicubic,synthetic,LL path,27.9325,0.88492,real
 B100,img_064,2,bicubic,synthetic,full,27.9554,0.885152,real
 B100,img_065,2,bicubic,none,bicubic,28.1023,0.774657,real
 B100,img_065,2,bicubic,none,ideal (DCT),28.4656,0.79192,real
 B100,img_065,2,bicubic,"T91, bundled",LL path,28.9708,0.823156,real
 B100,img_065,2,bicubic,"T91, bundled",full,29.1596,0.826519,real
-B100,img_065,2,bicubic,"T91, exact updates",LL path,28.9708,0.823159,real
-B100,img_065,2,bicubic,"T91, exact updates",full,29.1983,0.827097,real
+B100,img_065,2,bicubic,"T91, exact updates",LL path,28.9708,0.823162,real
+B100,img_065,2,bicubic,"T91, exact updates",full,29.1956,0.82702,real
 B100,img_065,2,bicubic,synthetic,LL path,28.9732,0.82384,real
 B100,img_065,2,bicubic,synthetic,full,29.1196,0.826134,real
 B100,img_066,2,bicubic,none,bicubic,30.781,0.886702,real
 B100,img_066,2,bicubic,none,ideal (DCT),31.3468,0.896829,real
 B100,img_066,2,bicubic,"T91, bundled",LL path,32.0212,0.914656,real
 B100,img_066,2,bicubic,"T91, bundled",full,32.1386,0.916185,real
-B100,img_066,2,bicubic,"T91, exact updates",LL path,32.0214,0.914662,real
-B100,img_066,2,bicubic,"T91, exact updates",full,32.162,0.916464,real
+B100,img_066,2,bicubic,"T91, exact updates",LL path,32.0212,0.914656,real
+B100,img_066,2,bicubic,"T91, exact updates",full,32.1641,0.91648,real
 B100,img_066,2,bicubic,synthetic,LL path,32.0114,0.914697,real
 B100,img_066,2,bicubic,synthetic,full,32.0977,0.915658,real
 B100,img_067,2,bicubic,none,bicubic,39.5884,0.983014,real
 B100,img_067,2,bicubic,none,ideal (DCT),40.2973,0.982437,real
 B100,img_067,2,bicubic,"T91, bundled",LL path,40.9618,0.983578,real
 B100,img_067,2,bicubic,"T91, bundled",full,42.1534,0.985932,real
-B100,img_067,2,bicubic,"T91, exact updates",LL path,40.9622,0.983581,real
-B100,img_067,2,bicubic,"T91, exact updates",full,42.0742,0.985791,real
+B100,img_067,2,bicubic,"T91, exact updates",LL path,40.9618,0.983579,real
+B100,img_067,2,bicubic,"T91, exact updates",full,42.0917,0.985833,real
 B100,img_067,2,bicubic,synthetic,LL path,40.9231,0.98345,real
 B100,img_067,2,bicubic,synthetic,full,41.917,0.985126,real
 B100,img_068,2,bicubic,none,bicubic,23.6762,0.771689,real
 B100,img_068,2,bicubic,none,ideal (DCT),24.079,0.793649,real
 B100,img_068,2,bicubic,"T91, bundled",LL path,24.6545,0.829267,real
 B100,img_068,2,bicubic,"T91, bundled",full,24.7749,0.832709,real
-B100,img_068,2,bicubic,"T91, exact updates",LL path,24.6546,0.829276,real
-B100,img_068,2,bicubic,"T91, exact updates",full,24.7914,0.833131,real
+B100,img_068,2,bicubic,"T91, exact updates",LL path,24.6546,0.82927,real
+B100,img_068,2,bicubic,"T91, exact updates",full,24.7917,0.833162,real
 B100,img_068,2,bicubic,synthetic,LL path,24.6609,0.829998,real
 B100,img_068,2,bicubic,synthetic,full,24.752,0.832362,real
 B100,img_069,2,bicubic,none,bicubic,24.6773,0.781039,real
 B100,img_069,2,bicubic,none,ideal (DCT),24.9652,0.793718,real
 B100,img_069,2,bicubic,"T91, bundled",LL path,25.4134,0.828258,real
 B100,img_069,2,bicubic,"T91, bundled",full,25.4746,0.83087,real
-B100,img_069,2,bicubic,"T91, exact updates",LL path,25.4134,0.828258,real
-B100,img_069,2,bicubic,"T91, exact updates",full,25.4876,0.831182,real
+B100,img_069,2,bicubic,"T91, exact updates",LL path,25.4134,0.828266,real
+B100,img_069,2,bicubic,"T91, exact updates",full,25.4896,0.831233,real
 B100,img_069,2,bicubic,synthetic,LL path,25.4213,0.829126,real
 B100,img_069,2,bicubic,synthetic,full,25.4842,0.83163,real
 B100,img_070,2,bicubic,none,bicubic,30.8877,0.900987,real
 B100,img_070,2,bicubic,none,ideal (DCT),31.6198,0.908853,real
 B100,img_070,2,bicubic,"T91, bundled",LL path,32.2997,0.923786,real
 B100,img_070,2,bicubic,"T91, bundled",full,32.6093,0.926832,real
-B100,img_070,2,bicubic,"T91, exact updates",LL path,32.2996,0.923789,real
-B100,img_070,2,bicubic,"T91, exact updates",full,32.6684,0.926964,real
+B100,img_070,2,bicubic,"T91, exact updates",LL path,32.3,0.923791,real
+B100,img_070,2,bicubic,"T91, exact updates",full,32.6726,0.926996,real
 B100,img_070,2,bicubic,synthetic,LL path,32.2858,0.92387,real
 B100,img_070,2,bicubic,synthetic,full,32.5739,0.925715,real
 B100,img_071,2,bicubic,none,bicubic,31.3016,0.857849,real
@@ -1972,239 +1972,239 @@ B100,img_071,2,bicubic,none,ideal (DCT),31.7139,0.860558,real
 B100,img_071,2,bicubic,"T91, bundled",LL path,32.249,0.877959,real
 B100,img_071,2,bicubic,"T91, bundled",full,32.5227,0.883385,real
 B100,img_071,2,bicubic,"T91, exact updates",LL path,32.2492,0.877966,real
-B100,img_071,2,bicubic,"T91, exact updates",full,32.5864,0.883869,real
+B100,img_071,2,bicubic,"T91, exact updates",full,32.5829,0.883855,real
 B100,img_071,2,bicubic,synthetic,LL path,32.2492,0.87844,real
 B100,img_071,2,bicubic,synthetic,full,32.5595,0.883586,real
 B100,img_072,2,bicubic,none,bicubic,28.0474,0.787592,real
 B100,img_072,2,bicubic,none,ideal (DCT),28.5115,0.810898,real
 B100,img_072,2,bicubic,"T91, bundled",LL path,29.106,0.845902,real
 B100,img_072,2,bicubic,"T91, bundled",full,29.174,0.847336,real
-B100,img_072,2,bicubic,"T91, exact updates",LL path,29.106,0.845903,real
-B100,img_072,2,bicubic,"T91, exact updates",full,29.1732,0.847193,real
+B100,img_072,2,bicubic,"T91, exact updates",LL path,29.1061,0.845907,real
+B100,img_072,2,bicubic,"T91, exact updates",full,29.1706,0.847127,real
 B100,img_072,2,bicubic,synthetic,LL path,29.1083,0.846434,real
 B100,img_072,2,bicubic,synthetic,full,29.159,0.847321,real
 B100,img_073,2,bicubic,none,bicubic,29.7177,0.779092,real
 B100,img_073,2,bicubic,none,ideal (DCT),30.0252,0.79781,real
 B100,img_073,2,bicubic,"T91, bundled",LL path,30.5535,0.830764,real
 B100,img_073,2,bicubic,"T91, bundled",full,30.5661,0.831043,real
-B100,img_073,2,bicubic,"T91, exact updates",LL path,30.5536,0.830768,real
-B100,img_073,2,bicubic,"T91, exact updates",full,30.5652,0.831024,real
+B100,img_073,2,bicubic,"T91, exact updates",LL path,30.5535,0.830768,real
+B100,img_073,2,bicubic,"T91, exact updates",full,30.565,0.831023,real
 B100,img_073,2,bicubic,synthetic,LL path,30.5586,0.831399,real
 B100,img_073,2,bicubic,synthetic,full,30.5741,0.831717,real
 B100,img_074,2,bicubic,none,bicubic,28.3493,0.817898,real
 B100,img_074,2,bicubic,none,ideal (DCT),28.6205,0.829281,real
 B100,img_074,2,bicubic,"T91, bundled",LL path,29.0865,0.855226,real
 B100,img_074,2,bicubic,"T91, bundled",full,29.1641,0.857013,real
-B100,img_074,2,bicubic,"T91, exact updates",LL path,29.0864,0.855226,real
-B100,img_074,2,bicubic,"T91, exact updates",full,29.1754,0.857145,real
+B100,img_074,2,bicubic,"T91, exact updates",LL path,29.0865,0.855226,real
+B100,img_074,2,bicubic,"T91, exact updates",full,29.1746,0.857124,real
 B100,img_074,2,bicubic,synthetic,LL path,29.0936,0.855819,real
 B100,img_074,2,bicubic,synthetic,full,29.1414,0.856748,real
 B100,img_075,2,bicubic,none,bicubic,25.9214,0.801377,real
 B100,img_075,2,bicubic,none,ideal (DCT),26.2971,0.807056,real
 B100,img_075,2,bicubic,"T91, bundled",LL path,26.863,0.839123,real
 B100,img_075,2,bicubic,"T91, bundled",full,27.1349,0.84581,real
-B100,img_075,2,bicubic,"T91, exact updates",LL path,26.8631,0.839137,real
-B100,img_075,2,bicubic,"T91, exact updates",full,27.1293,0.845794,real
+B100,img_075,2,bicubic,"T91, exact updates",LL path,26.8631,0.839131,real
+B100,img_075,2,bicubic,"T91, exact updates",full,27.1281,0.845803,real
 B100,img_075,2,bicubic,synthetic,LL path,26.8665,0.839767,real
 B100,img_075,2,bicubic,synthetic,full,27.0643,0.844617,real
 B100,img_076,2,bicubic,none,bicubic,32.7876,0.881518,real
 B100,img_076,2,bicubic,none,ideal (DCT),33.2005,0.891608,real
 B100,img_076,2,bicubic,"T91, bundled",LL path,33.7035,0.90719,real
 B100,img_076,2,bicubic,"T91, bundled",full,33.8778,0.908701,real
-B100,img_076,2,bicubic,"T91, exact updates",LL path,33.7033,0.90719,real
-B100,img_076,2,bicubic,"T91, exact updates",full,33.8613,0.908609,real
+B100,img_076,2,bicubic,"T91, exact updates",LL path,33.7033,0.907191,real
+B100,img_076,2,bicubic,"T91, exact updates",full,33.8592,0.908586,real
 B100,img_076,2,bicubic,synthetic,LL path,33.7026,0.907406,real
 B100,img_076,2,bicubic,synthetic,full,33.8192,0.908192,real
 B100,img_077,2,bicubic,none,bicubic,25.9821,0.709574,real
 B100,img_077,2,bicubic,none,ideal (DCT),26.2763,0.738579,real
 B100,img_077,2,bicubic,"T91, bundled",LL path,26.8303,0.787293,real
 B100,img_077,2,bicubic,"T91, bundled",full,26.8639,0.788474,real
-B100,img_077,2,bicubic,"T91, exact updates",LL path,26.8304,0.787301,real
-B100,img_077,2,bicubic,"T91, exact updates",full,26.8611,0.788211,real
+B100,img_077,2,bicubic,"T91, exact updates",LL path,26.8303,0.787294,real
+B100,img_077,2,bicubic,"T91, exact updates",full,26.8613,0.788234,real
 B100,img_077,2,bicubic,synthetic,LL path,26.8395,0.788342,real
 B100,img_077,2,bicubic,synthetic,full,26.8682,0.789035,real
 B100,img_078,2,bicubic,none,bicubic,32.2647,0.90133,real
 B100,img_078,2,bicubic,none,ideal (DCT),32.6716,0.9097,real
 B100,img_078,2,bicubic,"T91, bundled",LL path,33.2206,0.923407,real
 B100,img_078,2,bicubic,"T91, bundled",full,33.4199,0.925236,real
-B100,img_078,2,bicubic,"T91, exact updates",LL path,33.2203,0.923406,real
-B100,img_078,2,bicubic,"T91, exact updates",full,33.427,0.925245,real
+B100,img_078,2,bicubic,"T91, exact updates",LL path,33.2204,0.923405,real
+B100,img_078,2,bicubic,"T91, exact updates",full,33.4259,0.92522,real
 B100,img_078,2,bicubic,synthetic,LL path,33.2147,0.923368,real
 B100,img_078,2,bicubic,synthetic,full,33.354,0.923835,real
 B100,img_079,2,bicubic,none,bicubic,31.6155,0.95268,real
 B100,img_079,2,bicubic,none,ideal (DCT),32.2501,0.947166,real
 B100,img_079,2,bicubic,"T91, bundled",LL path,32.9176,0.955159,real
 B100,img_079,2,bicubic,"T91, bundled",full,34.2944,0.96559,real
-B100,img_079,2,bicubic,"T91, exact updates",LL path,32.9176,0.955162,real
-B100,img_079,2,bicubic,"T91, exact updates",full,34.2867,0.965356,real
+B100,img_079,2,bicubic,"T91, exact updates",LL path,32.9175,0.955161,real
+B100,img_079,2,bicubic,"T91, exact updates",full,34.2929,0.965362,real
 B100,img_079,2,bicubic,synthetic,LL path,32.9045,0.955271,real
 B100,img_079,2,bicubic,synthetic,full,34.0894,0.963573,real
 B100,img_080,2,bicubic,none,bicubic,32.1685,0.901815,real
 B100,img_080,2,bicubic,none,ideal (DCT),32.4761,0.910319,real
 B100,img_080,2,bicubic,"T91, bundled",LL path,32.9532,0.924341,real
 B100,img_080,2,bicubic,"T91, bundled",full,32.9795,0.924735,real
-B100,img_080,2,bicubic,"T91, exact updates",LL path,32.9529,0.924333,real
-B100,img_080,2,bicubic,"T91, exact updates",full,32.9905,0.924941,real
+B100,img_080,2,bicubic,"T91, exact updates",LL path,32.9531,0.924339,real
+B100,img_080,2,bicubic,"T91, exact updates",full,32.991,0.924949,real
 B100,img_080,2,bicubic,synthetic,LL path,32.9595,0.924513,real
 B100,img_080,2,bicubic,synthetic,full,32.9846,0.924824,real
 B100,img_081,2,bicubic,none,bicubic,37.6202,0.959487,real
 B100,img_081,2,bicubic,none,ideal (DCT),38.1768,0.961448,real
 B100,img_081,2,bicubic,"T91, bundled",LL path,38.7364,0.965732,real
 B100,img_081,2,bicubic,"T91, bundled",full,39.0367,0.967021,real
-B100,img_081,2,bicubic,"T91, exact updates",LL path,38.7369,0.96574,real
-B100,img_081,2,bicubic,"T91, exact updates",full,39.0397,0.967069,real
+B100,img_081,2,bicubic,"T91, exact updates",LL path,38.7365,0.965734,real
+B100,img_081,2,bicubic,"T91, exact updates",full,39.0343,0.967063,real
 B100,img_081,2,bicubic,synthetic,LL path,38.7137,0.965656,real
 B100,img_081,2,bicubic,synthetic,full,38.9327,0.966626,real
 B100,img_082,2,bicubic,none,bicubic,30.1292,0.805286,real
 B100,img_082,2,bicubic,none,ideal (DCT),30.2898,0.813818,real
 B100,img_082,2,bicubic,"T91, bundled",LL path,30.7036,0.839079,real
 B100,img_082,2,bicubic,"T91, bundled",full,30.7566,0.840368,real
-B100,img_082,2,bicubic,"T91, exact updates",LL path,30.7037,0.839087,real
-B100,img_082,2,bicubic,"T91, exact updates",full,30.7429,0.83999,real
+B100,img_082,2,bicubic,"T91, exact updates",LL path,30.7036,0.839084,real
+B100,img_082,2,bicubic,"T91, exact updates",full,30.7412,0.839959,real
 B100,img_082,2,bicubic,synthetic,LL path,30.7145,0.839768,real
 B100,img_082,2,bicubic,synthetic,full,30.754,0.840736,real
 B100,img_083,2,bicubic,none,bicubic,24.3339,0.716832,real
 B100,img_083,2,bicubic,none,ideal (DCT),24.6363,0.738437,real
 B100,img_083,2,bicubic,"T91, bundled",LL path,25.1556,0.782632,real
 B100,img_083,2,bicubic,"T91, bundled",full,25.2097,0.785196,real
-B100,img_083,2,bicubic,"T91, exact updates",LL path,25.1555,0.782629,real
-B100,img_083,2,bicubic,"T91, exact updates",full,25.2149,0.785648,real
+B100,img_083,2,bicubic,"T91, exact updates",LL path,25.1556,0.782637,real
+B100,img_083,2,bicubic,"T91, exact updates",full,25.2163,0.785713,real
 B100,img_083,2,bicubic,synthetic,LL path,25.1647,0.783814,real
 B100,img_083,2,bicubic,synthetic,full,25.2159,0.785788,real
 B100,img_084,2,bicubic,none,bicubic,23.2329,0.748876,real
 B100,img_084,2,bicubic,none,ideal (DCT),23.5248,0.760094,real
 B100,img_084,2,bicubic,"T91, bundled",LL path,24.0523,0.803014,real
 B100,img_084,2,bicubic,"T91, bundled",full,24.0954,0.806514,real
-B100,img_084,2,bicubic,"T91, exact updates",LL path,24.0524,0.803031,real
-B100,img_084,2,bicubic,"T91, exact updates",full,24.1066,0.807016,real
+B100,img_084,2,bicubic,"T91, exact updates",LL path,24.0524,0.80302,real
+B100,img_084,2,bicubic,"T91, exact updates",full,24.1081,0.807104,real
 B100,img_084,2,bicubic,synthetic,LL path,24.0629,0.804112,real
 B100,img_084,2,bicubic,synthetic,full,24.1021,0.807159,real
 B100,img_085,2,bicubic,none,bicubic,26.8569,0.852026,real
 B100,img_085,2,bicubic,none,ideal (DCT),27.2278,0.857268,real
 B100,img_085,2,bicubic,"T91, bundled",LL path,27.745,0.876909,real
 B100,img_085,2,bicubic,"T91, bundled",full,28.0263,0.884705,real
-B100,img_085,2,bicubic,"T91, exact updates",LL path,27.7449,0.87691,real
-B100,img_085,2,bicubic,"T91, exact updates",full,28.0276,0.884745,real
+B100,img_085,2,bicubic,"T91, exact updates",LL path,27.7452,0.876913,real
+B100,img_085,2,bicubic,"T91, exact updates",full,28.0269,0.884712,real
 B100,img_085,2,bicubic,synthetic,LL path,27.7458,0.877401,real
 B100,img_085,2,bicubic,synthetic,full,28.0387,0.884457,real
 B100,img_086,2,bicubic,none,bicubic,27.1878,0.774516,real
 B100,img_086,2,bicubic,none,ideal (DCT),27.5116,0.793747,real
 B100,img_086,2,bicubic,"T91, bundled",LL path,28.0409,0.82869,real
 B100,img_086,2,bicubic,"T91, bundled",full,28.1401,0.831186,real
-B100,img_086,2,bicubic,"T91, exact updates",LL path,28.041,0.828698,real
-B100,img_086,2,bicubic,"T91, exact updates",full,28.1677,0.831882,real
+B100,img_086,2,bicubic,"T91, exact updates",LL path,28.041,0.828694,real
+B100,img_086,2,bicubic,"T91, exact updates",full,28.1695,0.831928,real
 B100,img_086,2,bicubic,synthetic,LL path,28.0493,0.829411,real
 B100,img_086,2,bicubic,synthetic,full,28.1297,0.831277,real
 B100,img_087,2,bicubic,none,bicubic,29.5401,0.828912,real
 B100,img_087,2,bicubic,none,ideal (DCT),29.8337,0.844049,real
 B100,img_087,2,bicubic,"T91, bundled",LL path,30.3297,0.868253,real
 B100,img_087,2,bicubic,"T91, bundled",full,30.4023,0.870269,real
-B100,img_087,2,bicubic,"T91, exact updates",LL path,30.3296,0.868261,real
-B100,img_087,2,bicubic,"T91, exact updates",full,30.4168,0.87062,real
+B100,img_087,2,bicubic,"T91, exact updates",LL path,30.3296,0.868252,real
+B100,img_087,2,bicubic,"T91, exact updates",full,30.4175,0.870615,real
 B100,img_087,2,bicubic,synthetic,LL path,30.3321,0.868615,real
 B100,img_087,2,bicubic,synthetic,full,30.3801,0.869695,real
 B100,img_088,2,bicubic,none,bicubic,33.3886,0.90649,real
 B100,img_088,2,bicubic,none,ideal (DCT),34.0699,0.919179,real
 B100,img_088,2,bicubic,"T91, bundled",LL path,34.7466,0.933349,real
 B100,img_088,2,bicubic,"T91, bundled",full,34.8296,0.934285,real
-B100,img_088,2,bicubic,"T91, exact updates",LL path,34.7466,0.933354,real
-B100,img_088,2,bicubic,"T91, exact updates",full,34.8386,0.934316,real
+B100,img_088,2,bicubic,"T91, exact updates",LL path,34.7466,0.933351,real
+B100,img_088,2,bicubic,"T91, exact updates",full,34.8389,0.934307,real
 B100,img_088,2,bicubic,synthetic,LL path,34.7302,0.933218,real
 B100,img_088,2,bicubic,synthetic,full,34.791,0.933665,real
 B100,img_089,2,bicubic,none,bicubic,29.2122,0.728014,real
 B100,img_089,2,bicubic,none,ideal (DCT),29.465,0.748614,real
 B100,img_089,2,bicubic,"T91, bundled",LL path,29.899,0.784912,real
 B100,img_089,2,bicubic,"T91, bundled",full,29.9362,0.785868,real
-B100,img_089,2,bicubic,"T91, exact updates",LL path,29.8989,0.784911,real
-B100,img_089,2,bicubic,"T91, exact updates",full,29.9336,0.785762,real
+B100,img_089,2,bicubic,"T91, exact updates",LL path,29.899,0.784911,real
+B100,img_089,2,bicubic,"T91, exact updates",full,29.9327,0.785692,real
 B100,img_089,2,bicubic,synthetic,LL path,29.9052,0.785896,real
 B100,img_089,2,bicubic,synthetic,full,29.9243,0.786268,real
 B100,img_090,2,bicubic,none,bicubic,28.3345,0.835128,real
 B100,img_090,2,bicubic,none,ideal (DCT),28.8731,0.856424,real
 B100,img_090,2,bicubic,"T91, bundled",LL path,29.543,0.882996,real
 B100,img_090,2,bicubic,"T91, bundled",full,29.5541,0.883371,real
-B100,img_090,2,bicubic,"T91, exact updates",LL path,29.543,0.882999,real
-B100,img_090,2,bicubic,"T91, exact updates",full,29.5814,0.884059,real
+B100,img_090,2,bicubic,"T91, exact updates",LL path,29.5429,0.882997,real
+B100,img_090,2,bicubic,"T91, exact updates",full,29.5818,0.884097,real
 B100,img_090,2,bicubic,synthetic,LL path,29.5451,0.883375,real
 B100,img_090,2,bicubic,synthetic,full,29.5571,0.883675,real
 B100,img_091,2,bicubic,none,bicubic,31.674,0.845349,real
 B100,img_091,2,bicubic,none,ideal (DCT),32.0083,0.856679,real
 B100,img_091,2,bicubic,"T91, bundled",LL path,32.5455,0.878327,real
 B100,img_091,2,bicubic,"T91, bundled",full,32.6107,0.879254,real
-B100,img_091,2,bicubic,"T91, exact updates",LL path,32.5456,0.878335,real
-B100,img_091,2,bicubic,"T91, exact updates",full,32.6732,0.879926,real
+B100,img_091,2,bicubic,"T91, exact updates",LL path,32.5456,0.878332,real
+B100,img_091,2,bicubic,"T91, exact updates",full,32.6748,0.879922,real
 B100,img_091,2,bicubic,synthetic,LL path,32.5552,0.878754,real
 B100,img_091,2,bicubic,synthetic,full,32.6208,0.87983,real
 B100,img_092,2,bicubic,none,bicubic,27.6136,0.822169,real
 B100,img_092,2,bicubic,none,ideal (DCT),27.814,0.824258,real
 B100,img_092,2,bicubic,"T91, bundled",LL path,28.2849,0.847064,real
 B100,img_092,2,bicubic,"T91, bundled",full,28.6046,0.857402,real
-B100,img_092,2,bicubic,"T91, exact updates",LL path,28.2851,0.847071,real
-B100,img_092,2,bicubic,"T91, exact updates",full,28.6327,0.858069,real
+B100,img_092,2,bicubic,"T91, exact updates",LL path,28.2851,0.84707,real
+B100,img_092,2,bicubic,"T91, exact updates",full,28.6277,0.858018,real
 B100,img_092,2,bicubic,synthetic,LL path,28.297,0.847806,real
 B100,img_092,2,bicubic,synthetic,full,28.6258,0.856771,real
 B100,img_093,2,bicubic,none,bicubic,34.5141,0.951273,real
 B100,img_093,2,bicubic,none,ideal (DCT),35.5565,0.959137,real
 B100,img_093,2,bicubic,"T91, bundled",LL path,36.4249,0.967135,real
 B100,img_093,2,bicubic,"T91, bundled",full,36.4249,0.967135,real
-B100,img_093,2,bicubic,"T91, exact updates",LL path,36.4248,0.967135,real
-B100,img_093,2,bicubic,"T91, exact updates",full,36.4248,0.967135,real
+B100,img_093,2,bicubic,"T91, exact updates",LL path,36.4249,0.967136,real
+B100,img_093,2,bicubic,"T91, exact updates",full,36.4249,0.967136,real
 B100,img_093,2,bicubic,synthetic,LL path,36.3999,0.966949,real
 B100,img_093,2,bicubic,synthetic,full,36.4211,0.966931,real
 B100,img_094,2,bicubic,none,bicubic,28.5954,0.856639,real
 B100,img_094,2,bicubic,none,ideal (DCT),29.1123,0.871039,real
 B100,img_094,2,bicubic,"T91, bundled",LL path,29.8074,0.894534,real
 B100,img_094,2,bicubic,"T91, bundled",full,30.0701,0.899363,real
-B100,img_094,2,bicubic,"T91, exact updates",LL path,29.8075,0.89454,real
-B100,img_094,2,bicubic,"T91, exact updates",full,30.095,0.899716,real
+B100,img_094,2,bicubic,"T91, exact updates",LL path,29.8075,0.894537,real
+B100,img_094,2,bicubic,"T91, exact updates",full,30.097,0.899713,real
 B100,img_094,2,bicubic,synthetic,LL path,29.8064,0.894794,real
 B100,img_094,2,bicubic,synthetic,full,30.0328,0.898367,real
 B100,img_095,2,bicubic,none,bicubic,27.8846,0.871582,real
 B100,img_095,2,bicubic,none,ideal (DCT),28.355,0.877632,real
 B100,img_095,2,bicubic,"T91, bundled",LL path,28.9368,0.899069,real
 B100,img_095,2,bicubic,"T91, bundled",full,29.0868,0.903792,real
-B100,img_095,2,bicubic,"T91, exact updates",LL path,28.9367,0.899069,real
-B100,img_095,2,bicubic,"T91, exact updates",full,29.1626,0.905232,real
+B100,img_095,2,bicubic,"T91, exact updates",LL path,28.9369,0.899074,real
+B100,img_095,2,bicubic,"T91, exact updates",full,29.1705,0.90538,real
 B100,img_095,2,bicubic,synthetic,LL path,28.9402,0.899439,real
 B100,img_095,2,bicubic,synthetic,full,29.0789,0.903363,real
 B100,img_096,2,bicubic,none,bicubic,23.3826,0.526826,real
 B100,img_096,2,bicubic,none,ideal (DCT),23.4854,0.555626,real
 B100,img_096,2,bicubic,"T91, bundled",LL path,23.8188,0.618044,real
 B100,img_096,2,bicubic,"T91, bundled",full,23.8266,0.618722,real
-B100,img_096,2,bicubic,"T91, exact updates",LL path,23.8189,0.618047,real
-B100,img_096,2,bicubic,"T91, exact updates",full,23.8275,0.618803,real
+B100,img_096,2,bicubic,"T91, exact updates",LL path,23.8188,0.618045,real
+B100,img_096,2,bicubic,"T91, exact updates",full,23.8271,0.618811,real
 B100,img_096,2,bicubic,synthetic,LL path,23.8321,0.620193,real
 B100,img_096,2,bicubic,synthetic,full,23.8388,0.620789,real
 B100,img_097,2,bicubic,none,bicubic,28.9271,0.718712,real
 B100,img_097,2,bicubic,none,ideal (DCT),29.1481,0.737139,real
 B100,img_097,2,bicubic,"T91, bundled",LL path,29.591,0.775253,real
 B100,img_097,2,bicubic,"T91, bundled",full,29.602,0.775752,real
-B100,img_097,2,bicubic,"T91, exact updates",LL path,29.5911,0.775261,real
-B100,img_097,2,bicubic,"T91, exact updates",full,29.6081,0.775994,real
+B100,img_097,2,bicubic,"T91, exact updates",LL path,29.591,0.775258,real
+B100,img_097,2,bicubic,"T91, exact updates",full,29.6083,0.776008,real
 B100,img_097,2,bicubic,synthetic,LL path,29.6013,0.77635,real
 B100,img_097,2,bicubic,synthetic,full,29.6186,0.777059,real
 B100,img_098,2,bicubic,none,bicubic,28.8422,0.883562,real
 B100,img_098,2,bicubic,none,ideal (DCT),29.2833,0.894404,real
 B100,img_098,2,bicubic,"T91, bundled",LL path,29.8801,0.913555,real
 B100,img_098,2,bicubic,"T91, bundled",full,29.9291,0.914364,real
-B100,img_098,2,bicubic,"T91, exact updates",LL path,29.8804,0.913564,real
-B100,img_098,2,bicubic,"T91, exact updates",full,29.9345,0.914367,real
+B100,img_098,2,bicubic,"T91, exact updates",LL path,29.8801,0.913556,real
+B100,img_098,2,bicubic,"T91, exact updates",full,29.9318,0.914342,real
 B100,img_098,2,bicubic,synthetic,LL path,29.8783,0.913615,real
 B100,img_098,2,bicubic,synthetic,full,29.9119,0.9137,real
 B100,img_099,2,bicubic,none,bicubic,28.8754,0.837523,real
 B100,img_099,2,bicubic,none,ideal (DCT),29.2543,0.846478,real
 B100,img_099,2,bicubic,"T91, bundled",LL path,29.8235,0.870576,real
 B100,img_099,2,bicubic,"T91, bundled",full,30.0833,0.877053,real
-B100,img_099,2,bicubic,"T91, exact updates",LL path,29.8235,0.870573,real
-B100,img_099,2,bicubic,"T91, exact updates",full,30.103,0.877322,real
+B100,img_099,2,bicubic,"T91, exact updates",LL path,29.8235,0.870578,real
+B100,img_099,2,bicubic,"T91, exact updates",full,30.1046,0.877347,real
 B100,img_099,2,bicubic,synthetic,LL path,29.8244,0.871014,real
 B100,img_099,2,bicubic,synthetic,full,30.0613,0.876198,real
 B100,img_100,2,bicubic,none,bicubic,27.1326,0.833495,real
 B100,img_100,2,bicubic,none,ideal (DCT),27.6368,0.843484,real
 B100,img_100,2,bicubic,"T91, bundled",LL path,28.2138,0.869166,real
 B100,img_100,2,bicubic,"T91, bundled",full,28.439,0.874686,real
-B100,img_100,2,bicubic,"T91, exact updates",LL path,28.2136,0.869165,real
-B100,img_100,2,bicubic,"T91, exact updates",full,28.4772,0.875526,real
+B100,img_100,2,bicubic,"T91, exact updates",LL path,28.2137,0.869162,real
+B100,img_100,2,bicubic,"T91, exact updates",full,28.4814,0.875556,real
 B100,img_100,2,bicubic,synthetic,LL path,28.2106,0.869565,real
 B100,img_100,2,bicubic,synthetic,full,28.4376,0.874723,real
 B100,img_001,3,ideal,none,bicubic,24.0662,0.590754,real

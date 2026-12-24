@@ -30,7 +30,8 @@ import numpy as np
 SOURCE = Path(__file__).with_name("hdpcpp_kernel.c")
 DURATIONS = {"poisson": 0, "geometric": 1, "negbin": 2}
 SCALARS = ("n_segments", "n_states", "alpha", "gamma", "loglik")
-FLAGS = ["-O3", "-fno-math-errno", "-shared", "-fPIC"]
+# no option that changes the arithmetic, and no fused multiply-add, which some processors have and others not
+FLAGS = ["-O3", "-fno-math-errno", "-ffp-contract=off", "-shared", "-fPIC"]
 
 
 def compiler() -> str | None:

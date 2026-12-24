@@ -7,7 +7,7 @@ Base MATLAB (R2016b or newer) or GNU Octave 6+; no toolbox. See
 >> cd matlab; setup_paths
 >> demo_quickstart        % x2 up-scaling with the bundled model
 >> demo_walkthrough       % the method step by step
->> demo_train             % train on the T91 image bank (after python/scripts/fetch_data.py)
+>> demo_train             % train on the T91 image bank (after dwt-hdpcpp fetch T91)
 >> run_all_tests          % parity with Python + smoke test
 ```
 

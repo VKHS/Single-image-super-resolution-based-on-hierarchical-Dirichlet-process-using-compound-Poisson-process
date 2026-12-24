@@ -190,6 +190,102 @@ def test_t11_independent_runs_keep_the_prior_law(duration):
     assert stats.kstest(old["scalars"]["alpha"], "expon").pvalue < 1e-6
 
 
+@pytest.mark.parametrize("duration,learn,exact,last", [
+    ("poisson", False, True, (0.517675930092896, 3.61049165684252, -43.6829543232)),
+    ("geometric", False, True, (0.243731113148147, 0.250322966607715, -53.8970601942)),
+    ("negbin", True, True, (0.148148859895072, 1.96820872166089, -45.0537001194)),
+    ("poisson", False, False, (2.14567042126654, 0.634081167136755, -44.4120464916)),
+    ("negbin", False, False, (0.953067384843519, 0.329165891575083, -43.3201175036))])
+def test_native_chain_is_the_same_on_every_system(duration, learn, exact, last):
+    """alpha, gamma and the log-likelihood after 400 sweeps: a chain must not depend on the compiler or the processor."""
+    from dwt_hdpcpp import native
+    if not native.available():
+        pytest.skip("no C compiler")
+    y = np.repeat([0.0, 2.0, -1.0, 2.0], [9, 7, 12, 8]) + 0.4 * np.random.default_rng(3).standard_normal((2, 36))
+    m = HDPCPP(HDPCPPConfig(K=8, duration=duration, exact_hyper=exact, nb_learn_shape=learn), np.random.default_rng(1))
+    st = NodeStats.from_data(y, np.ones_like(y))
+    m.init_from_path(st, np.arange(36) // 9)
+    s = native.run(m, st, 400, thin=1, seed=5)["scalars"]
+    assert (s["alpha"][-1], s["gamma"][-1], s["loglik"][-1]) == pytest.approx(last, rel=1e-8)
+
+
+LAST_DIGIT = """
+#include <math.h>
+#include <stdint.h>
+static double err(double v) {                          /* v, or one of its two neighbours: the error of another library */
+    static uint64_t s = 88172645463325252ULL; s ^= s << 13; s ^= s >> 7; s ^= s << 17;
+    const int k = (int)((s >> 20) % 3);
+    if (k == 0 || !(fabs(v) < 1e300) || fabs(v) < 1e-290 || v == 1.0) return v;
+    return nextafter(v, k == 1 ? INFINITY : -INFINITY);
+}
+#define log(x) err((log)(x))
+#define exp(x) err((exp)(x))
+#define log1p(x) err((log1p)(x))
+#define lgamma(x) err((lgamma)(x))
+#include "hdpcpp_kernel.c"
+"""
+
+
+@pytest.mark.parametrize("duration", ["poisson", "geometric", "negbin"])
+def test_native_chain_does_not_hang_on_the_last_digit(duration, tmp_path, monkeypatch):
+    """A chain with an error in the last digit of every function value stays with the chain without (it left it after 1,000 to 8,000 sweeps)."""
+    import ctypes
+    import subprocess
+
+    from dwt_hdpcpp import native
+    if not native.available():
+        pytest.skip("no C compiler")
+    (tmp_path / "last_digit.c").write_text(LAST_DIGIT)
+    lib = tmp_path / "last_digit.so"
+    subprocess.run([native.compiler(), *native.FLAGS, f"-I{native.SOURCE.parent}", str(tmp_path / "last_digit.c"), "-o", str(lib), "-lm"], check=True)
+    cfg = HDPCPPConfig(K=4, k0=0.5, a0=3.0, b0=1.0, duration=duration, nb_learn_shape=duration == "negbin")
+    a = native.geweke(cfg, np.full(10, 2.0), 40000, 1, seed=3)["scalars"]
+    monkeypatch.setattr(native, "library", lambda: ctypes.CDLL(str(lib)))
+    b = native.geweke(cfg, np.full(10, 2.0), 40000, 1, seed=3)["scalars"]
+    assert any((a[k] != b[k]).any() for k in ("alpha", "loglik"))                                   # the errors are there
+    for k in ("n_segments", "n_states"):
+        assert np.array_equal(a[k], b[k])
+    for k in ("alpha", "gamma"):
+        assert np.allclose(a[k], b[k], rtol=1e-6, atol=0.0)
+
+
+def test_python_chain_does_not_hang_on_the_last_digit(monkeypatch):
+    """The same for the sampler in Python, with a prior that often makes the tables run into the billions (release 1.1 left the chain after 734 sweeps)."""
+    from types import SimpleNamespace
+
+    from dwt_hdpcpp import hdp, hdpcpp
+    errors = np.random.default_rng(99)
+
+    def err(v):
+        v = np.asarray(v, dtype=np.float64)
+        w = np.nextafter(v, errors.choice([-np.inf, np.inf], v.shape))
+        w = np.where((errors.integers(0, 3, v.shape) > 0) & np.isfinite(v) & (np.abs(v) > 1e-290) & (v != 1.0), w, v)
+        return w if w.ndim else np.float64(w)
+    noisy = SimpleNamespace(**{**vars(np), **{f: (lambda g: lambda *a, **k: err(g(*a, **k)))(getattr(np, f)) for f in ("exp", "log", "log1p", "logaddexp", "sqrt")}})
+    st = NodeStats.from_data(np.repeat([0.0, 3.0, 0.0], 3)[None, :] + 0.3 * np.random.default_rng(2).standard_normal((2, 9)))
+
+    def chain(numpy):
+        for module in (hdp, hdpcpp):
+            monkeypatch.setattr(module, "np", numpy)
+        m = HDPCPP(HDPCPPConfig(K=4, k0=0.2, a0=2.5, b0=0.2, b_gamma=20.0), np.random.default_rng(2))
+        m.init_from_path(st, np.zeros(9, dtype=np.int64))
+        return np.array([(len(m.sweep(st)), m.state.alpha, m.state.gamma) for _ in range(1000)])
+    a, b = chain(np), chain(noisy)
+    assert (a[:, 0] == b[:, 0]).all() and (a != b).any() and np.allclose(a, b, rtol=1e-6, atol=0.0)
+
+
+def test_very_large_gamma_and_poisson_variates(rng):
+    from dwt_hdpcpp.hdp import LARGE, gamma_variate, poisson_variate
+    n = 200000
+    for f in (gamma_variate, poisson_variate):                                                         # moments on both sides of the switch
+        for a in (0.9 * LARGE, 1.1 * LARGE, 1e30):
+            z = (f(rng, np.full(n, a)) - a) / np.sqrt(a)
+            assert abs(z.mean()) < 4 / np.sqrt(n) and abs(z.var() - 1) < 4 * np.sqrt(2 / n)
+    g = gamma_variate(rng, np.array([0.5, 3.0, 1e200]))
+    assert g.shape == (3,) and np.isfinite(g).all() and g[2] == pytest.approx(1e200, rel=1e-12)
+    assert float(poisson_variate(rng, 1e200)) == pytest.approx(1e200, rel=1e-12)
+
+
 def test_native_kernel_messages_match_python(rng):
     from dwt_hdpcpp import native
     if not native.available():
@@ -373,6 +469,7 @@ def test_t16_no_estimator_beats_the_linear_one_on_a_gaussian_field(rng):
 
 # ------------------------------------------------------------------------------- Part V
 def test_p17_blind_noise_estimate(rng):
+    from dwt_hdpcpp.synthetic.studies import bundled
     law = CompoundNoise("exponential", {"g": 1.0}, 3.0)
     ramp = np.tile(np.linspace(16, 240, 256), (256, 1))
     E = np.array([[e.sigma2, e.a] for e in (noise.estimate_noise(law.sample(ramp, rng)) for _ in range(12))])
@@ -381,6 +478,11 @@ def test_p17_blind_noise_estimate(rng):
     img = Field("lines", {"tau": 0.1}).sample((256, 256), rng)
     e = noise.estimate_noise(law.sample(img, rng))
     assert abs(e.variance(img.mean()) / law.variance(img.mean()) - 1) < 0.15
+    e = noise.estimate_noise(img)                                       # an image without noise: exactly zero
+    assert (e.a, e.sigma2) == (0.0, 0.0)
+    m, X = bundled("ideal", 2), img[:96, :96]
+    out = m.upscale(X, noise="auto")
+    assert m.last_noise == {"a": 0.0, "sigma_r": 0.0} and np.array_equal(out, m.upscale(X))
 
 
 # ------------------------------------------------------------------------------ Part VI
@@ -396,6 +498,45 @@ def test_t18_truncation_of_the_dirichlet_process():
     r = prior.truncation(3, 2.0, 4)["ratio"]
     assert r[(1, 1, 1)] == pytest.approx(0.75 * 0.5) and r[(2, 1)] == pytest.approx(0.75 * (1 + 0.5))
     assert r[(3,)] == pytest.approx((1 + 0.5) * (1 + 0.25))
+
+
+@pytest.mark.parametrize("s", [2, 3])
+def test_p20_the_closest_tight_frame(s, rng):
+    from dwt_hdpcpp import Model
+    from dwt_hdpcpp.dwt import analysis_matrix, tight_bank
+    bank = Model.bundled(s, "bicubic").bank
+    tight = tight_bank(bank, s)
+    n = 180 * s
+
+    def analysis(filters):
+        return np.vstack([analysis_matrix(f, n, s, mode="periodic").toarray() for f in filters])
+    A, T = analysis(bank), analysis(tight)
+    assert np.linalg.eigvalsh(A.T @ A)[-1] > 1.7 and np.allclose(T.T @ T, np.eye(n), atol=2e-5)
+    for f, t in zip(bank, tight):                                                        # the symmetries stay
+        sign = 1.0 if np.allclose(f, f[::-1]) else -1.0
+        assert np.allclose(t, sign * t[::-1], atol=1e-12)
+    if s == 2:                                                                           # (a): no alias, the response is P
+        w = 2 * np.pi * np.arange(n) / n
+        P = 0.5 * sum(np.abs(np.exp(-1j * np.outer(w, np.arange(f.size))) @ f) ** 2 for f in bank)
+        x = rng.standard_normal(n)
+        assert np.allclose(np.fft.fft(A.T @ (A @ x)), P * np.fft.fft(x), atol=1e-9)
+    d0 = np.sum((A - T) ** 2)                                                            # (c): other tight frames are farther away
+    for angle in (-0.3, 0.02, 0.3):
+        turn = np.eye(s)
+        turn[:2, :2] = [[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]]
+        assert np.sum((A - np.kron(turn, np.eye(n // s)) @ T) ** 2) > d0 + 1e-3
+    assert np.sum((A - np.roll(T, 1, axis=1)) ** 2) > d0
+
+
+def test_p20_noise_removal_with_the_model_of_bicubic_images():
+    from dwt_hdpcpp import Model, compound_poisson_noise, psnr
+    from dwt_hdpcpp.datasets import example_image
+    from dwt_hdpcpp.denoise import denoise
+    bank = Model.bundled(2, "bicubic").bank
+    X = example_image("coffee")[:192, :256]
+    Xn = compound_poisson_noise(X, 1.0, rng=np.random.default_rng(1))
+    noisy, old, new = psnr(X, Xn), psnr(X, denoise(Xn, bank, 2, 1.0, tight=False)), psnr(X, denoise(Xn, bank, 2, 1.0))
+    assert new > noisy + 2.0 and old < noisy                                              # release 1.1 made it worse
 
 
 def test_t19_gain_of_the_detail_bands(rng):

@@ -45,6 +45,12 @@ end
 b = b(3:end, :); se = std(b, 0, 1) / sqrt(size(b, 1));
 fprintf('  boundary probabilities: sampler %s\n                          exact   %s\n', mat2str(mean(b, 1), 2), mat2str(G.boundary, 2));
 assert(all(abs(mean(b, 1) - G.boundary) < 5 * se + 0.01), 'the sampler must reproduce the exact posterior');
+% ---- a state with a tiny weight can have 1e14 customers: their tables must not take 1e14 steps
+m = zeros(1, 400); t0 = tic;
+for q = 1:400, m(q) = hc_crt(1e14, 0.5); end
+e = 0.5 * (log(1e14) - psi(0.5));
+fprintf('  tables of 1e14 customers: %.2f, expected %.2f (%.1f s)\n', mean(m), e, toc(t0));
+assert(abs(mean(m) - e) < 5 * std(m) / sqrt(400), 'number of tables of a huge count');
 % ---- an image without an edge says nothing about the filter: infinite variance, weight 0 (docs/11, Theorem 15)
 spec = hc_filter_spec(2); c0 = hc_daub8_start(spec); fX = 90 * ones(16); fY = 90 * ones(32);
 [c, ~, cov] = hc_lm_fit(fX, fY, spec, c0, 3);
@@ -54,6 +60,9 @@ assert(all(isinf(diag(cov))) && max(abs(c(:) - c0(:))) < 1e-9, 'flat image, stat
 ns = hc_node_stats([1 2; 3 4], [1 0; 1 1]);
 assert(isequal(ns.n, [2 1]) && isequal(ns.slogw, [0 0]) && isequal(ns.swy, [4 4]), 'missing observations');
 fprintf('  an image without an edge has no weight\n');
+% ---- an image without noise: the estimate is exactly zero
+e = hc_estimate_noise(kron(200 * rand(16), ones(16)));
+assert(e.a == 0 && e.sigma2 == 0, 'an image without noise');
 % ---- tiny training run
 opts.filter = struct('sweeps_per_pair', 150);
 opts.interscale = hc_interscale_config('K', 6, 'n_per_relation', 2000, 'sweeps', 8, 'burn_in', 4, 'keep', 2);

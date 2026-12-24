@@ -23,7 +23,9 @@ from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangl
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
+sys.path.insert(0, str(ROOT / "python" / "scripts"))
 
+import _style  # noqa: E402
 from dwt_hdpcpp import Model, dwt, psnr, quantize  # noqa: E402
 from dwt_hdpcpp.baselines import upscale as baseline  # noqa: E402
 from dwt_hdpcpp.datasets import example_image, lr_hr  # noqa: E402
@@ -44,7 +46,7 @@ METHOD_LABEL = {"bicubic": "bicubic", "lanczos3": "Lanczos-3", "ideal": "ideal (
                 "hdpcpp_ll": "HDP-CPP, LL path", "hdpcpp": "HDP-CPP (full)"}
 METHODS = ["bicubic", "lanczos3", "ideal", "start", "hdpcpp_ll", "hdpcpp"]
 
-plt.rcParams.update({
+_style.use({
     "figure.dpi": 110, "savefig.dpi": 150, "font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9,
     "axes.edgecolor": "#999999", "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.spines.top": False,
@@ -71,7 +73,7 @@ def read_csv(name: str) -> list[dict]:
     path = RES / name
     if not path.exists():
         return []
-    with open(path) as f:
+    with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
         for k, v in r.items():

@@ -1,7 +1,105 @@
-# Single-image super-resolution based on hierarchical Dirichlet process using compound Poisson process
+# HDP-CPP: image super-resolution with a learned wavelet
+
+*Single-image super-resolution based on hierarchical Dirichlet process using compound Poisson process*
 
 **Abdolvahab Khalili Sadaghiani** · Department of Electrical Engineering, Linköping University ·
 [ORCID 0000-0003-4870-2768](https://orcid.org/0000-0003-4870-2768)
+
+[![tests](https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process/actions/workflows/tests.yml/badge.svg)](https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process/actions/workflows/tests.yml)
+[![reproduce](https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process/actions/workflows/reproduce.yml/badge.svg)](https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process/actions/workflows/reproduce.yml)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process/blob/main/notebooks/quickstart.ipynb)
+[![article](https://img.shields.io/badge/article-10.1142%2FS0219467826500270-blue)](https://doi.org/10.1142/S0219467826500270)
+[![Python 3.9 to 3.14](https://img.shields.io/badge/python-3.9%20to%203.14-blue)](pyproject.toml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+
+**HDP-CPP enlarges images ×2 and ×3 with a wavelet filter bank that it learns from 28 pictures, in five minutes on one CPU core.** The complete model is a file of
+136 kB. It needs NumPy, SciPy and Pillow, no GPU and no deep-learning framework, and every number in it can be looked at, explained and computed again.
+
+![The filter being learned, sweep by sweep, and the picture it gives](docs/figures/learning.gif)
+
+*A Gibbs sampler learns the filter that doubles the size of a picture. Grey dots: the best filter coefficients of each of the 28 training pictures. Red: one draw of the
+model, a few levels that hold over random lengths. Blue: the filter, the mean of the draws. Middle: the picture this filter gives; the last frame adds the predicted details.*
+
+**[Try it in your browser](https://htmlpreview.github.io/?https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process/blob/main/docs/demo/index.html)** (your picture stays on your computer) ·
+[notebook in Colab](https://colab.research.google.com/github/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process/blob/main/notebooks/quickstart.ipynb) · [examples](examples) · [documentation](#documentation) ·
+[reproduce the results](docs/13_reproducibility.md)
+
+```bash
+pip install "git+https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process.git"
+dwt-hdpcpp upscale photo.jpg                  # writes photo_x2.png
+```
+
+```python
+from dwt_hdpcpp import Model, load_rgb, save_rgb, upscale_color
+
+save_rgb("large.png", upscale_color(Model.bundled(2), load_rgb("photo.jpg")))
+```
+
+<!-- BEGIN:front -->
+| PSNR (dB), images enlarged ×2 | Set5 | Set14 | B100 | U100 |
+|---|---|---|---|---|
+| bicubic interpolation | 33.65 | 30.23 | 29.55 | 26.87 |
+| Lanczos-3 | 34.29 | 30.68 | 29.91 | 27.25 |
+| **HDP-CPP** | **35.60** | **31.71** | **30.75** | **28.21** |
+| gain over bicubic | +1.95 | +1.48 | +1.20 | +1.34 |
+<!-- END:front -->
+
+Mean over the standard test sets with the protocol of the literature, 0.15 to 1.2 seconds per image on one CPU thread; SSIM, ×3, six methods and a second degradation are
+[below](#results-measured-in-this-repository). Deep networks reach about 38 dB on Set5. This method is for the cases where a small model, a CPU, a handful of training pictures or an
+explanation of every coefficient counts more.
+
+## What you can use it for
+
+![Four uses](docs/figures/uses.png)
+
+* **(a)** The bundled ×3 model on a photograph. The filter restores the frequencies that the shrinking has weakened, and the detail path adds the edges.
+* **(b)** A camera with electron multiplication counts every photon with a random gain, so its noise is a compound Poisson process, the same process that ties the coefficients of
+  the filter together. `noise="auto"` measures the law of the noise on the picture itself and removes it while enlarging: 25.42 dB instead of 22.12 dB.
+* **(c)** The sampler of the filter learning on another signal, 100 yearly flows of the Nile: one change, in 1899 (within two years with probability 1.00), and the level before and after it with its
+  uncertainty.
+* **(d)** The error of a linear up-scaler follows from the covariance of the images alone. Computed and measured PSNR of 220 cases are 0.04 dB apart on average.
+
+| You want to | Start here |
+|---|---|
+| enlarge photos, in colour | `dwt-hdpcpp upscale photo.jpg`, [example](examples/upscale_photo.py) |
+| score **your own** super-resolution method next to bicubic, Lanczos, DCT and HDP-CPP, on Set5, Set14, B100, U100 or your images | `dwt-hdpcpp benchmark --method mine.py:upscale --banks Set5 Set14`, [example](examples/benchmark_my_method.py) |
+| find the change points of any signal, each with its probability | `segment(y)`, [guide](docs/07_python_guide.md#74-change-points-of-a-signal), [example with the Nile data](examples/segment_signal.py) |
+| enlarge noisy pictures of low-light cameras: Poisson noise, EMCCD gain, read noise, afterpulses, or noise of unknown strength | `dwt-hdpcpp upscale noisy.png --blind-noise`, [example](examples/denoise_low_light.py) |
+| train on your own pictures, in 20 seconds or in five minutes | `dwt-hdpcpp train --images my_photos/ --fast`, [example](examples/train_on_your_images.py) |
+| learn or teach the Poisson family: eleven processes with formulas, simulation and figures | [chapter 10](docs/10_poisson_family.md), `dwt_hdpcpp.poisson` |
+| test an image algorithm on pictures whose covariance is known exactly | [chapter 12](docs/12_synthetic_data.md), `dwt_hdpcpp.synthetic` |
+| compute the error of a linear up-scaler, and the best filter, without any image | [chapter 11](docs/11_mathematics.md), `dwt_hdpcpp.theory.risk` |
+| work in MATLAB or GNU Octave, without toolboxes | [`matlab/`](matlab), [guide](docs/08_matlab_guide.md) |
+| put the up-scaling on a web page | [`web/engine.js`](web/engine.js), one file without dependencies |
+
+## Reproduce every number with one command
+
+```bash
+git clone https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process.git hdpcpp
+cd hdpcpp
+python -m pip install -r requirements-lock.txt       # the pinned packages of the published run
+python reproduce.py                                  # a minute or two; --level full: everything, training included
+```
+
+`reproduce.py` computes the published tables, models and figures again in a copy of the repository and compares them with the published files, value by value.
+Release 1.2.0 was computed completely on Linux (x86-64 and ARM), macOS and Windows: **no file differs**. Of 218 files with 1.6 million numbers, 169 to 184 are the same to the last digit on
+each machine and the others up to rounding ([report](docs/reproduction_report.md)).
+Image banks, packages, seeds, fonts and compiler options are fixed; [chapter 13](docs/13_reproducibility.md) says how, and lists the 61 steps. `docker build -t hdpcpp . && docker run --rm hdpcpp` does the same
+in a container.
+
+If the repository is useful to you, a star helps others to find it. Forks are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) shows where to add what and has
+[ideas to start from](CONTRIBUTING.md#ideas-for-a-fork).
+
+## Contents
+
+* [The method in short](#the-method-in-short) and [at a glance](#at-a-glance)
+* [Results measured in this repository](#results-measured-in-this-repository), [published values of the article](#published-values-of-the-article), [ablation study](#ablation-study)
+* [Mathematics and synthetic data](#mathematics-and-synthetic-data): 20 results with proofs, twelve experiments
+* [The Poisson family](#the-poisson-family-from-the-poisson-process-to-the-hdp-cpp): from the Poisson process to the HDP-CPP
+* [Using it from Python and MATLAB](#using-it-from-python-and-matlab), [how the method works](#how-the-method-works), [documentation](#documentation), [repository structure](#repository-structure)
+* [Citation](#citation), [license](#license), [change log](CHANGELOG.md)
+
+## The method in short
 
 Python and MATLAB implementation, documentation and experiments for the method of the article
 
@@ -59,7 +157,7 @@ describes photon-limited image noise, which the method removes in the learned wa
 * **Studies of the method's parts:** the learned filter needs one or two training images and 100
   sweeps per pair (the article's 8000 sweeps give the same filter, to 0.0005 dB); the detail path
   improves up to 28 images; the prior of the filter does not improve on least squares at any bank
-  size; the compound-Poisson denoising inside the up-scaling gains 0.84–2.68 dB over bicubic
+  size; the compound-Poisson denoising inside the up-scaling gains 0.85–3.20 dB over bicubic
   interpolation of noisy images; the Gaussian post-filter helps only on noisy inputs
   ([chapter 5](docs/05_experiments_and_ablation.md)).
 * **The Poisson family, from the Poisson process to the method** ([section](#the-poisson-family-from-the-poisson-process-to-the-hdp-cpp),
@@ -71,9 +169,9 @@ describes photon-limited image noise, which the method removes in the learned wa
   MATLAB) between the HDP-HMM (r = 1) and the HDP-CPP (r → ∞), with a learnable shape; and two studies:
   the step law matters on long noisy segmentations (the learned negative-binomial step is the most
   robust) but not for the learned filter, and the transform matched to each noise model gains up to
-  2.20 dB over the Poisson assumption.
+  2.54 dB over the Poisson assumption.
 * **The mathematics, with proofs** ([section](#mathematics-and-synthetic-data),
-  [chapter 11](docs/11_mathematics.md)): 19 results, each with its proof, a function and a check. The
+  [chapter 11](docs/11_mathematics.md)): 20 results, each with its proof, a function and a check. The
   error of every linear up-scaler can be *computed* from the covariance of the image, without an image;
   the filter learned from photographs is within 0.012 dB of the best 16-tap filter for images with
   edges, because photographs have the spectrum of edges; no detail path can gain anything on a Gaussian
@@ -85,33 +183,44 @@ describes photon-limited image noise, which the method removes in the learned wa
   and random fields whose covariance is known in closed form, among them **Gaussian twins** that share
   the covariance of a mosaic but have no edges. Every data file, table row, model and figure of the
   repository is tagged `synthetic`, `real`, `real+synthetic-noise` or `mixed`. A model trained on
-  synthetic images alone stays within 0.21 dB of the same model trained on photographs.
-* **Two defects of release 1.0 found by these experiments and corrected:** the update of the
+  synthetic images alone loses at most 0.20 dB against the same model trained on photographs.
+* **Three defects found by these experiments and corrected:** in release 1.0 the update of the
   concentrations biased the posterior (the learned filters are unchanged), and an image without an edge
-  got an infinite weight in the learning (no such image is in the bank of the bundled models).
+  got an infinite weight in the learning (no such image is in the bank of the bundled models); until
+  release 1.1 the noise removal subtracted the noise more than once, because the learned filter bank
+  amplifies ([Proposition 20](docs/11_mathematics.md#1120-the-tight-frame-next-to-the-learned-bank)).
+  With the tight frame closest to the learned bank it gains up to 0.5 dB more with the models for the
+  ideal degradation and 0.8 to 6.2 dB more with those for bicubic LR images.
+* **Found by the reproduction on other machines and corrected:** three places where rounding decided, so
+  that a long chain took another path on another processor
+  ([Sect. 13.4](docs/13_reproducibility.md#134-where-it-was-checked)), and a digamma function of GNU
+  Octave that counts up to its argument, which could stop the MATLAB sampler.
 * **Fully documented:** the methodology with every equation of the article, a figure-by-figure
   walkthrough, the compound Poisson process from the ground up, the mapping from the article to the
-  code, 182 Python tests including end-to-end smoke tests, and a MATLAB/Octave suite with a smoke
-  test and 176 parity checks against Python (HR images agree to 2.3e-13 grey levels).
+  code, 245 Python tests including end-to-end smoke tests, and a MATLAB/Octave suite with a smoke
+  test and 180 parity checks against Python (HR images agree to 2.3e-13 grey levels).
+* **Reproducible:** [`reproduce.py`](reproduce.py) computes every table, model and figure again and compares
+  it with the published one ([chapter 13](docs/13_reproducibility.md)); GitHub does so for every release,
+  and runs the tests on Linux, macOS and Windows for every change.
 
 ## Results measured in this repository
 
 PSNR (dB) on the luma channel, mean over each image bank; left half: the article's ideal
 degradation, right half: bicubic degradation (the standard benchmark LR images); HDP-CPP column:
-PSNR / SSIM; "gain" = HDP-CPP − bicubic. Protocol in
+PSNR and below it SSIM; "gain" = HDP-CPP − bicubic. Protocol in
 [chapter 5](docs/05_experiments_and_ablation.md#51-protocol).
 
 <!-- BEGIN:main_compact -->
 | Scale | Image bank | *ideal degr.:* bicubic | ideal (DCT) | HDP-CPP LL | **HDP-CPP** | gain | *bicubic degr.:* bicubic | ideal (DCT) | HDP-CPP LL | **HDP-CPP** | gain |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| ×2 | Set5 | 34.19 | 35.54 | 35.15 | 35.34 / 0.940 | +1.15 | 33.65 | 34.51 | 35.21 | 35.60 / 0.948 | +1.95 |
-| ×2 | Set14 | 30.56 | 31.61 | 31.28 | 31.50 / 0.890 | +0.93 | 30.23 | 30.81 | 31.40 | 31.71 / 0.899 | +1.48 |
-| ×2 | B100 | 29.84 | 30.74 | 30.46 | 30.63 / 0.871 | +0.79 | 29.55 | 29.99 | 30.55 | 30.75 / 0.880 | +1.20 |
-| ×2 | U100 | 27.16 | 28.10 | 27.81 | 28.07 / 0.860 | +0.91 | 26.87 | 27.33 | 27.91 | 28.21 / 0.874 | +1.34 |
-| ×3 | Set5 | 30.72 | 31.61 | 31.34 | 31.37 / 0.872 | +0.64 | 30.39 | 30.92 | 31.42 | 31.55 / 0.884 | +1.16 |
-| ×3 | Set14 | 27.76 | 28.45 | 28.24 | 28.34 / 0.789 | +0.58 | 27.54 | 27.92 | 28.32 | 28.44 / 0.802 | +0.90 |
-| ×3 | B100 | 27.35 | 27.86 | 27.71 | 27.79 / 0.760 | +0.44 | 27.20 | 27.44 | 27.78 | 27.85 / 0.771 | +0.65 |
-| ×3 | U100 | 24.63 | 25.20 | 25.02 | 25.12 / 0.747 | +0.50 | 24.46 | 24.73 | 25.09 | 25.19 / 0.763 | +0.74 |
+| ×2 | Set5 | 34.19 | 35.54 | 35.15 | 35.34<br>0.940 | +1.15 | 33.65 | 34.51 | 35.21 | 35.60<br>0.948 | +1.95 |
+| ×2 | Set14 | 30.56 | 31.61 | 31.28 | 31.50<br>0.890 | +0.93 | 30.23 | 30.81 | 31.40 | 31.71<br>0.899 | +1.48 |
+| ×2 | B100 | 29.84 | 30.74 | 30.46 | 30.63<br>0.871 | +0.79 | 29.55 | 29.99 | 30.55 | 30.75<br>0.880 | +1.20 |
+| ×2 | U100 | 27.16 | 28.10 | 27.81 | 28.07<br>0.860 | +0.91 | 26.87 | 27.33 | 27.91 | 28.21<br>0.874 | +1.34 |
+| ×3 | Set5 | 30.72 | 31.61 | 31.34 | 31.37<br>0.872 | +0.64 | 30.39 | 30.92 | 31.42 | 31.55<br>0.884 | +1.16 |
+| ×3 | Set14 | 27.76 | 28.45 | 28.24 | 28.34<br>0.789 | +0.58 | 27.54 | 27.92 | 28.32 | 28.44<br>0.802 | +0.90 |
+| ×3 | B100 | 27.35 | 27.86 | 27.71 | 27.79<br>0.760 | +0.44 | 27.20 | 27.44 | 27.78 | 27.85<br>0.771 | +0.65 |
+| ×3 | U100 | 24.63 | 25.20 | 25.02 | 25.12<br>0.747 | +0.50 | 24.46 | 24.73 | 25.09 | 25.19<br>0.763 | +0.74 |
 <!-- END:main_compact -->
 
 ![PSNR gain over bicubic interpolation](docs/figures/fig12_benchmarks.png)
@@ -197,7 +306,7 @@ detail predictor at +12.4 / +16.2 dB over the LL path. Every variant is describe
 
 ## Mathematics and synthetic data
 
-New in release 1.1. [Chapter 11](docs/11_mathematics.md) proves 19 results about the method, from the Poisson limit to the
+[Chapter 11](docs/11_mathematics.md) proves 20 results about the method, from the Poisson limit to the
 self-validation across scales, each with its proof and a function in [`dwt_hdpcpp.theory`](python/dwt_hdpcpp/theory).
 [Chapter 12](docs/12_synthetic_data.md) checks them on **synthetic data**: images and sequences drawn from known laws, for which the right
 answer is computed and not estimated. This section shows what came out.
@@ -218,9 +327,9 @@ test fails when a file has no tag.
 | Tag | Meaning | Images | Tables | Models | Figures |
 |---|---|---|---|---|---|
 | `synthetic` | generated by a program from a known law or formula | 70 | 28 | 8 | 16 |
-| `real` | photographs or scans, or measured on them | 21 | 22 | 12 | 20 |
-| `real+synthetic-noise` | real images with noise drawn by a program |  | 4 |  | 2 |
-| `mixed` | several tags: see the column data_tag (tables) or the panels (figures) |  | 7 |  | 8 |
+| `real` | photographs or scans, or measured on them | 21 | 23 | 12 | 21 |
+| `real+synthetic-noise` | real images with noise drawn by a program |  | 5 |  | 2 |
+| `mixed` | several tags: see the column data_tag (tables) or the panels (figures) |  | 7 |  | 9 |
 | `none` | diagrams and formulas without data |  |  |  | 8 |
 <!-- END:syn_tags -->
 
@@ -233,15 +342,15 @@ test fails when a file has no tag.
 |---|---|---|
 | [E0](docs/12_synthetic_data.md#122-the-families-and-their-covariances) | Do the random fields have the covariances derived for them? | Yes: 90 comparisons, largest deviation 2.3 standard errors. |
 | [E1](docs/12_synthetic_data.md#124-e1--laws-of-the-compound-poisson-process) | Do the limit theorems hold at the sizes of image noise? | Yes. Tail probabilities down to 2·10⁻¹⁰ are estimated to 1.8 % from 40,000 draws of a tilted process. |
-| [E2](docs/12_synthetic_data.md#125-e2--the-transform-matched-to-the-marks) | Does the offset matched to the marks help the noise removal? | It repairs the variance (0.86 → 0.98 for EMCCD noise at 5 grey levels) and hardly changes the PSNR (−0.12 to +0.28 dB). |
-| [E3](docs/12_synthetic_data.md#126-e3--the-sampler-against-exact-answers) | Does the Gibbs sampler draw from the posterior? | The new sweep does (smallest of 15 p-values 0.05). That of release 1.0 did not: E[α] 0.11 too large. The learned filters are the same. |
+| [E2](docs/12_synthetic_data.md#125-e2--the-transform-matched-to-the-marks) | Does the offset matched to the marks help the noise removal? | It repairs the variance (0.86 → 0.98 for EMCCD noise at 5 grey levels) and hardly changes the PSNR (−0.01 to +0.33 dB). |
+| [E3](docs/12_synthetic_data.md#126-e3--the-sampler-against-exact-answers) | Does the Gibbs sampler draw from the posterior? | The new sweep does (smallest of 15 p-values 0.06). That of release 1.0 did not: E[α] 0.11 too large. The learned filters are the same. |
 | [E4](docs/12_synthetic_data.md#127-e4--the-price-of-a-boundary-and-the-worth-of-the-prior) | What is the compound Poisson prior worth against a Gaussian one? | An error 2.8 times smaller at low noise; nothing (1.0) when the noise hides the segments. |
 | [E5](docs/12_synthetic_data.md#128-e5--what-the-steps-can-tell) | Can the data tell Poisson from geometric steps? | Not from clusters visited once. It takes 7 segments of one cluster at λ = 4; the filters have one. |
 | [E6](docs/12_synthetic_data.md#129-e6--exact-risk-and-the-best-filter) | Is the learned filter the best one, and can it be computed? | The exact risk matches 220 measurements to 0.2 % (median). The filter learned from photographs is within 0.012 dB of the best one for images with edges; the one computed for a line mosaic, from no image, loses at most 0.003 dB on T91. |
 | [E7](docs/12_synthetic_data.md#1210-e7--learning-curves) | How many images does the filter need? | The loss with the 28 images of T91 is 0.0004 to 0.0024 dB, as the formula says. Line mosaics need 6 to 9 times the images of a Gaussian field with the same covariance. |
 | [E8](docs/12_synthetic_data.md#1211-e8--edges-against-gaussian-twins) | Where does the gain of the detail path come from? | From edges alone: +0.16 to +1.53 dB on mosaics, none on Gaussian fields with the same covariance (−0.006 to 0.000 dB). |
-| [E9](docs/12_synthetic_data.md#1212-e9--the-noise-of-one-image) | Can the noise be read off the noisy image? | Yes: estimated instead of known noise changes the PSNR by −0.03 dB on synthetic and 0.00 dB on real images. Only fine random textures are taken for noise. |
-| [E10](docs/12_synthetic_data.md#1213-e10--benchmark-and-transfer) | Can the method be trained on synthetic images only? | Yes: on Set5, Set14 and B100 the filter path differs by −0.05 to 0.00 dB and the full method by −0.21 to 0.00 dB from training on T91. |
+| [E9](docs/12_synthetic_data.md#1212-e9--the-noise-of-one-image) | Can the noise be read off the noisy image? | Yes: estimated instead of known noise changes the PSNR by −0.05 dB on synthetic and −0.02 dB on real images. Only fine random textures are taken for noise. |
+| [E10](docs/12_synthetic_data.md#1213-e10--benchmark-and-transfer) | Can the method be trained on synthetic images only? | Yes: on Set5, Set14 and B100 the filter path differs by −0.05 to 0.00 dB and the full method by −0.20 to 0.00 dB from training on T91. |
 | [E11](docs/12_synthetic_data.md#1214-e11--self-validation-across-scales) | When does self-validation find the right gain? | When the image has no preferred scale (1.37 against 1.43). A blur of w pixels is judged as w/2. Two corrections follow; on the four real image banks at ×2 they add 0.025 dB (a third scale, ideal degradation) and 0.042 dB (one learned factor, bicubic). |
 <!-- END:syn_summary -->
 
@@ -346,12 +455,12 @@ the usual $`3a/8`$ when all events have one size, and something else for every o
 ![The transform matched to the marks](docs/figures/synthetic/s03_matched_transform.png)
 
 * **(a–c)** It repairs the variance: at a mean of 5 grey levels, from 0.860 to 0.979 for the EMCCD gain. **(d)** It can be read off a flat field without knowing the marks.
-* **(e, f)** It hardly changes the PSNR of the denoising (−0.12 to +0.28 dB). The generalised Anscombe transform stays the default.
+* **(e, f)** The PSNR of the denoising changes little, by −0.01 to +0.33 dB, most in very dark images. The generalised Anscombe transform stays the default.
 
 ![Blind noise](docs/figures/synthetic/s10_blind_noise.png)
 
 The size of the noise can be read off the noisy image itself: blocks of 4 × 4 pixels are chosen by some of their DCT coefficients, and the noise is measured on the others, which are independent of the choice (Proposition 17).
-`upscale(X, noise="auto")` does this. Estimating the noise instead of knowing it costs 0.00 to 0.03 dB on average, removing it gains 2.0 to 3.2 dB (c). Fine random textures are taken for noise, so it is an option and not the default.
+`upscale(X, noise="auto")` does this. Estimating the noise instead of knowing it costs 0.01 to 0.06 dB on average, removing it gains 2.2 to 3.5 dB (c). Fine random textures are taken for noise, so it is an option and not the default.
 
 ### The laws behind it
 
@@ -363,8 +472,8 @@ coefficient of a compound Poisson path is exactly zero with probability $`e^{-\l
 
 ### A model that has never seen a photograph
 
-Four models were trained on the 28 synthetic training images alone, with the settings of the bundled ones. On Set5, Set14 and B100 (real images) their filter is within 0.05 dB of the one trained on T91 and the full method within 0.21 dB;
-at ×2 under bicubic degradation it is still 1.76 dB above bicubic interpolation on Set5. They are in [`models/`](models) as `hdpcpp_syn_*`.
+Four models were trained on the 28 synthetic training images alone, with the settings of the bundled ones. On Set5, Set14 and B100 (real images) their filter is within 0.05 dB of the one trained on T91 and the full method within 0.20 dB;
+at ×2 under bicubic degradation it is still 1.75 dB above bicubic interpolation on Set5. They are in [`models/`](models) as `hdpcpp_syn_*`.
 
 ![Synthetic benchmark and transfer](docs/figures/synthetic/s11_benchmark_and_transfer.png)
 
@@ -374,7 +483,7 @@ at ×2 under bicubic degradation it is still 1.76 dB above bicubic interpolation
 | ×2 ideal | Set5 | 34.19 | 35.15 | 35.12 | 35.34 | 35.30 | **35.19** | −0.11 |
 |  | Set14 | 30.56 | 31.28 | 31.26 | 31.50 | 31.49 | **31.40** | −0.10 |
 |  | B100 | 29.84 | 30.46 | 30.46 | 30.63 | 30.62 | **30.57** | −0.06 |
-| ×2 bicubic | Set5 | 33.65 | 35.21 | 35.16 | 35.60 | 35.61 | **35.41** | −0.21 |
+| ×2 bicubic | Set5 | 33.65 | 35.21 | 35.16 | 35.60 | 35.61 | **35.41** | −0.20 |
 |  | Set14 | 30.23 | 31.40 | 31.38 | 31.71 | 31.73 | **31.64** | −0.09 |
 |  | B100 | 29.55 | 30.55 | 30.55 | 30.75 | 30.77 | **30.72** | −0.05 |
 | ×3 ideal | Set5 | 30.72 | 31.34 | 31.34 | 31.37 | 31.34 | **31.26** | −0.09 |
@@ -513,7 +622,7 @@ between memoryless and CPP-like steps.
 **What the step law changes.** On synthetic noisy segmentations of 100 bins (60 data sets per true
 law) the step law matters: every prior over-segments, the Poisson step most when the segments have no
 typical width (16.1 segments too many on geometric steps), and the negative-binomial step with a
-learned shape is the best or within 0.0005 of the best Brier score for every true law:
+learned shape is the best or within 0.0006 of the best Brier score for every true law:
 
 <!-- BEGIN:poisson_durations_synthetic -->
 | true steps | fitted step law | Brier score ± s.e. | boundary F1 | segment-count error | true segments | mean learned r |
@@ -527,8 +636,8 @@ learned shape is the best or within 0.0005 of the best Brier score for every tru
 |  | NB steps, r learned | **0.0457** ± 0.0027 | 0.847 | +2.09 | 13.2 | 12.8 |
 |  | geometric steps (HDP-HMM) | 0.0617 ± 0.0028 | 0.845 | +8.55 | 13.2 |  |
 | geometric | Poisson steps (HDP-CPP) | 0.0932 ± 0.0048 | 0.803 | +16.11 | 13.7 |  |
-|  | NB steps, r = 4 | **0.0530** ± 0.0037 | 0.826 | +2.48 | 13.7 |  |
-|  | NB steps, r learned | 0.0535 ± 0.0037 | 0.823 | +1.58 | 13.7 | 11.8 |
+|  | NB steps, r = 4 | **0.0529** ± 0.0037 | 0.826 | +2.48 | 13.7 |  |
+|  | NB steps, r learned | 0.0535 ± 0.0037 | 0.823 | +1.60 | 13.7 | 11.8 |
 |  | geometric steps (HDP-HMM) | 0.0638 ± 0.0045 | 0.836 | +7.31 | 13.7 |  |
 <!-- END:poisson_durations_synthetic -->
 
@@ -557,24 +666,24 @@ the clean HR image):
 <!-- BEGIN:poisson_noise -->
 | Noise on the LR image (Set5 + Set14, ×2) | LR PSNR | bicubic | HDP-CPP, no denoising | HDP-CPP + Poisson GAT (a = 1) | HDP-CPP + matched transform | matched transform |
 |---|---|---|---|---|---|---|
-| Poisson | 27.60 | 27.00 / 0.671 | 26.34 / 0.633 | **28.39** / 0.753 | **28.39** / 0.753 | GAT a = 1 |
-| Poisson–Gaussian, σr = 4 | 27.02 | 26.64 / 0.650 | 25.93 / 0.609 | 28.00 / 0.729 | **28.13** / 0.742 | GAT a = 1, σr = 4 |
-| EMCCD: compound Poisson–exponential, g = 1 | 24.60 | 25.02 / 0.573 | 24.09 / 0.527 | 25.93 / 0.618 | **26.97** / 0.691 | GAT a = 2 |
-| mixed Poisson (gamma), L = 50 | 21.87 | 22.97 / 0.499 | 21.88 / 0.455 | 23.25 / 0.511 | **25.45** / 0.625 | NB VST L = 50 |
-| afterpulsing: Hawkes / Borel clusters, n = 0.3 | 24.51 | 24.95 / 0.569 | 24.01 / 0.523 | 25.84 / 0.613 | **26.93** / 0.687 | GAT a = 2.04 |
-| filtered shot noise, a = 4, Gaussian h of σ = 0.7 px | 29.28 | 27.19 / 0.734 | 27.28 / 0.733 | 27.33 / 0.743 | **28.04** / 0.778 | GAT a = 0.67 |
+| Poisson | 27.60 | 27.00 / 0.671 | 26.34 / 0.633 | **28.52** / 0.768 | **28.52** / 0.768 | GAT a = 1 |
+| Poisson–Gaussian, σr = 4 | 27.02 | 26.64 / 0.650 | 25.93 / 0.609 | 28.17 / 0.745 | **28.28** / 0.760 | GAT a = 1, σr = 4 |
+| EMCCD: compound Poisson–exponential, g = 1 | 24.60 | 25.02 / 0.573 | 24.09 / 0.527 | 26.14 / 0.629 | **27.24** / 0.721 | GAT a = 2 |
+| mixed Poisson (gamma), L = 50 | 21.87 | 22.97 / 0.499 | 21.88 / 0.455 | 23.41 / 0.518 | **25.95** / 0.670 | NB VST L = 50 |
+| afterpulsing: Hawkes / Borel clusters, n = 0.3 | 24.51 | 24.95 / 0.569 | 24.01 / 0.523 | 26.05 / 0.624 | **27.22** / 0.719 | GAT a = 2.04 |
+| filtered shot noise, a = 4, Gaussian h of σ = 0.7 px | 29.28 | 27.19 / 0.734 | 27.28 / 0.733 | 27.23 / 0.743 | **28.11** / 0.785 | GAT a = 0.67 |
 <!-- END:poisson_noise -->
 
 <!-- BEGIN:poisson_noise_white -->
-Filtered shot noise with the matched variance but the white-noise sub-band power: 27.50 dB / 0.751, against 28.04 dB with the sub-band power of its covariance and 27.28 dB without denoising.
+Filtered shot noise with the matched variance but the white-noise sub-band power: 27.49 dB / 0.753, against 28.11 dB with the sub-band power of its covariance and 27.28 dB without denoising.
 <!-- END:poisson_noise_white -->
 
-The matched transform beats the Poisson assumption wherever the two differ — by 1.03 dB for the EMCCD
-gain, 1.09 dB for afterpulsing and 2.20 dB for the mixed law — and raises the PSNR by 2.04–3.57 dB
+The matched transform beats the Poisson assumption wherever the two differ — by 1.11 dB for the EMCCD
+gain, 1.18 dB for afterpulsing and 2.54 dB for the mixed law — and raises the PSNR by 2.18–4.07 dB
 over the up-scaling without denoising for the five models with independent pixels. Two compound laws
-with different marks and the same dispersion (EMCCD 2, afterpulsing 2.04) gain the same (2.88 and
-2.92 dB). Correlated noise needs its covariance: with the sub-band noise power that Campbell's theorem
-gives, the filtered shot noise gains 0.76 dB; with the white-noise power, 0.22 dB.
+with different marks and the same dispersion (EMCCD 2, afterpulsing 2.04) gain the same (3.16 and
+3.22 dB). Correlated noise needs its covariance: with the sub-band noise power that Campbell's theorem
+gives, the filtered shot noise gains 0.83 dB; with the white-noise power, 0.21 dB.
 
 **A correction from this study.** The closed-form inverse of the Anscombe transform grows without
 bound below $`D = 2\sqrt{3/8}`$, and denoised dark pixels can fall there; the earlier implementation
@@ -583,29 +692,33 @@ smaller expected transform), in Python and MATLAB; the noise results of
 [chapter 5](docs/05_experiments_and_ablation.md#59-compound-poisson-noise-and-the-post-filter) were
 measured again and rose by 0.06–0.08 dB at a = 0.25 and a = 1.
 
-## Quick start
+## Using it from Python and MATLAB
 
-**Python** (3.9+, NumPy, SciPy, Pillow):
+**Python** (3.9 or newer, NumPy, SciPy, Pillow). In a clone of the repository, `python -m pip install .` installs the package, `-e ".[experiments]"` a version to work on with
+Matplotlib and pytest.
 
 ```bash
-git clone https://github.com/VKHS/Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process.git
-cd Single-image-super-resolution-based-on-hierarchical-Dirichlet-process-using-compound-Poisson-process
-python -m pip install -e python
-
-python -m dwt_hdpcpp upscale lr.png hr.png --scale 2 --degradation bicubic
-python -m dwt_hdpcpp evaluate data/test_images/camera.png --scale 2      # degrade, up-scale, PSNR / SSIM
-python -m pytest python/tests -q                                         # tests and smoke tests
+dwt-hdpcpp upscale photo.jpg --scale 3                                   # colour stays colour; --gray for the luma only
+dwt-hdpcpp evaluate data/test_images/camera.png                          # shrink, up-scale, PSNR / SSIM of five methods
+dwt-hdpcpp benchmark --banks test_images synthetic                       # the same for whole image banks
+dwt-hdpcpp train --images my_photos/ --fast --output my_model.npz        # your own model
+python -m pytest                                                         # the tests
 ```
 
 ```python
-from dwt_hdpcpp import Model, psnr, quantize
+from dwt_hdpcpp import Model, psnr, quantize, segment
 from dwt_hdpcpp.datasets import example_image, lr_hr
 
-model = Model.load("models/hdpcpp_ideal_x2.npz")
+model = Model.bundled(2, "ideal")                     # or Model.load("my_model.npz")
 X, Y = lr_hr(example_image("camera"), 2, "ideal")     # HR luma -> LR image (ideal LPF, decimation)
 out = quantize(model.upscale(X))                       # HDP-CPP
-print(psnr(Y, out, 2))
+print(psnr(Y, out, 2), model.last_rho)                 # PSNR; share of every detail band that the image confirmed
+
+s = segment([1.1, 0.9, 1.0, 1.2, 0.8, 5.1, 4.9, 5.0, 5.2, 4.8])      # the same sampler on any signal
+print(s.changes())                                                   # where it changes, and how surely
 ```
+
+The notebook [`quickstart.ipynb`](notebooks/quickstart.ipynb) shows these with pictures, [`examples/`](examples) has five short scripts.
 
 **MATLAB / Octave** (no toolbox needed):
 
@@ -672,8 +785,9 @@ per detail band.*
 | [8. MATLAB guide](docs/08_matlab_guide.md) | quick start, functions, training, tests |
 | [9. Tests and smoke tests](docs/09_tests.md) | what every test checks |
 | [10. The Poisson family](docs/10_poisson_family.md) | from the Poisson process to the HDP-CPP: eleven scenarios with closed-form checks, figures and smoke tests; negative-binomial steps; the step-law and noise-model studies |
-| [11. The mathematics of the method](docs/11_mathematics.md) | 19 results with proofs: compound Poisson laws, matched transforms, prior and exact posterior, an exact Gibbs sweep, exact risk and best filters, learning curves, blind noise, truncation, self-validation |
+| [11. The mathematics of the method](docs/11_mathematics.md) | 20 results with proofs: compound Poisson laws, matched transforms, prior and exact posterior, an exact Gibbs sweep, exact risk and best filters, learning curves, blind noise, truncation, self-validation, the closest tight frame |
 | [12. Synthetic data](docs/12_synthetic_data.md) | the data tags, the random fields with their covariances, the image set, and experiments E0–E11 |
+| [13. Reproducibility](docs/13_reproducibility.md) | one command that computes everything again and compares; levels, tolerances, what is fixed, the systems it was checked on, all steps |
 
 Block diagrams of the complete workflow, the sequential learning, the blocked Gibbs sweep, the
 graphical model, the inter-scale HDP and the level-0 generation are in
@@ -682,15 +796,19 @@ graphical model, the inter-scale HDP and the level-0 generation are in
 ## Repository structure
 
 ```
-python/dwt_hdpcpp/     library: filters, dwt, hdp, hdpcpp, filter_learning, interscale, denoise, model, cli
+python/dwt_hdpcpp/     library: filters, dwt, hdp, hdpcpp, filter_learning, interscale, denoise, model, segmentation,
+                       evaluation, fetch, cli
 python/dwt_hdpcpp/poisson/  the Poisson family: processes, compound, mixed, shot_noise, levy, hawkes, renewal,
                        imaging, scenarios (S1-S11), studies
 python/dwt_hdpcpp/theory/   the theorems as functions: laws, stabilise, prior, exact, detect, risk, noise, scales
 python/dwt_hdpcpp/synthetic/  random fields, the synthetic image set, data tags, experiments E0-E11
 python/dwt_hdpcpp/native/   the sampler in C, compiled on first use
 python/scripts/        fetch_data, train_models, run_experiments, make_figures, make_diagrams, make_tables, export_matlab,
-                       run_poisson, figures_poisson, run_synthetic, figures_synthetic
-python/tests/          unit tests and end-to-end smoke tests (pytest)
+                       run_poisson, figures_poisson, run_synthetic, figures_synthetic, make_animation
+python/tests/          unit tests, end-to-end smoke tests, tests of the tools, the examples, the demo and the documents (pytest)
+reproduce.py           computes the published results again and compares them; requirements-lock.txt, Dockerfile
+examples/              five short scripts; notebooks/quickstart.ipynb: the same with pictures
+web/                   the up-scaling in JavaScript and the page of the demo; docs/demo/index.html: the built page
 matlab/core/           MATLAB / Octave implementation (hc_*.m)
 matlab/demos/          quick start, walkthrough, training
 matlab/tests/          parity with Python, smoke test
@@ -701,24 +819,14 @@ data/synthetic/        68 synthetic images with a known law, manifest.csv
 data/TAGS.csv          data tag of every file: synthetic, real, real+synthetic-noise, mixed, none
 paper_results/         Tables 1-2 of the article, transcribed
 results/               every measurement of chapter 5 (CSV); results/poisson: chapter 10; results/synthetic: chapter 12
-docs/                  chapters 1-12, figures, block diagrams
+docs/                  chapters 1-13, figures, block diagrams
+.github/               tests and reproduction on GitHub machines, forms for issues
 ```
 
-## Reproducing everything
+## Reproducing the results
 
-```bash
-python python/scripts/fetch_data.py               # T91 and Set5 / Set14 / BSD100 / Urban100 -> data/external/
-python python/scripts/train_models.py             # the four models (about 19 min on one core)
-python python/scripts/run_experiments.py all      # results/*.csv (about 80 min on one core)
-python python/scripts/make_figures.py             # docs/figures
-python python/scripts/make_diagrams.py            # docs/diagrams (Graphviz)
-python python/scripts/make_tables.py              # every table of README and docs, from results/
-python python/scripts/export_matlab.py            # models/*.mat and the MATLAB golden vectors (after run_synthetic.py once more)
-python python/scripts/run_poisson.py all          # results/poisson/*.csv: the Poisson family (about 20 min)
-python python/scripts/figures_poisson.py          # docs/figures/poisson
-python python/scripts/run_synthetic.py all        # data/synthetic, results/synthetic, models/hdpcpp_syn_* (about 2 h on two cores)
-python python/scripts/figures_synthetic.py        # docs/figures/synthetic
-```
+`python reproduce.py` ([above](#reproduce-every-number-with-one-command), [chapter 13](docs/13_reproducibility.md)) computes the published results again in a copy and compares
+them; the single scripts that write `results/`, `models/` and the figures are listed in [Sect. 7.5](docs/07_python_guide.md#75-reproducing-the-results).
 
 The tables of this README and of chapters [5](docs/05_experiments_and_ablation.md),
 [10](docs/10_poisson_family.md) and [12](docs/12_synthetic_data.md) are written by `make_tables.py` from `results/`; no number in
@@ -758,7 +866,7 @@ The method itself is published in the article (its published author list):
 ## License
 
 [MIT](LICENSE) © 2026 Abdolvahab Khalili Sadaghiani. The benchmark images (Set5, Set14, BSD100,
-Urban100) and the T91 training images are not redistributed; `fetch_data.py` downloads them. The
+Urban100) and the T91 training images are not redistributed; `dwt-hdpcpp fetch` downloads them. The
 test images of [`data/test_images`](data/test_images) are listed with their sources in
 [data/README.md](data/README.md).
 

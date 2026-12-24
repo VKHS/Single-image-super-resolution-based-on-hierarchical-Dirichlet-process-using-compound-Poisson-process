@@ -188,7 +188,7 @@ def main() -> int:
         if name not in names:
             continue
         dot = OUT / f"{name}.dot"
-        dot.write_text(src.strip() + "\n")
+        dot.write_bytes((src.strip() + "\n").encode("utf-8"))
         for fmt in ("png", "svg"):
             args = ["dot", f"-T{fmt}", str(dot), "-o", str(OUT / f"{name}.{fmt}")]
             if fmt == "png":

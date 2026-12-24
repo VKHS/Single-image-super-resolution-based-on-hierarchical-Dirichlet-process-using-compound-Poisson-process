@@ -71,7 +71,7 @@ import numpy as np
 from scipy.special import betainc, betaln, gammainc, gammaln
 from scipy.stats import nbinom, poisson
 
-from .hdp import (crt, dirichlet, dirichlet_log, logsumexp, neg_log_beta, nig_posterior, poisson_variate,
+from .hdp import (crt, dirichlet, dirichlet_log, gamma_variate, logsumexp, neg_log_beta, nig_posterior, poisson_variate,
                   sample_alpha, sample_gamma, sample_gamma_weak_limit, sample_log_categorical, sample_nig)
 
 LOG2PI = float(np.log(2.0 * np.pi))
@@ -345,7 +345,7 @@ class HDPCPP:
         tables = first + m.sum(axis=0)                           # the first segment opens one table of its state
         if cfg.resample_hyper:
             s.gamma = sample_gamma_weak_limit(rng, s.gamma, tables, cfg.a_gamma, cfg.b_gamma)
-            s.alpha = float(rng.gamma(cfg.a_alpha + m.sum()) / (cfg.b_alpha + L.sum()))
+            s.alpha = float(gamma_variate(rng, cfg.a_alpha + m.sum()) / (cfg.b_alpha + L.sum()))
         s.beta = dirichlet_log(rng, s.gamma / K + tables)
         s.pi0 = dirichlet_log(rng, s.alpha * s.beta + first)
         s.pibar = np.zeros((K, K))

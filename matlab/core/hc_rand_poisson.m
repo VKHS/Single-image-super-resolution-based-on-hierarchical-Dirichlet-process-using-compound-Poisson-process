@@ -1,5 +1,5 @@
 function n = hc_rand_poisson(lam)
-%HC_RAND_POISSON Poisson draws of any mean: inversion (< 30), Hoermann's PTRS, normal limit (> 1e15).
+%HC_RAND_POISSON Poisson draws of any mean: inversion (< 30), Hoermann's PTRS, normal limit (> 1e9).
 n = zeros(size(lam));
 for i = 1:numel(lam)
     L = lam(i);
@@ -11,8 +11,9 @@ for i = 1:numel(lam)
             k = k + 1; p = p * L / k; F = F + p;
         end
         n(i) = k;
-    elseif L > 1e15
-        n(i) = floor(L + sqrt(L) * randn());
+    elseif L > 1e9                                   % with the correction for the skewness
+        z = randn();
+        n(i) = floor(L + sqrt(L) * z + (z ^ 2 - 1) / 6 + 0.5);
     else
         s = sqrt(L); b = 0.931 + 2.53 * s; a = -0.059 + 0.02483 * b;
         inva = 1.1239 + 1.1328 / (b - 3.4); vr = 0.9277 - 3.6224 / (b - 2);

@@ -80,6 +80,29 @@ def laplace_covariance(JTJ: np.ndarray, sigma2: float, energy: float) -> np.ndar
     return cov
 
 
+def polish(a: np.ndarray, normal_equations, largest: float = 1e-4, steps: int = 6) -> np.ndarray:
+    """Gauss-Newton steps from a converged least-squares solution, without a test of the error.
+
+    Close to the minimum the squared error changes by less than its own rounding error.  A test "is the error smaller?"
+    is then decided by rounding, and the last digits of the solution (from the eighth on) differ from processor to
+    processor; in the training that is enough to send the chain of the second phase on another path.  The gradient has
+    no such limit: the steps shrink by a factor of about 100 until they reach 1e-14.  ``normal_equations(a)`` returns
+    (J^T J, J^T r).  The first step must be small and every step smaller than the last, otherwise ``a`` stays.
+    """
+    last = largest
+    for _ in range(steps):
+        H, g = normal_equations(a)
+        try:
+            d = np.linalg.solve(H, g)
+        except np.linalg.LinAlgError:                    # a coefficient about which the image says nothing
+            break
+        size = float(np.max(np.abs(d)))
+        if not size < 0.5 * last:
+            break
+        a, last = a + d, size
+    return a
+
+
 def lm_fit(X: np.ndarray, Y: np.ndarray, spec: FilterSpec, c0: np.ndarray, n_iter: int = 8,
            lam: float = 1e-3):
     """Levenberg-Marquardt highest-PSNR filter of one pair.
@@ -127,6 +150,15 @@ def lm_fit(X: np.ndarray, Y: np.ndarray, spec: FilterSpec, c0: np.ndarray, n_ite
         Yh, Jc = wzp_and_jacobian(X, spec, c)
         J = Jc @ G
         r = (Y - Yh).ravel()
+
+    def normal_equations(af):
+        nonlocal J, r
+        Yh, Jc = wzp_and_jacobian(X, spec, to_c(af))
+        J, r = Jc @ G, (Y - Yh).ravel()
+        return J.T @ J, J.T @ r
+
+    a_free = polish(a_free, normal_equations)
+    E = min(E, float(r @ r))
     sigma2 = E / max(r.size - free.size, 1)
     return to_c(a_free), E, laplace_covariance(J.T @ J, sigma2, energy)
 
